@@ -14,6 +14,16 @@ namespace {
   typedef struct io_event io_event_t;
   typedef struct iocb     iocb_t;
 
+  void validate_completions(const std::vector<io_event_t> &events) {
+    for (const auto &event : events) {
+      const auto expected = reinterpret_cast<uintptr_t>(event.data);
+      if (event.res2 != 0 || event.res != expected)
+        throw std::runtime_error("AIO read failed/short: expected=" + std::to_string(expected) +
+            " res=" + std::to_string(static_cast<int64_t>(event.res)) +
+            " res2=" + std::to_string(static_cast<int64_t>(event.res2)));
+    }
+  }
+
   void execute_io(io_context_t ctx, int fd, std::vector<AlignedRead> &read_reqs,
                   uint64_t n_retries = 0) {
 #ifdef DEBUG
@@ -39,6 +49,7 @@ namespace {
         io_prep_pread(cb.data() + j, fd, read_reqs[j + iter * MAX_EVENTS].buf,
                       read_reqs[j + iter * MAX_EVENTS].len,
                       read_reqs[j + iter * MAX_EVENTS].offset);
+        cb[j].data = reinterpret_cast<void *>(read_reqs[j + iter * MAX_EVENTS].len);
       }
 
       // initialize `cbs` using `cb` array
@@ -70,6 +81,7 @@ namespace {
                       << ::strerror(-ret) << ", try #" << n_tries + 1;
             exit(-1);
           } else {
+            validate_completions(evts);
             break;
           }
         }
@@ -175,7 +187,7 @@ void LinuxAlignedFileReader::open(const std::string &fname) {
   int flags = O_DIRECT | O_RDONLY | O_LARGEFILE;
   this->file_desc = ::open(fname.c_str(), flags);
   // error checks
-  assert(this->file_desc != -1);
+  if (this->file_desc == -1) throw std::runtime_error("Cannot open direct-I/O file: " + fname);
   std::cerr << "Opened file : " << fname << std::endl;
 }
 
@@ -220,6 +232,8 @@ int LinuxAlignedFileReader::submit_reqs(std::vector<AlignedRead> &read_reqs,
     io_prep_pread(cb.data() + j, this->file_desc, read_reqs[j].buf,
                   read_reqs[j].len,
                   read_reqs[j].offset);
+    // Kernel preserves this value even after the temporary iocb array is freed.
+    cb[j].data = reinterpret_cast<void *>(read_reqs[j].len);
   }
   for (int i = 0; i < n_ops; i++) {
     cbs[i] = cb.data() + i;
@@ -244,4 +258,5 @@ void LinuxAlignedFileReader::get_events(IOContext& ctx, int n_ops) {
     std::cerr << "io_getevents() failed; returned " << ret;
     exit(-1);
   }
+  validate_completions(evts);
 }

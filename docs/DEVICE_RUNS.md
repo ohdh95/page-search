@@ -10,7 +10,7 @@ Use the same partitioned graph, query order/ground truth, L, W, use_ratio, NAND
 geometry/latency, cache capacity/policy, main vCPU/host pCPU across modes. The plan's
 primary configuration is T1, W1, R31, use_ratio1, K10, mem_L0, node cache0,
 SQ/reorder OFF, Next-N OFF; W4 is a second cohort. Use the plan's 4 KiB NAND pages
-and 32 MiB cache when reproducing that configuration. Record the actual settings.
+and 4,915 MiB cache when reproducing that configuration. Record the actual settings.
 
 Pin the helper vCPU to a different physical host CPU. `page_helper_cpu` only pins
 the guest thread; the host mapping is an external validation responsibility.

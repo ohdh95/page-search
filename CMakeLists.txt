@@ -209,4 +209,7 @@ if(BUILD_TESTING)
   target_link_libraries(aio_completion_test PRIVATE starling_page_search_core)
   target_compile_options(aio_completion_test PRIVATE -march=native)
   add_test(NAME aio_completion_validation COMMAND aio_completion_test)
+  add_test(NAME iv_a_retained_backing COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/iv_a_session_test.py
+    ${CMAKE_BINARY_DIR} ${CMAKE_BINARY_DIR}/iv-a-session-validation)
+  set_tests_properties(iv_a_retained_backing PROPERTIES TIMEOUT 300)
 endif()

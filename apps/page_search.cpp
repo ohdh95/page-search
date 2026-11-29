@@ -58,6 +58,9 @@ struct BackendOptions {
   int page_pipeline = 1, search_first_cpu = -1;
   bool pipeline_explicit = false, trace = false, partition_layout = false;
   std::string layout = "auto", experiment_pass_plan;
+  uint64_t query_limit = 0;
+  std::string session_plan;
+  std::shared_ptr<diskann::CmmhIndexBacking> retained_backing;
 };
 
 void print_stats(std::string category, std::vector<float> percentiles,
@@ -89,6 +92,8 @@ int search_disk_index(
     const float use_ratio=1.0,
     const bool use_reorder_data = false,
     const bool use_sq = false) {
+  // A session re-enters this function with a fresh reader/search object while
+  // retaining only the immutable graph allocation and its physical placement.
   if (beamwidth == 0) {
     diskann::cerr << "This executable requires an explicit beamwidth "
                   << "(-W/--beamwidth > 0)." << std::endl;
@@ -145,9 +150,12 @@ int search_disk_index(
     struct stat status {};
     if (::stat(disk_file_path.c_str(), &status) || status.st_size <= 0)
       throw std::runtime_error("Cannot stat CMM-H index: " + disk_file_path);
-    backing = std::make_shared<diskann::CmmhIndexBacking>(backend.numa_node,
-        backend.allocation_bytes ? backend.allocation_bytes : static_cast<uint64_t>(status.st_size));
-    backing->stage_file(disk_file_path);
+    backing = backend.retained_backing;
+    if (!backing) {
+      backing = std::make_shared<diskann::CmmhIndexBacking>(backend.numa_node,
+          backend.allocation_bytes ? backend.allocation_bytes : static_cast<uint64_t>(status.st_size));
+      backing->stage_file(disk_file_path);
+    } else backing->require_staged_file(disk_file_path);
     backing->emit_verification_hooks(std::cout, "starling-page-pipeline");
     if (backend.page_mode != "legacy")
       reader = std::make_shared<PageAccessReader>(backing, parse_page_mode(backend.page_mode), backend.first_cpu);
@@ -247,6 +255,10 @@ int search_disk_index(
     float sigma;
   };
   std::vector<ExperimentPass> passes;
+  if (backend.query_limit) {
+    if (backend.query_limit>query_num) throw std::runtime_error("session query count exceeds input");
+    query_num=backend.query_limit;
+  }
   const size_t available_queries = query_num;
   if (backend.experiment_pass_plan.empty()) {
     for (unsigned L : Lvec)
@@ -441,6 +453,8 @@ int search_disk_index(
   diskann::cout << "Done searching. Results saved." << std::endl;
 
   diskann::aligned_free(query);
+  delete[] gt_ids;
+  delete[] gt_dists;
   return 0;
 }
 
@@ -483,6 +497,8 @@ int main(int argc, char** argv) {
                        "auto/identity/partition; layout is independent of page/beam search");
     desc.add_options()("experiment_pass_plan", po::value<std::string>(&backend.experiment_pass_plan),
                        "Experimental T1 retained index: label mode pipeline L query_count trace sigma per line");
+    desc.add_options()("iv_a_session_plan", po::value<std::string>(&backend.session_plan),
+                       "IV-A gated session: label page_mode W L query_count trace_first trace_count per line; retain graph only");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
                        "IV-A: sync-load/helper-prefetch/helper-immediate-wait/late-load/late-prepare/ssd-async/ssd-sync; legacy retains old beam helpers");
     desc.add_options()("page_helper_cpu", po::value<int>(&backend.first_cpu), "IV-A single helper CPU (distinct from search CPU)");
@@ -699,6 +715,53 @@ int main(int argc, char** argv) {
     return -1;
   }
   try {
+    if (!backend.session_plan.empty()) {
+      if (backend.page_mode=="legacy" || !backend.measurement_wait || !backend.measurement_wait_save ||
+          !backend.experiment_pass_plan.empty() || backend.layout!="partition" || backend.ssd_cache_mib)
+        throw std::invalid_argument("IV-A session requires explicit IV-A mode, partition, GO/SAVE, no legacy plan or host cache");
+      struct Cell {std::string label,mode;unsigned W,L;uint64_t count,first,trace;};
+      std::vector<Cell> cells;std::set<std::string> names;std::ifstream input(backend.session_plan);
+      if (!input) throw std::runtime_error("cannot open IV-A session plan");
+      std::string line;
+      while (std::getline(input,line)) {
+        if (line.empty()) continue;
+        Cell c{};std::string extra;std::istringstream fields(line);
+        if (!(fields>>c.label>>c.mode>>c.W>>c.L>>c.count>>c.first>>c.trace) || fields>>extra ||
+            c.label.empty() || c.label.size()>80 || !std::all_of(c.label.begin(),c.label.end(),
+              [](unsigned char x){return std::isalnum(x)||x=='-'||x=='_';}) || !names.insert(c.label).second ||
+            !c.W || c.W>MAX_N_SECTOR_READS || c.L<K || !c.count || c.first>c.count || c.trace>c.count-c.first)
+          throw std::invalid_argument("invalid or duplicate IV-A session cell");
+        const bool ssd=c.mode=="ssd-async"||c.mode=="ssd-sync";
+        if (ssd!=(backend.storage=="ssd")) throw std::invalid_argument("session backend mismatch");
+        if (!ssd && page_mode_has_helper(parse_page_mode(c.mode)) &&
+            (backend.first_cpu<0 || backend.first_cpu==backend.search_first_cpu))
+          throw std::invalid_argument("session helpers require a distinct explicit helper CPU");
+        cells.push_back(c);
+      }
+      if (cells.empty()) throw std::invalid_argument("empty IV-A session plan");
+      for (const auto &c:cells) {
+        std::cout<<"SESSION_NEXT pass="<<c.label<<std::endl;
+        std::string token;if (!std::getline(std::cin,token)||token!="LOAD") throw std::runtime_error("expected LOAD");
+        if (backend.storage=="cmmh" && !backend.retained_backing) {
+          struct stat st{};if (::stat(disk_file_path.c_str(),&st)||st.st_size<=0) throw std::runtime_error("cannot stat session graph");
+          backend.retained_backing=std::make_shared<diskann::CmmhIndexBacking>(backend.numa_node,
+              backend.allocation_bytes?backend.allocation_bytes:static_cast<uint64_t>(st.st_size));
+          backend.retained_backing->stage_file(disk_file_path);
+        }
+        backend.page_mode=c.mode;backend.helpers=backend.storage=="cmmh"&&page_mode_has_helper(parse_page_mode(c.mode))?1:0;
+        backend.page_pipeline=c.mode=="ssd-sync"||c.mode=="helper-immediate-wait"?0:1;
+        backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;
+        const std::string result=result_path_prefix+"_"+c.label;const std::vector<unsigned> levels{c.L};
+        int rc;
+        if (data_type=="uint8") rc=search_disk_index<uint8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,true,use_ratio);
+        else if (data_type=="float") rc=search_disk_index<float>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,true,use_ratio);
+        else if (data_type=="int8") rc=search_disk_index<int8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,true,use_ratio);
+        else throw std::invalid_argument("unsupported session data type");
+        if (rc) return rc;
+        std::cout<<"SESSION_SAVED pass="<<c.label<<std::endl;
+      }
+      return 0;
+    }
     if (data_type == std::string("float"))
       return search_disk_index<float>(metric, backend, index_path_prefix,
                                       mem_index_path,

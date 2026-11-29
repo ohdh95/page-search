@@ -150,3 +150,18 @@ NAND reads. The analyzer rejects generation changes, enabled Next-N, counter
 rollback and first-touch programs. It reports unverified origin/re-fetch as null.
 It does not align guest events to model service times. Record host NAND trace and
 host CPU separately until clock offset/drift and origin mapping are validated.
+
+## Gated sessions with a retained graph
+
+`--iv_a_session_plan plan.tsv` keeps one immutable CMM-H backing allocation across cells.
+Each line is `label page_mode W L query_count trace_first trace_count`. A session uses one
+backend, graph and query file; each cell constructs fresh reader/search objects and reloads PQ/mapping.
+The helper is created only for helper modes. H remains 1 regardless of W.
+The graph is staged once; the controller must attest identical backing generation/address/PFN samples,
+restore normal timing, clear cache/EPT, and zero counters before **every** cell.
+`SESSION_NEXT pass=...` waits for `LOAD` before initialization; the existing READY/GO and
+SEARCH_MEASURED/SAVE gates delimit measurement; `SESSION_SAVED pass=...` confirms output.
+Output stems are `<result_path>_<label>_<L>`. All cells must use explicit IV-A modes, T1,
+partition layout, both measurement gates, and zero long-term SSD host cache.
+The normal per-invocation path remains available for independent equivalence checks.
+This retention changes setup only; cache warmth is never carried across measured cells.

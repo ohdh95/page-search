@@ -1,0 +1,7 @@
+Release x86-64, GCC 11.4.0, -Ofast -march=native
+page_demand_touch(unsigned char const volatile*):
+       0:	f3 0f 1e fa          	endbr64
+       4:	0f b6 07             	movzbl (%rdi),%eax
+       7:	c3                   	ret
+       8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+       f:	00

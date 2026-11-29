@@ -1,0 +1,34 @@
+{
+  "binary": "/path/to/page-search/build/page_search",
+  "data_type": "uint8",
+  "index_prefix": "/data/bigann360m-bnf",
+  "cmmh_graph": "/data/bigann360m-bnf_disk.index",
+  "ssd_graph": "/mnt/ssd/bigann360m-bnf_disk.index",
+  "query_file": "/data/query-10000.u8bin",
+  "ground_truth": "/data/groundtruth-10000.bin",
+  "input_provenance": "/data/existing-input-provenance.json",
+  "hooks": "/path/to/device-hooks.json",
+  "cmmh_node": 1,
+  "main_cpu": 0,
+  "helper_cpu": 1,
+  "modes": [
+    "sync-load",
+    "helper-prefetch",
+    "helper-immediate-wait",
+    "late-load",
+    "ssd-async",
+    "ssd-sync"
+  ],
+  "widths": [
+    1,
+    4
+  ],
+  "lists": [
+    300
+  ],
+  "use_ratio": 1.0,
+  "repetitions": 3,
+  "trace_count": 0,
+  "timeout_seconds": 86400,
+  "expected_query_count": 10000
+}

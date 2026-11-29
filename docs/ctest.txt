@@ -1,0 +1,21 @@
+Test project <source>/build
+    Start 1: ssd_fifo_cache_contract
+1/8 Test #1: ssd_fifo_cache_contract ..........   Passed    0.05 sec
+    Start 2: cmmh_reader_contract
+2/8 Test #2: cmmh_reader_contract .............   Passed    0.01 sec
+    Start 3: application_trace_analysis
+3/8 Test #3: application_trace_analysis .......   Passed    0.04 sec
+    Start 4: starling_cmmh_equivalence
+4/8 Test #4: starling_cmmh_equivalence ........   Passed   20.62 sec
+    Start 5: iv_a_mailbox
+5/8 Test #5: iv_a_mailbox .....................   Passed    0.09 sec
+    Start 6: iv_a_correctness
+6/8 Test #6: iv_a_correctness .................   Passed    4.62 sec
+    Start 7: iv_a_analysis_controller
+7/8 Test #7: iv_a_analysis_controller .........   Passed    0.32 sec
+    Start 8: nand_counter_control
+8/8 Test #8: nand_counter_control .............   Passed    0.06 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =  25.82 sec

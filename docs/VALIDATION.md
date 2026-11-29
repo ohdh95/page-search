@@ -1,0 +1,61 @@
+# Validation — 2026-11-29
+
+**Implementation and host-RAM validation passed. Actual CMM-H NAND/latency experiments have not been run for these modes.**
+
+| Check | Result |
+|---|---|
+| Release build, GCC 11.4.0 | PASS |
+| CTest | **8/8 PASS** |
+| New IV-A original SSD vs seven access/control modes | **10,584 comparisons PASS** |
+| Existing page/beam/SQ/SSD/CMM-H regression suite | **49,644 comparisons PASS** |
+| Reader ASan + UBSan, leak detection | PASS |
+| Pending helper load overlaps real remaining computation, W1/W4 | PASS |
+| Immediate wait controls: computations while pending | 0 |
+| Helper exception followed by another query on the same index | PASS |
+| Independent brute-force fixture ground truth / Recall output | PASS |
+| One page-start load per selected page; no backing mutation | PASS |
+| Query scratch: no CMM-H sector/last-page allocation | PASS |
+| Release disassembly | `movzbl (%rdi),%eax` present |
+| E0 executable host-RAM smoke, main/helper/DRAM cases | PASS, **NAND not measured** |
+| Controller/analysis unit tests and 36-cell matrix dry run | PASS |
+| Actual device E0 / full 10k performance / LUN-cache conflict validation | **NOT RUN** |
+
+The 10,584 comparisons cover W1/W4, L10/L25, use_ratio0/0.3/1, finite I/O limits
+and unlimited search, seven queries per fixture, two data types and three layouts
+per type. R31 records match BIGANN128 (256 B, 16/page) and DEEP96 (512 B, 8/page).
+Fixtures include exact ties, repeated/shared neighbors, partial last pages and a
+singleton last page. K=10 is checked with unlimited search, K=1 with finite limits.
+
+The build creates an observation-only copy of the pinned original search source.
+`make_reference_observer.py` adds event/digest calls without changing search choices.
+The original files remain byte-for-byte frozen; a separate unchanged reference test
+also checks result bits, request batches and legacy work counts. New comparisons
+check the complete frontier/remaining exact/remaining expansion/target/Top-K sequence,
+not only recall or the digest. The digest is only a compact check for larger runs.
+
+Forced-delay results (test controller, not a device latency measurement):
+
+| W | pipeline | submitted / collected batches | distance computations while helper load pending |
+|---:|---|---:|---:|
+| 1 | ON | 133 / 133 | 793 |
+| 1 | immediate wait | 133 / 133 | 0 |
+| 4 | ON | 48 / 48 | 751 |
+| 4 | immediate wait | 48 / 48 | 0 |
+
+The test controller releases blocked helper loads only at the main completion wait.
+The actual common search loop is observed through build-only callbacks. All search
+computation is asserted to execute on the main thread. This proves the software
+schedule can overlap; it does not predict actual device speedup.
+
+Evidence: [CTest](ctest.txt), [machine-readable summary](validation-summary.json),
+[source hashes](validation-source-sha256.json), [optimized demand load](demand-load-disassembly.txt),
+[upstream/import provenance](import-provenance.json). Test raw fixtures/logs are
+recreated under `build/equivalence-results` and `build/iv-a-validation` and are not
+committed. The validation hash list identifies the exact tested code independently
+of build-directory paths or Git metadata embedded in the executable.
+
+No VM was booted or reconfigured, no sudo was used, and no previous experiment
+results were replaced. Device configuration, PFN mapping, same/different-LUN behavior,
+cache-set conflicts, helper/main NAND origin and host/guest clock calibration remain
+external measurements. See [DEVICE_RUNS.md](DEVICE_RUNS.md) for executable gates,
+NAND counter collection and explicit limits on interpretation.

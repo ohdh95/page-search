@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-29",
+  "scope": "host-RAM implementation validation only",
+  "status": "PASS",
+  "ctest_passed": 8,
+  "ctest_total": 8,
+  "iv_a_exact_comparisons": 10584,
+  "legacy_regression_comparisons": 49644,
+  "asan_ubsan_mailbox": "PASS",
+  "optimized_volatile_load": "movzbl (%rdi),%eax",
+  "forced_pipeline_overlap_W1_W4": "PASS; synchronous wait controls zero pending-distance computations",
+  "helper_failure_query_recovery": "PASS",
+  "ground_truth_recall": "independent brute-force fixture; per-query and aggregate validated",
+  "fixtures": [
+    {
+      "name": "uint8-identity",
+      "dim": 128,
+      "record": 256,
+      "nodes_per_page": 16,
+      "R": 31,
+      "graph_sha256": "4bf6660d0e8d3b84f43580be7421c594367fc8abbae0cf85915af5617cc31c6c"
+    },
+    {
+      "name": "uint8-permuted",
+      "dim": 128,
+      "record": 256,
+      "nodes_per_page": 16,
+      "R": 31,
+      "graph_sha256": "f94bc24f35425b6a98f9c60fe37b0123a027f0639f92d44c758f2305f5368834"
+    },
+    {
+      "name": "uint8-singleton-tail",
+      "dim": 128,
+      "record": 256,
+      "nodes_per_page": 16,
+      "R": 31,
+      "graph_sha256": "11f3d3d4537232c9725f0d89dcacc2f50b0164a4e6d4658b280b7c4f8a039261"
+    },
+    {
+      "name": "float-identity",
+      "dim": 96,
+      "record": 512,
+      "nodes_per_page": 8,
+      "R": 31,
+      "graph_sha256": "f0d91d96c585a3ba2cd2f57d9926f44a2ebcdffd2152ca430be7288ec15eafc3"
+    },
+    {
+      "name": "float-permuted",
+      "dim": 96,
+      "record": 512,
+      "nodes_per_page": 8,
+      "R": 31,
+      "graph_sha256": "bc29dc4cbc29aaec949f94899d17d044c8b9aa60c109dc02f15f37336efb2f5f"
+    },
+    {
+      "name": "float-singleton-tail",
+      "dim": 96,
+      "record": 512,
+      "nodes_per_page": 8,
+      "R": 31,
+      "graph_sha256": "4c3bc574c7a5fc75fd9daa9406543c3ba9b5c403bbf1ca6d37364b516c1599d2"
+    }
+  ],
+  "e0_host_smoke": "PASS; both NUMA nodes ordinary RAM, no device inference",
+  "e0_device_nand": "NOT RUN",
+  "device_performance": "NOT RUN",
+  "device_nand_counts": null,
+  "source_tree_sha256": "c04ff2b8e0fcb2669315dfb08cb8e10b8c8c12c76ec1335908c61aba6341bf83",
+  "source_hash_recipe": "SHA256 of sorted path + space + SHA256(file) + newline; apps/include/src/scripts/tests/configs and CMakeLists.txt",
+  "toolchain": {
+    "cxx": "GCC 11.4.0",
+    "cmake": "4.4.4",
+    "python": "3.13.5",
+    "build_type": "Release",
+    "core_optimization": "-Ofast -march=native"
+  },
+  "validation_commands": [
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build build -j4",
+    "ctest --test-dir build --output-on-failure",
+    "cmake -S . -B build-sanitize -DCMAKE_BUILD_TYPE=Debug -DCMMH_READER_SANITIZERS=ON",
+    "cmake --build build-sanitize --target page_access_test -j4",
+    "ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 build-sanitize/page_access_test"
+  ]
+}

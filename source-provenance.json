@@ -1,0 +1,20 @@
+{
+  "reference": "tests/reference_page_search.cpp",
+  "search_sha256": "a91332b63e4b1dbccd14c48d94fe9368f47c0745b39d5d1cb4d50fecb61e8ba8",
+  "backing_source": "Derived from the local DiskANN-ispass07-page-sigma03 CMM-H backing implementation; sources included in src/ and include/",
+  "scope": "IV-A Page Search: PS-Load H0 and PS-HelperPrefetch fixed H1; one page-start byte demand load; shared original-order loop; SSD async/sync controls",
+  "implementation": "Flat page mapping, immutable direct graph access, no CMM-H sector/last-page buffers, single-in-flight persistent helper mailbox, query/trace metrics, E0 and gated experiment tools",
+  "branch": "main",
+  "reference_source": "tests/reference_page_search.cpp",
+  "repository": "https://github.com/ohdh95/page-search",
+  "development_history": {
+    "buffered_predecessor_commit_in_local_standalone_repository": "8a1a080",
+    "current_validation_run_id": "direct-main-beam-20261127-a1",
+    "import_manifest": "docs/import-provenance.json"
+  },
+  "reference_core_source": "tests/reference_pq_flash_index.cpp",
+  "reference_core_sha256": "c39390ce05e3fd3466869bec63d723b012ec3049b9c8408b3074917fb7985946",
+  "pipeline_baseline_commit": "e08e6ff950cfd0cad2c0da1507de016708b82340",
+  "upstream_repository": "https://github.com/zilliztech/starling",
+  "upstream_commit": "17dc3e8a011533a62374445f53963e951b72883a"
+}

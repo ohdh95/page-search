@@ -1,0 +1,11 @@
+{
+  "needed": false,
+  "reduction_percent": {
+    "1": 20.097719588113982,
+    "4": 23.711533230417892
+  },
+  "criterion": "difference >10 percentage points or sign change",
+  "cmmh_control": null,
+  "ssd_control": null,
+  "late_prepare_real_index_e1": "W1/W4 first32 queries; no optional LatePrepare performance cohort"
+}

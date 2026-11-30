@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "primary_runs": 27,
+  "diagnostic_repeats": 6,
+  "diagnostic_repeats_pooled": false,
+  "traced_full_stream_runs": 9,
+  "e0_repetitions": 3,
+  "equivalent_runs": 56,
+  "required_matrix_complete": true,
+  "pooling_independent_30k": false,
+  "nand_origin_known": false,
+  "clock_calibrated": false,
+  "publication_status_record": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/publication.json"
+}

@@ -1,0 +1,69 @@
+{
+  "conditions": [
+    {
+      "W": 1,
+      "mode": "helper-immediate-wait",
+      "mean_latency_us": [
+        22057.8313951,
+        22060.6652661,
+        26007.4702046
+      ],
+      "cv_percent": 9.75176886980338
+    },
+    {
+      "W": 1,
+      "mode": "helper-prefetch",
+      "mean_latency_us": [
+        16801.7335721,
+        16793.6222721,
+        16792.1011594
+      ],
+      "cv_percent": 0.030831040498872708
+    },
+    {
+      "W": 1,
+      "mode": "late-load",
+      "mean_latency_us": [
+        19002.2725946,
+        18996.9362498,
+        32142.4666484
+      ],
+      "cv_percent": 32.454466449554175
+    },
+    {
+      "W": 1,
+      "mode": "sync-load",
+      "mean_latency_us": [
+        19617.536935,
+        19310.4155026,
+        24133.3979317
+      ],
+      "cv_percent": 12.845880139750237
+    },
+    {
+      "W": 4,
+      "mode": "helper-prefetch",
+      "mean_latency_us": [
+        14904.5020824,
+        15017.1482779,
+        14832.8894736
+      ],
+      "cv_percent": 0.62264820751829
+    },
+    {
+      "W": 4,
+      "mode": "sync-load",
+      "mean_latency_us": [
+        19564.3380056,
+        19557.9702826,
+        19542.5747918
+      ],
+      "cv_percent": 0.05721989953758691
+    }
+  ],
+  "criterion": "sample CV >5% of the original three per-run means",
+  "additional_runs": 6,
+  "original_runs_preserved": true,
+  "extra_runs_pooled_into_primary": false,
+  "execution": "Separate retained session before releasing the backend for finalization"
+}

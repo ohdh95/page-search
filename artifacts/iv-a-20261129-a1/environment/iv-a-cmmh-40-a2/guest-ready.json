@@ -1,0 +1,10 @@
+{
+  "kernel": "6.4.6",
+  "mount": [
+    "exp22stage",
+    "9p",
+    "ro,relatime,access=client,trans=virtio"
+  ],
+  "ann_sha256": "a53419ff9e2e9ef1c3b15a134548ae90f61ce835b373aba265eff05637c21b35",
+  "backend": "cmmh"
+}

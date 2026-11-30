@@ -1,0 +1,16 @@
+{
+  "status": "built",
+  "binary": "/home/ohdh95/graduate_work/Cylon/worktrees/page-femu-20261128/CylonFEMU/build-page-femu/qemu-system-x86_64",
+  "sha256": "47f019526fa2e3ba79eedcdb93b9f9b74706a27c804b6cec839028130869b890",
+  "base_commit": "4f6fbc42e829e19ee18e87f686f6b2e36171a321",
+  "bb_write_source_commit": "4f32bac351257426706f2c99a9ced53bfc00f8f6",
+  "changes": [
+    "ordinary anonymous BBSSD backing",
+    "restore corresponding FEMU BBSSD write mapping",
+    "drain BBSSD FTL on exit",
+    "BBSSD NAND counters and bounded service trace"
+  ],
+  "dependency_manifest": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/femu-af-20261128-a1/dependency-sources.json",
+  "build_log": "build-resume-a1.log",
+  "host_sudo": false
+}

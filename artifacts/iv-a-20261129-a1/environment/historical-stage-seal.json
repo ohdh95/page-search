@@ -1,0 +1,534 @@
+{
+  "links": [
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "identity_disk_index",
+      "source": {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154409958,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_identity_disk.index",
+        "sha256": "b74c65947417019e8b53cff5ce27e717692264347998bee854199a5230e0c188"
+      },
+      "stage": {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154409958,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/identity_disk.index",
+        "sha256": "b74c65947417019e8b53cff5ce27e717692264347998bee854199a5230e0c188"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "identity_map",
+      "source": {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154410019,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_native_identity_part.bin",
+        "sha256": "3a00c1c70e9091102a87097590901e17b6b0eb7d9b264cc601e1f4cde0c68f8b"
+      },
+      "stage": {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154410019,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/identity_part.bin",
+        "sha256": "3a00c1c70e9091102a87097590901e17b6b0eb7d9b264cc601e1f4cde0c68f8b"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "native_margo_disk_index",
+      "source": {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154409974,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_layout_disk.index",
+        "sha256": "b95b9f7f852f5ad5f283dfede8677df2be95ec7b3ac072978a9611ba9d17e4fe"
+      },
+      "stage": {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154409974,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/native_margo_disk.index",
+        "sha256": "b95b9f7f852f5ad5f283dfede8677df2be95ec7b3ac072978a9611ba9d17e4fe"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "native_margo_layout_map",
+      "source": {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154409966,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_part.bin",
+        "sha256": "b06d3c07beee8227a701869523ae33a45d9f3602bd6a18bc6ec9e7a32968856d"
+      },
+      "stage": {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154409966,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/native_margo_part.bin",
+        "sha256": "b06d3c07beee8227a701869523ae33a45d9f3602bd6a18bc6ec9e7a32968856d"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "pq_compressed",
+      "source": {
+        "bytes": 11520000008,
+        "device": 64768,
+        "inode": 154409447,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_pq_compressed.bin",
+        "sha256": "4212c2461f4c28e0b3a542d1f3ddfe3eff7d40b6e324203b453c868dcf6cc518"
+      },
+      "stage": {
+        "bytes": 11520000008,
+        "device": 64768,
+        "inode": 154409447,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/margo_pq_compressed.bin",
+        "sha256": "4212c2461f4c28e0b3a542d1f3ddfe3eff7d40b6e324203b453c868dcf6cc518"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "pq_pivots",
+      "source": {
+        "bytes": 136356,
+        "device": 64768,
+        "inode": 154409446,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_pq_pivots.bin",
+        "sha256": "b76fe89db92f9b63cdbfb7d2740f2c175bdd7bd487d3315339baf4b109b8f2be"
+      },
+      "stage": {
+        "bytes": 136356,
+        "device": 64768,
+        "inode": 154409446,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/margo_pq_pivots.bin",
+        "sha256": "b76fe89db92f9b63cdbfb7d2740f2c175bdd7bd487d3315339baf4b109b8f2be"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "starling_bnf_disk_index",
+      "source": {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154410033,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_native_starling_bnf16_layout_disk.index",
+        "sha256": "56a7b2ac22c48e6cbdba785467f72bf9ecb999be8257a33cf33cbd6d0f10e385"
+      },
+      "stage": {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154410033,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/starling_bnf16_disk.index",
+        "sha256": "56a7b2ac22c48e6cbdba785467f72bf9ecb999be8257a33cf33cbd6d0f10e385"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "starling_bnf_layout_map",
+      "source": {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154410044,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/final/layout_outputs/bigann_360M/margo_native_starling_bnf16_part.bin",
+        "sha256": "e14475dde37a8628564800ab2a59796eaca6a51c304a650756cfb236ab5dd437"
+      },
+      "stage": {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154410044,
+        "link_count": 3,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/starling_bnf16_part.bin",
+        "sha256": "e14475dde37a8628564800ab2a59796eaca6a51c304a650756cfb236ab5dd437"
+      }
+    },
+    {
+      "expected_mode": 365,
+      "hardlink_identity": true,
+      "role": "search_binary",
+      "source": {
+        "bytes": 7875720,
+        "device": 64768,
+        "inode": 168166854,
+        "link_count": 2,
+        "mode": 365,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-28-CMMH-Native-Three-Layout/build/apps/search_disk_index",
+        "sha256": "618747c8d980831401aad06234044a0dea1d0c5009494f5c43ed5dda341a6d7c"
+      },
+      "stage": {
+        "bytes": 7875720,
+        "device": 64768,
+        "inode": 168166854,
+        "link_count": 2,
+        "mode": 365,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/search_disk_index",
+        "sha256": "618747c8d980831401aad06234044a0dea1d0c5009494f5c43ed5dda341a6d7c"
+      }
+    },
+    {
+      "expected_mode": 292,
+      "hardlink_identity": true,
+      "role": "cell_plan",
+      "source": {
+        "bytes": 2478,
+        "device": 64768,
+        "inode": 42228593,
+        "link_count": 2,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/configs/exp28-cmmh-native-three-layout-cells.v2",
+        "sha256": "44a44b29f3ab8856837b477a650d0e1f94602e95cc867813228d51499cb6bfe1"
+      },
+      "stage": {
+        "bytes": 2478,
+        "device": 64768,
+        "inode": 42228593,
+        "link_count": 2,
+        "mode": 292,
+        "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/cells.v2",
+        "sha256": "44a44b29f3ab8856837b477a650d0e1f94602e95cc867813228d51499cb6bfe1"
+      }
+    }
+  ],
+  "namespace": {
+    "device": 64768,
+    "entries": [
+      {
+        "bytes": 2478,
+        "device": 64768,
+        "inode": 42228593,
+        "mode": 292,
+        "name": "cells.v2",
+        "type": "regular"
+      },
+      {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154409958,
+        "mode": 292,
+        "name": "identity_disk.index",
+        "type": "regular"
+      },
+      {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154410019,
+        "mode": 292,
+        "name": "identity_part.bin",
+        "type": "regular"
+      },
+      {
+        "bytes": 11520000008,
+        "device": 64768,
+        "inode": 154409447,
+        "mode": 292,
+        "name": "margo_pq_compressed.bin",
+        "type": "regular"
+      },
+      {
+        "bytes": 136356,
+        "device": 64768,
+        "inode": 154409446,
+        "mode": 292,
+        "name": "margo_pq_pivots.bin",
+        "type": "regular"
+      },
+      {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154409974,
+        "mode": 292,
+        "name": "native_margo_disk.index",
+        "type": "regular"
+      },
+      {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154409966,
+        "mode": 292,
+        "name": "native_margo_part.bin",
+        "type": "regular"
+      },
+      {
+        "bytes": 7875720,
+        "device": 64768,
+        "inode": 168166854,
+        "mode": 365,
+        "name": "search_disk_index",
+        "type": "regular"
+      },
+      {
+        "bytes": 92160004096,
+        "device": 64768,
+        "inode": 154410033,
+        "mode": 292,
+        "name": "starling_bnf16_disk.index",
+        "type": "regular"
+      },
+      {
+        "bytes": 2970000024,
+        "device": 64768,
+        "inode": 154410044,
+        "mode": 292,
+        "name": "starling_bnf16_part.bin",
+        "type": "regular"
+      }
+    ],
+    "entry_count": 10,
+    "entry_digest": "4d30f35614bc153fd1e18c92f80c7ddbaa84232d3d479ebbf6da5a9c3d820989",
+    "inode": 176160783,
+    "mode_after": 365,
+    "mode_before": 493,
+    "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1"
+  },
+  "root": {
+    "device": 64768,
+    "entries_after": [
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168134,
+        "mode": 365,
+        "name": "bin",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176160775,
+        "mode": 509,
+        "name": "bin-exp26",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176160783,
+        "mode": 365,
+        "name": "exp28-native-a1",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168132,
+        "mode": 509,
+        "name": "index",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168143,
+        "mode": 509,
+        "name": "layouts",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168144,
+        "mode": 509,
+        "name": "layouts360",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168135,
+        "mode": 509,
+        "name": "lib",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168161,
+        "mode": 365,
+        "name": "protocol",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176160777,
+        "mode": 509,
+        "name": "protocol-exp26",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168133,
+        "mode": 509,
+        "name": "query",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168160,
+        "mode": 493,
+        "name": "query-orders",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168142,
+        "mode": 509,
+        "name": "smoke1m",
+        "type": "directory"
+      }
+    ],
+    "entries_before": [
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168134,
+        "mode": 365,
+        "name": "bin",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176160775,
+        "mode": 509,
+        "name": "bin-exp26",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176160783,
+        "mode": 493,
+        "name": "exp28-native-a1",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168132,
+        "mode": 509,
+        "name": "index",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168143,
+        "mode": 509,
+        "name": "layouts",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168144,
+        "mode": 509,
+        "name": "layouts360",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168135,
+        "mode": 509,
+        "name": "lib",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168161,
+        "mode": 365,
+        "name": "protocol",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176160777,
+        "mode": 509,
+        "name": "protocol-exp26",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168133,
+        "mode": 509,
+        "name": "query",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168160,
+        "mode": 493,
+        "name": "query-orders",
+        "type": "directory"
+      },
+      {
+        "bytes": 4096,
+        "device": 64768,
+        "inode": 176168142,
+        "mode": 509,
+        "name": "smoke1m",
+        "type": "directory"
+      }
+    ],
+    "entry_count": 12,
+    "entry_digest_after": "af11e48520aee4e9e6cad14cc1c0fed00d488c2428277605d8862ffc530ddc64",
+    "entry_digest_before": "d70d1429ab558173f7e3b648e35c0dbe942735baaf6976cdb0286b342229b624",
+    "inode": 176168131,
+    "mode_after": 365,
+    "mode_before": 509,
+    "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6"
+  },
+  "schema": "exp28-cmmh-native-three-layout-stage-tree-seal/v2",
+  "seal_id": "exp28-frozen-recovery-a2",
+  "status": "seal-contract"
+}

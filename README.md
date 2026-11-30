@@ -1,5 +1,8 @@
 # IV-A Page Search: PS-Load, PS-HelperPrefetch, SSD
 
+<!-- iv-a-device-results -->
+실제 BIGANN360M BNF 장치 실험과 대조군 결과는 [result.md](result.md)에 있습니다. E0·실제 인덱스 동등성·10k 반복 성능과 별도 trace를 검산했습니다.
+
 Starling Page Search의 검색 순서를 공유하는 실험용 구현입니다. 참조 리비전은
 `zilliztech/starling@17dc3e8a011533a62374445f53963e951b72883a`입니다.
 
@@ -18,7 +21,7 @@ Starling Page Search의 검색 순서를 공유하는 실험용 구현입니다.
 `legacy` 모드는 이전 main + W−1 beam helper 구현의 회귀 검증용입니다. IV-A 실행에는
 `--page_mode`를 명시하세요. 이전 실험 결과를 새 모드의 성능 결과로 재사용하지 않습니다.
 
-현재 검증 범위: 호스트 RAM에서 기능·동시성 검증 완료. 실제 CMM-H E0 NAND 검증과
+최초 구현 검증 범위(과거 기록): 호스트 RAM에서 기능·동시성 검증 완료. 당시 실제 CMM-H E0 NAND 검증과
 BIGANN360M/DEEP180M 장치 성능 측정은 별도 실행이 필요합니다. [검증 기록](docs/VALIDATION.md).
 
 ## 빌드와 테스트

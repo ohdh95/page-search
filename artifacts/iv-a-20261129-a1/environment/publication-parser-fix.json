@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "time": "2026-11-30T00:15:04.216628+00:00",
+  "cause": "str.strip removed the leading status-column space in the first git porcelain record; README.md was misparsed as EADME.md",
+  "fix": "Remove trailing newline only; preserve leading porcelain columns",
+  "measurement_changes": false,
+  "raw_measurements_rerun": false,
+  "first_record_preserved": true,
+  "allowed_publication_files": 77
+}

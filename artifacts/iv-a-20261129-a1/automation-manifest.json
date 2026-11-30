@@ -1,0 +1,29 @@
+{
+  "files": {
+    "automation/iv_a_supplement.py": "2e3736e8517ffbbdfcc45cf8ddb7016dd63be5cb7fff1494c240bbc57555579e",
+    "automation/iv_a_measure.py": "cf48b84d0a15c2a7eb0ad3d61a932d8b519faea7c017e959d4a8c44c57a86d7b",
+    "automation/iv_a_finalize.py": "ebe2bab7f54eea9891fa8f94bf257a1ae6376d71f0b02ad84abee895642e0851",
+    "automation/prepare-iv-a-vm.py": "05eda1fb32f158e55853a25031c0dadbecd517ae41be73be3a04a518c7413d15",
+    "automation/iv_a_prepare_publication.py": "dcb093865500133e1a1b8e871e38c4ef3d902521a830285c3f4065e06d5003f8",
+    "automation/iv_a_device.py": "99de1703320fc4920488128c8bb4e950f66e02839ff7792713991f99e4569e09",
+    "automation/iv_a_resume_publication.py": "5c1419056125064206bd8521613cd4c58370faf6929dbb6b812cf8bb148d9621",
+    "automation/iv_a_report.py": "3a915e41b72659a80aebd840f72ce2f7ac7634c0f898262115cfd1fbfa3573c2",
+    "automation/iv_a_boot.py": "1dd8d17076143315f679e71fab968c33b361938999ee012ca61e145e4dc11152",
+    "automation/iv_a_pin.py": "af7217db482373293f08ddfdd46fb4d08f01c9bed46729f7d303d3c0c78b5fe4",
+    "automation/iv_a_collect.py": "cd49aec685836520e81083d53067db4653f60e7a792a736112fd2eedb9a71549",
+    "automation/iv_a_ssd_followup.py": "3210f8b417c168fbf4a729f9099e9c6307285971a531bfec91d9ec4a741f78ef",
+    "automation/iv_a_stage_ssd.py": "473993b6ef92a831c0f9492a4366648a9cee0c46bac32da155e2ba78036540dc"
+  },
+  "scope": "Exact local experiment controllers; require original host Cylon/SSH utility modules and prepared data/VM. No credentials included.",
+  "dependency_paths": [
+    "scripts/run-page-pipeline-retained.py",
+    "scripts/run-ispass36-common.py",
+    "scripts/ispass01-control.py",
+    "scripts/paper06-control.py",
+    "scripts/paper06-stream.py",
+    "scripts/ispass03-thread-cpu.py",
+    "scripts/analyze-ispass03-host.py",
+    "scripts/experiment-host-health.py",
+    "scripts/ispass07-notifications.py"
+  ]
+}

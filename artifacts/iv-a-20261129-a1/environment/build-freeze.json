@@ -1,0 +1,8 @@
+{
+  "commit": "bc35203fcf8d85fc44a4173f39e4af68fdbb5365",
+  "sha256": "fcdc0301d33ec886817661ca8f20cac36b547e892bdaaa45981290122f34b42a",
+  "bytes": 3696800,
+  "tests": "10/10 PASS",
+  "source_dirty": false,
+  "changes": "retained graph setup and GT cleanup; search loop unchanged"
+}

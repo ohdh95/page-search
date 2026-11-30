@@ -1,0 +1,705 @@
+diff --git a/CylonFEMU/hw/femu/backend/dram.c b/CylonFEMU/hw/femu/backend/dram.c
+index 90d021112..b90428776 100644
+--- a/CylonFEMU/hw/femu/backend/dram.c
++++ b/CylonFEMU/hw/femu/backend/dram.c
+@@ -87,6 +87,16 @@ int init_dram_backend(FemuCtrl *n)
+     b->buf_size = buf_size;
+     
+     femu_log("FEMU Backend DRAM size=%ld, buf size=%.1fGB\n", nbytes, buf_size/1024./1024./1024.);
++
++    if (n->femu_mode == FEMU_BBSSD_MODE) {
++        b->logical_space = mmap(NULL,nbytes,PROT_READ|PROT_WRITE,
++                               MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
++        if (b->logical_space == MAP_FAILED) abort();
++        /* Backing storage, not a read cache. Bound to node0 by the launcher. */
++        if (mlock(b->logical_space,nbytes)) { perror("BBSSD mlock"); abort(); }
++        b->buf_space=NULL; b->base_gpa=0;
++        return 0;
++    }
+     b->logical_space = alloc_backend_memory(n->bdev_name, n->bdev_offset, nbytes);
+ 
+     b->buf_space = b->logical_space;
+diff --git a/CylonFEMU/hw/femu/bbssd/bb.c b/CylonFEMU/hw/femu/bbssd/bb.c
+index 84536013b..dd97893e0 100644
+--- a/CylonFEMU/hw/femu/bbssd/bb.c
++++ b/CylonFEMU/hw/femu/bbssd/bb.c
+@@ -23,6 +23,12 @@ static void bb_init(FemuCtrl *n, Error **errp)
+     ssd_init(n);
+ }
+ 
++static void bb_exit(FemuCtrl *n)
++{
++    nvme_quiesce_pollers(n);
++    ssd_reset(n);
++}
++
+ static void bb_flip(FemuCtrl *n, NvmeCmd *cmd)
+ {
+     struct ssd *ssd = n->ssd;
+@@ -104,7 +110,7 @@ int nvme_register_bbssd(FemuCtrl *n)
+     n->ext_ops = (FemuExtCtrlOps) {
+         .state            = NULL,
+         .init             = bb_init,
+-        .exit             = NULL,
++        .exit             = bb_exit,
+         .rw_check_req     = NULL,
+         .admin_cmd        = bb_admin_cmd,
+         .io_cmd           = bb_io_cmd,
+diff --git a/CylonFEMU/hw/femu/bbssd/ftl.c b/CylonFEMU/hw/femu/bbssd/ftl.c
+index 465c36594..a0a5aa356 100644
+--- a/CylonFEMU/hw/femu/bbssd/ftl.c
++++ b/CylonFEMU/hw/femu/bbssd/ftl.c
+@@ -530,6 +530,7 @@ void ssd_init(FemuCtrl *n)
+     struct ssd *ssd = n->ssd;
+     struct ssdparams *spp = &ssd->sp;
+     ssd->b = n->mbe;
++    ssd->page_femu_bb = n->femu_mode == FEMU_BBSSD_MODE;
+     ssd->buffer_way = n->buffer_way;
+ 
+     ftl_assert(ssd);
+@@ -570,9 +571,11 @@ void ssd_reset(FemuCtrl *n)
+ 
+     qatomic_set(&ssd->ftl_should_stop, true);
+     qemu_thread_join(&ssd->ftl_thread);
+-    femu_kvm_spte_batch_begin();
+-    buffer_clear(&ssd->dram_buffer);
+-    femu_kvm_spte_batch_end(NULL, NULL);
++    if (!ssd->page_femu_bb) {
++        femu_kvm_spte_batch_begin();
++        buffer_clear(&ssd->dram_buffer);
++        femu_kvm_spte_batch_end(NULL, NULL);
++    }
+ 
+     /* Todo: Free malloced ssd internals*/
+ }
+@@ -634,8 +637,8 @@ static inline struct nand_page *get_pg(struct ssd *ssd, struct ppa *ppa)
+     return &(blk->pg[ppa->g.pg]);
+ }
+ 
+-static uint64_t ssd_advance_status(struct ssd *ssd, struct ppa *ppa, struct
+-        nand_cmd *ncmd)
++static uint64_t ssd_advance_status_traced(struct ssd *ssd, struct ppa *ppa, struct
++        nand_cmd *ncmd, IspassNandSchedule *schedule)
+ {
+     int c = ncmd->cmd;
+     uint64_t cmd_stime = (ncmd->stime == 0) ? \
+@@ -645,6 +648,16 @@ static uint64_t ssd_advance_status(struct ssd *ssd, struct ppa *ppa, struct
+     struct nand_lun *lun = get_lun(ssd, ppa);
+     uint64_t lat = 0;
+ 
++
++    if (ssd->page_femu_bb) {
++        if (c==NAND_READ) {
++            if (ncmd->type==USER_IO) qatomic_inc(&ssd->pf.demand);
++            else qatomic_inc(&ssd->pf.gc_reads);
++        } else if (c==NAND_WRITE) {
++            if (ncmd->type==USER_IO) qatomic_inc(&ssd->pf.programs);
++            else qatomic_inc(&ssd->pf.gc_programs);
++        } else if (c==NAND_ERASE) qatomic_inc(&ssd->pf.erases);
++    }
+     switch (c) {
+     case NAND_READ:
+         /* read: perform NAND cmd first */
+@@ -652,6 +665,18 @@ static uint64_t ssd_advance_status(struct ssd *ssd, struct ppa *ppa, struct
+                      lun->next_lun_avail_time;
+         lun->next_lun_avail_time = nand_stime + spp->pg_rd_lat;
+         lat = lun->next_lun_avail_time - cmd_stime;
++
++        if (ssd->page_femu_bb && qatomic_read(&ssd->pf.enabled)) {
++            if (ssd->pf.count < ssd->pf.capacity) {
++                PageFemuRecord *r=&ssd->pf.records[ssd->pf.count++];
++                *r=(PageFemuRecord){.lpn=get_rmap_ent(ssd,ppa),
++                    .request_ns=cmd_stime,.issued_ns=qemu_clock_get_ns(QEMU_CLOCK_REALTIME),
++                    .start_ns=nand_stime,.end_ns=lun->next_lun_avail_time,
++                    .command=c,.type=ncmd->type,.channel=ppa->g.ch,.lun=ppa->g.lun};
++            } else ssd->pf.dropped++;
++        }
++        ispass_set_schedule(schedule, cmd_stime, nand_stime,
++                            lun->next_lun_avail_time, ppa->g.ch, ppa->g.lun);
+ #if 0
+         lun->next_lun_avail_time = nand_stime + spp->pg_rd_lat;
+ 
+@@ -705,6 +730,12 @@ static uint64_t ssd_advance_status(struct ssd *ssd, struct ppa *ppa, struct
+     return lat;
+ }
+ 
++static uint64_t ssd_advance_status(struct ssd *ssd, struct ppa *ppa,
++                                    struct nand_cmd *ncmd)
++{
++    return ssd_advance_status_traced(ssd, ppa, ncmd, NULL);
++}
++
+ /* update SSD status about one page from PG_VALID -> PG_VALID */
+ static void mark_page_invalid(struct ssd *ssd, struct ppa *ppa)
+ {
+@@ -967,7 +998,8 @@ static uint64_t ssd_read(struct ssd *ssd, NvmeRequest *req)
+     for (lpn = start_lpn; lpn <= end_lpn; lpn++) {
+         ppa = get_maptbl_ent(ssd, lpn);
+         if (!mapped_ppa(&ppa) || !valid_ppa(ssd, &ppa)) {
+-            //printf("%s,lpn(%" PRId64 ") not mapped to valid ppa\n", ssd->ssdname, lpn);
++            if (ssd->page_femu_bb) qatomic_inc(&ssd->pf.unmapped_reads);
++            // Unmapped reads do not issue NAND service.
+             //printf("Invalid ppa,ch:%d,lun:%d,blk:%d,pl:%d,pg:%d,sec:%d\n",
+             //ppa.g.ch, ppa.g.lun, ppa.g.blk, ppa.g.pl, ppa.g.pg, ppa.g.sec);
+             continue;
+@@ -992,16 +1024,9 @@ static uint64_t ssd_write(struct ssd *ssd, NvmeRequest *req)
+     uint64_t start_lpn = lba / spp->secs_per_pg;
+     uint64_t end_lpn = (lba + len - 1) / spp->secs_per_pg;
+     struct ppa ppa;
+-    lpn_t lpn;
+-    // uint64_t victim_lpn=0;
+-    uint64_t maxlat = 0;
+-    uint64_t sublat;
++    uint64_t lpn;
++    uint64_t curlat = 0, maxlat = 0;
+     int r;
+-    struct buffer *buffer = &ssd->dram_buffer;
+-    struct buffer_entry *bentry;
+-    // struct nand_lun *new_lun;
+-    bool hitcheck = true;
+-    // bool dirty;
+ 
+     if (end_lpn >= spp->tt_pgs) {
+         ftl_err("start_lpn=%"PRIu64",tt_pgs=%d\n", start_lpn, ssd->sp.tt_pgs);
+@@ -1015,95 +1040,38 @@ static uint64_t ssd_write(struct ssd *ssd, NvmeRequest *req)
+     }
+ 
+     for (lpn = start_lpn; lpn <= end_lpn; lpn++) {
+-        bentry = buffer_lookup_entry(buffer, lpn);
+-
+-        if (bentry) {//buffer hit must not be happened
+-            // printf("[W_Buffer]: lpn(%" PRId64 ") cache hit!! %s. THIS MUST NOT BE HAPPENED!!\n", lpn, ssd->ssdname);
+-            
+-            bentry->dirty = true;
+-            buffer_insert_entry(buffer, bentry);
+-        }
+-        else {//buffer miss
+-            hitcheck = false;
+-            // while (buffer_full(buffer)) {
+-            //     victim_entry = buffer_select_victim(buffer);
+-            //     victim_lpn = victim_entry->lpn;
+-            //     dirty = victim_entry->dirty;
+-
+-            //     buffer_evict_victim(buffer, victim_entry);
+-
+-            //     if (!dirty)
+-            //         continue;
+-                
+-			//     ppa = get_maptbl_ent(ssd, victim_lpn);
+-            //     if (mapped_ppa(&ppa)) {
+-            //         /* update old page information first */
+-            //         mark_page_invalid(ssd, &ppa);
+-            //         set_rmap_ent(ssd, INVALID_LPN, &ppa);
+-            //     }
+-
+-            //     /* new write */
+-            //     ppa = get_new_page(ssd);
+-            //     /* update maptbl */
+-            //     set_maptbl_ent(ssd, victim_lpn, &ppa);
+-            //     /* update rmap */
+-            //     set_rmap_ent(ssd, victim_lpn, &ppa);
+-
+-            //     mark_page_valid(ssd, &ppa);
+-
+-            //     /* need to advance the write pointer here */
+-            //     ssd_advance_write_pointer(ssd);
+-
+-            //     struct nand_cmd swr;
+-            //     swr.type = USER_IO;
+-            //     swr.cmd = NAND_WRITE;
+-            //     swr.stime = req->stime;
+-            //     /* get latency statistics */
+-            //     curlat = ssd_advance_status(ssd, &ppa, &swr);
+-            //     maxlat = (curlat > maxlat) ? curlat : maxlat;
+-
+-            //     new_lun = get_lun(ssd, &ppa);
+-            //     new_lun->evict_endtime = new_lun->next_lun_avail_time;
+-
+-            //     maxlat = (curlat > maxlat) ? curlat : maxlat;
+-            // }
+-
+-            /* Fetch page from NAND to DRAM buffer*/
+-            ppa = get_maptbl_ent(ssd, lpn);
+-            if (!mapped_ppa(&ppa) || !valid_ppa(ssd, &ppa)) {
+-                //printf("%s,lpn(%" PRId64 ") not mapped to valid ppa\n", ssd->ssdname, lpn);
+-                //printf("Invalid ppa,ch:%d,lun:%d,blk:%d,pl:%d,pg:%d,sec:%d\n",
+-                //ppa.g.ch, ppa.g.lun, ppa.g.blk, ppa.g.pl, ppa.g.pg, ppa.g.sec);
+-                continue;
+-            }
+-
+-            struct nand_cmd srd;
+-            srd.type = USER_IO;
+-            srd.cmd = NAND_READ;
+-            srd.stime = req->stime;
+-            sublat = ssd_advance_status(ssd, &ppa, &srd);
+-            maxlat = (sublat > maxlat) ? sublat : maxlat;
+-
+-            bentry = buffer_entry_init(buffer, lpn);
+-            buffer_insert_entry(buffer, bentry);
++        ppa = get_maptbl_ent(ssd, lpn);
++        if (mapped_ppa(&ppa)) {
++            /* update old page information first */
++            mark_page_invalid(ssd, &ppa);
++            set_rmap_ent(ssd, INVALID_LPN, &ppa);
+         }
+ 
+-        /* Copy to BUFFER backend for consistency */
+-        // ppa = get_maptbl_ent(ssd, lpn);
+-        // buf_idx = bentry->idx;
+-        
+-        // if (mapped_ppa(&ppa) && valid_ppa(ssd, &ppa)) {
+-        //     backend_memcpy(ssd, ppa, buf_idx, NAND_TO_BUF);
+-        // }
++        /* new write */
++        ppa = get_new_page(ssd);
++        /* update maptbl */
++        set_maptbl_ent(ssd, lpn, &ppa);
++        /* update rmap */
++        set_rmap_ent(ssd, lpn, &ppa);
++
++        mark_page_valid(ssd, &ppa);
++
++        /* need to advance the write pointer here */
++        ssd_advance_write_pointer(ssd);
++
++        struct nand_cmd swr;
++        swr.type = USER_IO;
++        swr.cmd = NAND_WRITE;
++        swr.stime = req->stime;
++        /* get latency statistics */
++        curlat = ssd_advance_status(ssd, &ppa, &swr);
++        maxlat = (curlat > maxlat) ? curlat : maxlat;
+     }
+-    
+-    if(hitcheck == true){
+-		ssd->sp.write_hit_cnt++;
+-	}
+ 
+     return maxlat;
+ }
+ 
++
+ // static uint64_t evict_victim(struct ssd *ssd)
+ // {
+ //     struct buffer *buffer = &ssd->dram_buffer;
+@@ -1206,7 +1174,7 @@ static void publish_cxl_pending_fill(struct buffer *buffer,
+     }
+ }
+ 
+-static void retire_cxl_pending_fill(struct buffer *buffer,
++static void retire_cxl_pending_fill(FemuCtrl *n, struct buffer *buffer,
+                                     CylonCxlPendingFill *fill)
+ {
+     struct cxl_req *waiter;
+@@ -1222,13 +1190,16 @@ static void retire_cxl_pending_fill(struct buffer *buffer,
+         qatomic_inc(&buffer->cxl_prefetch_completed);
+     }
+     while ((waiter = cylon_cxl_pending_pop_waiter(fill))) {
++        /* Snapshot before the signal: the producer may release its request
++         * immediately after waking. Never touch it after complete_cxl_req. */
++        femu_ispass_trace_event(n, &waiter->ispass_trace, fill->lpn, ISP_PAGE_READY);
+         complete_cxl_req(waiter);
+     }
+     cylon_cxl_pending_fill_free(fill);
+ }
+ 
+ static void complete_ready_cxl_pending_fills(
+-    struct buffer *buffer, CylonCxlPendingTracker *tracker)
++    FemuCtrl *n, struct buffer *buffer, CylonCxlPendingTracker *tracker)
+ {
+     uint64_t now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
+     CylonCxlPendingFill *fill;
+@@ -1243,6 +1214,7 @@ static void complete_ready_cxl_pending_fills(
+ 
+     femu_kvm_spte_batch_begin();
+     while ((fill = cylon_cxl_pending_pop_ready(tracker, now))) {
++        femu_ispass_trace_completed(n, &fill->ispass_trace, fill->lpn, now);
+         publish_cxl_pending_fill(buffer, fill);
+         g_queue_push_tail(&completed, fill);
+         now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
+@@ -1251,7 +1223,8 @@ static void complete_ready_cxl_pending_fills(
+     record_cxl_tlb_batch(buffer, pages, flushes);
+ 
+     while ((fill = g_queue_pop_head(&completed))) {
+-        retire_cxl_pending_fill(buffer, fill);
++        femu_ispass_trace_pending(n, &fill->ispass_trace, fill->lpn, tracker->count);
++        retire_cxl_pending_fill(n, buffer, fill);
+     }
+ }
+ 
+@@ -1329,14 +1302,14 @@ static void schedule_next_n_prefetches(FemuCtrl *n, struct ssd *ssd,
+     }
+ }
+ 
+-static void drain_cxl_pending_fills(struct buffer *buffer,
++static void drain_cxl_pending_fills(FemuCtrl *n, struct buffer *buffer,
+                                     CylonCxlPendingTracker *tracker)
+ {
+     while (cylon_cxl_pending_peek(tracker)) {
+         CylonCxlPendingFill *next;
+         uint64_t now;
+ 
+-        complete_ready_cxl_pending_fills(buffer, tracker);
++        complete_ready_cxl_pending_fills(n, buffer, tracker);
+         next = cylon_cxl_pending_peek(tracker);
+         if (!next) {
+             break;
+@@ -1411,7 +1384,7 @@ static void *ftl_thread(void *arg)
+     bool skip = false;
+ #endif
+     while (1) {
+-        complete_ready_cxl_pending_fills(buffer, &pending);
++        complete_ready_cxl_pending_fills(n, buffer, &pending);
+ 
+         if (qatomic_read(&ssd->ftl_should_stop) &&
+             (!ssd->cxl_req || !femu_ring_count(ssd->cxl_req)) &&
+@@ -1435,6 +1408,8 @@ static void *ftl_thread(void *arg)
+                 abort();
+             }
+             assert(creq != NULL);
++            femu_ispass_trace_dequeued(n, &creq->ispass_trace, creq->lpn);
++            femu_ispass_trace_pending(n, &creq->ispass_trace, creq->lpn, pending.count);
+             if (!cylon_cxl_request_mark_dequeued(&creq->lifetime)) {
+                 ftl_err("CXL request dequeue state differs: seq=%" PRIu64
+                         " state=%u\n", creq->lifetime.sequence,
+@@ -1444,7 +1419,7 @@ static void *ftl_thread(void *arg)
+ #ifdef LSA_TROLL
+             if (creq->ncmd.cmd >= BUF_PRINT_STAT) {
+                 /* Control requests close the preceding measurement window. */
+-                drain_cxl_pending_fills(buffer, &pending);
++                drain_cxl_pending_fills(n, buffer, &pending);
+             }
+             switch (creq->ncmd.cmd) {
+             case BUF_PRINT_STAT:
+@@ -1501,12 +1476,15 @@ static void *ftl_thread(void *arg)
+                     buffer->write_hit++;
+                 }
+                 buffer_insert_entry(buffer, bentry);
++                femu_ispass_trace_event(n, &creq->ispass_trace, lpn, ISP_PAGE_READY);
+                 complete_cxl_req(creq);
+                 continue;
+             }
+ 
++            femu_ispass_trace_miss(n, &creq->ispass_trace, lpn);
+             fill = cylon_cxl_pending_lookup(&pending, lpn);
+             if (fill) {
++                femu_ispass_trace_join(n, &creq->ispass_trace, &fill->ispass_trace, lpn);
+                 if (read) {
+                     buffer->read_miss++;
+                 } else {
+@@ -1528,10 +1506,14 @@ static void *ftl_thread(void *arg)
+                 buffer->write_miss++;
+             }
+ 
++            femu_ispass_trace_new_fill(&creq->ispass_trace);
+             ppa = get_maptbl_ent(ssd, lpn);
+             if (mapped_ppa(&ppa) && valid_ppa(ssd, &ppa)) {
+                 creq->ncmd.cmd = NAND_READ;
+-                lat = ssd_advance_status(ssd, &ppa, &creq->ncmd);
++                femu_ispass_trace_issued(n, &creq->ispass_trace, lpn);
++                lat = ssd_advance_status_traced(ssd, &ppa, &creq->ncmd,
++                    creq->ispass_trace.epoch ? &creq->ispass_trace.model : NULL);
++                femu_ispass_trace_service(n, &creq->ispass_trace, lpn);
+                 qatomic_inc(&buffer->cxl_mapped_nand_reads);
+             } else {
+                 struct ppa new_ppa = get_new_page(ssd);
+@@ -1558,6 +1540,9 @@ static void *ftl_thread(void *arg)
+                 abort();
+             }
+             fill->dirty = !read;
++            fill->ispass_trace = creq->ispass_trace;
++            femu_ispass_trace_event(n, &creq->ispass_trace, lpn, ISP_FILL_CREATED);
++            femu_ispass_trace_pending(n, &creq->ispass_trace, lpn, pending.count);
+             qatomic_inc(&buffer->cxl_pending_current);
+             update_cxl_pending_peak(buffer, &pending);
+             cylon_cxl_pending_add_waiter(fill, creq);
+@@ -1602,9 +1587,11 @@ static void *ftl_thread(void *arg)
+             ftl_assert(req);
+             switch (req->cmd.opcode) {
+             case NVME_CMD_WRITE:
++                if (ssd->page_femu_bb) qatomic_inc(&ssd->pf.nvme_writes);
+                 lat = ssd_write(ssd, req);
+                 break;
+             case NVME_CMD_READ:
++                if (ssd->page_femu_bb) qatomic_inc(&ssd->pf.nvme_reads);
+                 lat = ssd_read(ssd, req);
+                 break;
+             case NVME_CMD_DSM:
+@@ -1675,3 +1662,86 @@ int flush_pg(struct ssd* ssd, lpn_t lpn)
+ // }
+     return 0;
+ }
++
++
++static char *page_femu_status(Object *obj, Error **errp)
++{
++    FemuCtrl *n = FEMU(obj);
++    struct ssd *s = n->ssd;
++    if (!s || n->femu_mode != FEMU_BBSSD_MODE) {
++        error_setg(errp, "page-femu requires a realized BBSSD");
++        return NULL;
++    }
++    return g_strdup_printf("{\"schema\":\"page-femu-nand/v1\","
++        "\"demand\":%"PRIu64",\"gc_reads\":%"PRIu64","
++        "\"programs\":%"PRIu64",\"gc_programs\":%"PRIu64","
++        "\"erases\":%"PRIu64",\"unmapped_reads\":%"PRIu64","
++        "\"nvme_reads\":%"PRIu64",\"nvme_writes\":%"PRIu64","
++        "\"read_ns\":%d,\"program_ns\":%d,\"erase_ns\":%d,"
++        "\"channel_ns\":%d,\"pages\":%d,\"page_bytes\":%d,"
++        "\"channels\":%d,\"luns_per_channel\":%d,"
++        "\"pages_per_block\":%d,\"blocks_per_plane\":%d,\"planes\":%d,"
++        "\"device_data_cache\":false,\"prefetch\":0,"
++        "\"trace_enabled\":%s,\"trace_rows\":%"PRIu64",\"dropped\":%"PRIu64"}",
++        qatomic_read(&s->pf.demand),qatomic_read(&s->pf.gc_reads),
++        qatomic_read(&s->pf.programs),qatomic_read(&s->pf.gc_programs),
++        qatomic_read(&s->pf.erases),qatomic_read(&s->pf.unmapped_reads),
++        qatomic_read(&s->pf.nvme_reads),qatomic_read(&s->pf.nvme_writes),
++        s->sp.pg_rd_lat,s->sp.pg_wr_lat,s->sp.blk_er_lat,s->sp.ch_xfer_lat,
++        s->sp.tt_pgs,s->sp.secsz*s->sp.secs_per_pg,s->sp.nchs,s->sp.luns_per_ch,
++        s->sp.pgs_per_blk,s->sp.blks_per_pl,s->sp.pls_per_lun,
++        s->pf.enabled?"true":"false",s->pf.count,s->pf.dropped);
++}
++
++static void page_femu_control(Object *obj, const char *value, Error **errp)
++{
++    FemuCtrl *n = FEMU(obj);
++    struct ssd *s = n->ssd;
++    if (!s || n->femu_mode != FEMU_BBSSD_MODE) {
++        error_setg(errp, "page-femu requires a realized BBSSD"); return;
++    }
++    if (!strcmp(value,"reset")) {
++        if (s->pf.enabled) { error_setg(errp,"trace is active"); return; }
++        qatomic_set(&s->pf.demand,0); qatomic_set(&s->pf.gc_reads,0);
++        qatomic_set(&s->pf.programs,0); qatomic_set(&s->pf.gc_programs,0);
++        qatomic_set(&s->pf.erases,0); qatomic_set(&s->pf.unmapped_reads,0);
++        qatomic_set(&s->pf.nvme_reads,0); qatomic_set(&s->pf.nvme_writes,0);
++    } else if (g_str_has_prefix(value,"timing:")) {
++        char *end; unsigned long ns=strtoul(value+7,&end,10);
++        if (*end || (ns!=0 && ns!=20000 && ns!=40000 && ns!=80000) || s->pf.enabled) {
++            error_setg(errp,"unsupported latency or active trace"); return;
++        }
++        s->sp.pg_rd_lat=ns; s->sp.pg_wr_lat=200000;
++        s->sp.blk_er_lat=2000000; s->sp.ch_xfer_lat=0;
++    } else if (g_str_has_prefix(value,"start:")) {
++        if (s->pf.enabled || s->pf.records || value[6]!='/') {
++            error_setg(errp,"trace already allocated or nonabsolute output"); return;
++        }
++        FILE *probe=fopen(value+6,"wx");
++        if (!probe) { error_setg_errno(errp,errno,"fresh trace file required"); return; }
++        fclose(probe);
++        s->pf.capacity=2000000;
++        s->pf.records=g_new0(PageFemuRecord,s->pf.capacity);
++        s->pf.path=g_strdup(value+6); s->pf.count=0; s->pf.dropped=0;
++        qatomic_set(&s->pf.enabled,true);
++    } else if (!strcmp(value,"stop")) {
++        if (!s->pf.enabled) { error_setg(errp,"trace not active"); return; }
++        qatomic_set(&s->pf.enabled,false);
++        FILE *f=fopen(s->pf.path,"w");
++        if (!f) { error_setg_errno(errp,errno,"trace export"); return; }
++        fprintf(f,"sequence,lpn,command,type,request_ns,issued_ns,service_start_ns,service_end_ns,channel,lun\n");
++        for (uint64_t i=0;i<s->pf.count;i++) {
++            PageFemuRecord *r=&s->pf.records[i];
++            fprintf(f,"%"PRIu64",%"PRIu64",%u,%u,%"PRIu64",%"PRIu64",%"PRIu64",%"PRIu64",%u,%u\n",
++                i,r->lpn,r->command,r->type,r->request_ns,r->issued_ns,r->start_ns,r->end_ns,r->channel,r->lun);
++        }
++        int failed=ferror(f); if (fclose(f)) failed=1;
++        g_free(s->pf.records); s->pf.records=NULL; g_free(s->pf.path); s->pf.path=NULL;
++        if (failed || s->pf.dropped) error_setg(errp,"incomplete NAND trace");
++    } else { error_setg(errp,"unknown page-femu command"); }
++}
++
++void page_femu_register(ObjectClass *oc)
++{
++    object_class_property_add_str(oc,"page-femu",page_femu_status,page_femu_control);
++}
+diff --git a/CylonFEMU/hw/femu/bbssd/ftl.h b/CylonFEMU/hw/femu/bbssd/ftl.h
+index 81866e9d2..eab70d81c 100644
+--- a/CylonFEMU/hw/femu/bbssd/ftl.h
++++ b/CylonFEMU/hw/femu/bbssd/ftl.h
+@@ -2,6 +2,7 @@
+ #define __FEMU_FTL_H
+ 
+ #include "../nvme.h"
++#include "../ispass-trace.h"
+ #include "buffer.h"
+ #include "ftl-map-digest.h"
+ #include "../cxlssd/cxl-request-lifetime.h"
+@@ -223,6 +224,7 @@ enum {
+ };
+ 
+ struct cxl_req {
++    IspassRequestTrace ispass_trace;
+     /* request */
+     struct nand_cmd ncmd;
+     lpn_t lpn;
+@@ -234,8 +236,23 @@ struct cxl_req {
+     CylonCxlRequestLifetime lifetime;
+ };
+ 
++
++typedef struct PageFemuRecord {
++    uint64_t lpn,request_ns,issued_ns,start_ns,end_ns;
++    uint32_t command,type,channel,lun;
++} PageFemuRecord;
++typedef struct PageFemuStats {
++    uint64_t demand,gc_reads,programs,gc_programs,erases,unmapped_reads;
++    uint64_t nvme_reads,nvme_writes,count,capacity,dropped;
++    bool enabled;
++    PageFemuRecord *records;
++    char *path;
++} PageFemuStats;
++void page_femu_register(ObjectClass *oc);
+ struct ssd {
+     char *ssdname;
++    bool page_femu_bb;
++    PageFemuStats pf;
+     struct ssdparams sp;
+     struct ssd_channel *ch;
+     struct SsdDramBackend *b;
+diff --git a/CylonFEMU/hw/femu/cxlssd/cxl-pending-fill.h b/CylonFEMU/hw/femu/cxlssd/cxl-pending-fill.h
+index 9650bca34..b75064b28 100644
+--- a/CylonFEMU/hw/femu/cxlssd/cxl-pending-fill.h
++++ b/CylonFEMU/hw/femu/cxlssd/cxl-pending-fill.h
+@@ -2,6 +2,7 @@
+ #define CYLON_CXL_PENDING_FILL_H
+ 
+ #include "qemu/queue.h"
++#include "../ispass-trace.h"
+ 
+ /*
+  * A pending fill is owned exclusively by the single FEMU FTL thread.  The
+@@ -9,6 +10,7 @@
+  * ready_time_ns, so its SPTE remains MMIO while modeled NAND I/O is active.
+  */
+ typedef struct CylonCxlPendingFill {
++    IspassRequestTrace ispass_trace;
+     uint64_t lpn;
+     uint64_t ready_time_ns;
+     bool dirty;
+diff --git a/CylonFEMU/hw/femu/cxlssd/cxlssd.c b/CylonFEMU/hw/femu/cxlssd/cxlssd.c
+index c2e4d8096..243d4fd28 100644
+--- a/CylonFEMU/hw/femu/cxlssd/cxlssd.c
++++ b/CylonFEMU/hw/femu/cxlssd/cxlssd.c
+@@ -50,6 +50,10 @@ static CxlEnqueueResult cxl_request_try_enqueue(FemuCtrl *n,
+     /* Serialize request publication with the shutdown admission gate. */
+     qemu_mutex_lock(&n->cxl_req_gate);
+     accepting = n->cxl_accept_requests;
++    if (request->ncmd.cmd == CXL_READ || request->ncmd.cmd == CXL_WRITE) {
++        femu_ispass_trace_prepare(n, &request->ispass_trace,
++                                 request->ncmd.cmd == CXL_READ);
++    }
+     rc = accepting ?
+         femu_ring_enqueue(n->cxl_req, (void *)&request, 1) : 0;
+     qemu_mutex_unlock(&n->cxl_req_gate);
+@@ -212,7 +216,8 @@ static uint16_t cxlssd_admin_cmd(FemuCtrl *n, NvmeCmd *cmd)
+     }
+ }
+ 
+-static void wait_for_buf_update(FemuCtrl *n, uint64_t addr, int c)
++static void wait_for_buf_update(FemuCtrl *n, uint64_t addr, int c,
++                                IspassRequestTrace *completed_trace)
+ {   
+     bool had_bql;
+     uint64_t now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
+@@ -245,6 +250,8 @@ static void wait_for_buf_update(FemuCtrl *n, uint64_t addr, int c)
+                  cylon_cxl_request_state(&myreq->lifetime));
+         abort();
+     }
++    femu_ispass_trace_event(n, &myreq->ispass_trace, lpn, ISP_REQUEST_WAIT_END);
++    if (completed_trace) *completed_trace = myreq->ispass_trace;
+     if (had_bql) {
+         qemu_mutex_lock_iothread();
+     }
+@@ -275,6 +282,7 @@ static MemTxResult cxlssd_mem_read(void *opaque, uint64_t addr, uint64_t *data,
+ 
+     FemuCtrl *n = (FemuCtrl*)opaque;
+     struct buffer *buffer = &n->ssd->dram_buffer;
++    IspassRequestTrace completed_trace = {0};
+     assert(addr < n->mbe->size);
+     qatomic_inc(&buffer->cxl_mmio_read_callbacks);
+     // qemu_mutex_lock(&n->mutex);
+@@ -312,12 +320,13 @@ static MemTxResult cxlssd_mem_read(void *opaque, uint64_t addr, uint64_t *data,
+     // }
+ 
+     if (!n->cxl_skip_ftl) {
+-        wait_for_buf_update(n, addr, CXL_READ);
++        wait_for_buf_update(n, addr, CXL_READ, &completed_trace);
+     } else {
+         qatomic_inc(&buffer->cxl_skip_ftl_bypasses);
+     }
+     /* Do not expose backing data before the modeled fill has completed. */
+     memcpy(data, backend_addr, size);
++    femu_ispass_trace_event(n, &completed_trace, addr >> 12, ISP_CALLBACK_RETURN);
+     // qemu_mutex_unlock(&n->mutex);
+     return MEMTX_OK;
+ }
+@@ -335,6 +344,7 @@ static MemTxResult cxlssd_mem_write(void *opaque, uint64_t addr, uint64_t data,
+     // }
+     
+     FemuCtrl *n = (FemuCtrl*)opaque;
++    IspassRequestTrace write_trace = {0};
+     assert(addr < n->mbe->size);
+     // qemu_mutex_lock(&n->mutex);
+     // printf("[tid %d] write 0x%lx, size: %u\n", gettid(), addr, size);
+@@ -376,7 +386,8 @@ static MemTxResult cxlssd_mem_write(void *opaque, uint64_t addr, uint64_t data,
+     // }
+     
+     if(!n->cxl_skip_ftl)
+-        wait_for_buf_update(n, addr, CXL_WRITE);
++        wait_for_buf_update(n, addr, CXL_WRITE, &write_trace);
++    femu_ispass_trace_event(n, &write_trace, addr >> 12, ISP_CALLBACK_RETURN);
+     // qemu_mutex_unlock(&n->mutex);
+     return MEMTX_OK;
+ }
+diff --git a/CylonFEMU/hw/femu/femu.c b/CylonFEMU/hw/femu/femu.c
+index 5c6e8e3e0..84dfc27c7 100644
+--- a/CylonFEMU/hw/femu/femu.c
++++ b/CylonFEMU/hw/femu/femu.c
+@@ -2,6 +2,7 @@
+ #include "hw/qdev-properties.h"
+ 
+ #include "./nvme.h"
++#include "ispass-trace.h"
+ 
+ #define NVME_SPEC_VER (0x00010400)
+ 
+@@ -715,8 +716,11 @@ static const VMStateDescription femu_vmstate = {
+     .unmigratable = 1,
+ };
+ 
++extern void page_femu_register(ObjectClass *oc);
+ static void femu_class_init(ObjectClass *oc, void *data)
+ {
++    femu_ispass_trace_register(oc);
++    page_femu_register(oc);
+     DeviceClass *dc = DEVICE_CLASS(oc);
+     PCIDeviceClass *pc = PCI_DEVICE_CLASS(oc);
+ 
+@@ -737,6 +741,8 @@ static const TypeInfo femu_info = {
+     .name          = "femu",
+     .parent        = TYPE_PCI_DEVICE,
+     .instance_size = sizeof(FemuCtrl),
++    .instance_init = femu_ispass_trace_init,
++    .instance_finalize = femu_ispass_trace_finalize,
+     .class_init    = femu_class_init,
+     .interfaces = (InterfaceInfo[]) {
+         { INTERFACE_PCIE_DEVICE },
+diff --git a/CylonFEMU/hw/femu/meson.build b/CylonFEMU/hw/femu/meson.build
+index 2dbc00773..7e62c9b4d 100644
+--- a/CylonFEMU/hw/femu/meson.build
++++ b/CylonFEMU/hw/femu/meson.build
+@@ -1 +1,2 @@
+ system_ss.add(when: 'CONFIG_FEMU_PCI', if_true: files('kvm_ext.c', 'dma.c', 'intr.c', 'nvme-util.c', 'nvme-admin.c', 'nvme-io.c', 'femu.c', 'nossd/nop.c', 'nand/nand.c', 'timing-model/timing.c', 'ocssd/oc12.c', 'ocssd/oc20.c', 'zns/zns.c', 'cxlssd/cxlssd.c', 'cxlssd/cxl-request-lifetime.c', 'cxlssd/cxl-pending-fill.c', 'bbssd/bb.c', 'bbssd/ftl.c', 'bbssd/ftl-map-digest.c', 'bbssd/buffer.c', 'bbssd/fifo.c', 'bbssd/s3fifo.c', 'bbssd/lifo.c', 'bbssd/clock.c', 'lib/pqueue.c', 'lib/rte_ring.c', 'backend/dram.c'))
++system_ss.add(when: 'CONFIG_FEMU_PCI', if_true: files('ispass-trace.c'))
+diff --git a/CylonFEMU/include/hw/femu/femu.h b/CylonFEMU/include/hw/femu/femu.h
+index e7ed9698f..fd61d5a0a 100644
+--- a/CylonFEMU/include/hw/femu/femu.h
++++ b/CylonFEMU/include/hw/femu/femu.h
+@@ -1217,6 +1217,7 @@ enum {
+ 
+ typedef struct FemuCtrl {
+     PCIDevice       parent_obj;
++    struct IspassCylonTrace *ispass_trace;
+ 
+     AddressSpace    cxl_as;
+     MemoryRegion    cxl_mr; //Memory region for cxl.mem

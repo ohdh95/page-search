@@ -1,0 +1,324 @@
+[
+  {
+    "label": "E1-W1-sync-load",
+    "phase": "E1",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W1-helper-prefetch",
+    "phase": "E1",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W1-helper-immediate-wait",
+    "phase": "E1",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W1-late-load",
+    "phase": "E1",
+    "W": 1,
+    "mode": "late-load",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W4-sync-load",
+    "phase": "E1",
+    "W": 4,
+    "mode": "sync-load",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W4-helper-prefetch",
+    "phase": "E1",
+    "W": 4,
+    "mode": "helper-prefetch",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W4-helper-immediate-wait",
+    "phase": "E1",
+    "W": 4,
+    "mode": "helper-immediate-wait",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E1-W4-late-load",
+    "phase": "E1",
+    "W": 4,
+    "mode": "late-load",
+    "queries": 32,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16,
+    "device_trace": true
+  },
+  {
+    "label": "E2-W1-sync-load-r1",
+    "phase": "E2",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 1
+  },
+  {
+    "label": "E2-W1-helper-prefetch-r1",
+    "phase": "E2",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 1
+  },
+  {
+    "label": "E2-W1-helper-immediate-wait-r1",
+    "phase": "E2",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 1
+  },
+  {
+    "label": "E2-W1-late-load-r1",
+    "phase": "E2",
+    "W": 1,
+    "mode": "late-load",
+    "queries": 10000,
+    "repetition": 1
+  },
+  {
+    "label": "E2-W1-helper-prefetch-r2",
+    "phase": "E2",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 2
+  },
+  {
+    "label": "E2-W1-helper-immediate-wait-r2",
+    "phase": "E2",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 2
+  },
+  {
+    "label": "E2-W1-late-load-r2",
+    "phase": "E2",
+    "W": 1,
+    "mode": "late-load",
+    "queries": 10000,
+    "repetition": 2
+  },
+  {
+    "label": "E2-W1-sync-load-r2",
+    "phase": "E2",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 2
+  },
+  {
+    "label": "E2-W1-helper-immediate-wait-r3",
+    "phase": "E2",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 3
+  },
+  {
+    "label": "E2-W1-late-load-r3",
+    "phase": "E2",
+    "W": 1,
+    "mode": "late-load",
+    "queries": 10000,
+    "repetition": 3
+  },
+  {
+    "label": "E2-W1-sync-load-r3",
+    "phase": "E2",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 3
+  },
+  {
+    "label": "E2-W1-helper-prefetch-r3",
+    "phase": "E2",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 3
+  },
+  {
+    "label": "E3-W4-sync-load-r1",
+    "phase": "E3",
+    "W": 4,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 1
+  },
+  {
+    "label": "E3-W4-helper-prefetch-r1",
+    "phase": "E3",
+    "W": 4,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 1
+  },
+  {
+    "label": "E3-W4-helper-prefetch-r2",
+    "phase": "E3",
+    "W": 4,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 2
+  },
+  {
+    "label": "E3-W4-sync-load-r2",
+    "phase": "E3",
+    "W": 4,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 2
+  },
+  {
+    "label": "E3-W4-sync-load-r3",
+    "phase": "E3",
+    "W": 4,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 3
+  },
+  {
+    "label": "E3-W4-helper-prefetch-r3",
+    "phase": "E3",
+    "W": 4,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 3
+  },
+  {
+    "label": "E4-W1-sync-load-early",
+    "phase": "E4",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-helper-prefetch-early",
+    "phase": "E4",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-helper-immediate-wait-early",
+    "phase": "E4",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 0,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-sync-load-middle",
+    "phase": "E4",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 4992,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-helper-prefetch-middle",
+    "phase": "E4",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 4992,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-helper-immediate-wait-middle",
+    "phase": "E4",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 4992,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-sync-load-late",
+    "phase": "E4",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 9984,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-helper-prefetch-late",
+    "phase": "E4",
+    "W": 1,
+    "mode": "helper-prefetch",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 9984,
+    "trace_count": 16
+  },
+  {
+    "label": "E4-W1-helper-immediate-wait-late",
+    "phase": "E4",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 1,
+    "trace_first": 9984,
+    "trace_count": 16
+  }
+]

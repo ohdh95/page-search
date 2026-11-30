@@ -1,6 +1,6 @@
 # Validation — 2026-11-29
 
-**Implementation and host-RAM validation passed. Actual CMM-H NAND/latency experiments have not been run for these modes.**
+**Initial implementation record below; actual-device E0, real-index equivalence and repeated performance results are now in [result.md](../result.md). The measured build passed CTest 10/10, including AIO short-read validation and retained-backing equivalence. Optional LUN/cache-conflict tests, origin attribution and host/guest clock calibration remain unperformed.**
 
 | Check | Result |
 |---|---|

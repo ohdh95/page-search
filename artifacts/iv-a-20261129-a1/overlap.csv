@@ -1,0 +1,10 @@
+mode,trace_first,traced_queries,load_union_us,overlap_us,overlap_us_per_traced_query,overlap_pct,clock_domain
+helper-immediate-wait,0,16,198268.939,0.0,0.0,0.0,guest steady clock; not NAND-pure-compute overlap
+helper-prefetch,0,16,201427.896,130305.507,8144.0941875,64.69089415499826,guest steady clock; not NAND-pure-compute overlap
+sync-load,0,16,204258.888,0.0,0.0,0.0,guest steady clock; not NAND-pure-compute overlap
+helper-immediate-wait,4992,16,178758.578,0.0,0.0,0.0,guest steady clock; not NAND-pure-compute overlap
+helper-prefetch,4992,16,178688.545,85825.432,5364.0895,48.03074086254382,guest steady clock; not NAND-pure-compute overlap
+sync-load,4992,16,180646.499,0.0,0.0,0.0,guest steady clock; not NAND-pure-compute overlap
+helper-immediate-wait,9984,16,186832.016,0.0,0.0,0.0,guest steady clock; not NAND-pure-compute overlap
+helper-prefetch,9984,16,186700.046,96001.568,6000.098,51.42021657562955,guest steady clock; not NAND-pure-compute overlap
+sync-load,9984,16,188615.904,0.0,0.0,0.0,guest steady clock; not NAND-pure-compute overlap

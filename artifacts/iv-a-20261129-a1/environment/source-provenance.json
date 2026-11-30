@@ -1,0 +1,46 @@
+[
+  {
+    "worktree": "/home/ohdh95/graduate_work/Cylon/worktrees/ispass03-v2",
+    "base_commit": "4f6fbc42e829e19ee18e87f686f6b2e36171a321",
+    "binary": "/home/ohdh95/graduate_work/Cylon/worktrees/ispass03-v2/CylonFEMU/build-ispass03/qemu-system-x86_64",
+    "binary_sha256": "d19971f2dcae2e29d9a2647990bdcbf1c014344ed6924deafe58920a9a7e1970",
+    "binary_bytes": 69203936,
+    "patch_sha256": "f09300c6f778c36bca82accbcefd8060b5aa716ef1573bb841387b06d4daef1c",
+    "untracked_source": [
+      {
+        "path": "CylonFEMU/hw/femu/ispass-trace-buffer.h",
+        "sha256": "764fded0bf3af73baaef07f923aecfede50abcf97c1b9150d59b9996e6cb058e"
+      },
+      {
+        "path": "CylonFEMU/hw/femu/ispass-trace.c",
+        "sha256": "5f0a12e6646c1008c9b95965f3c735dacf2d7d6e5ab3139c0be4ac8298454772"
+      },
+      {
+        "path": "CylonFEMU/hw/femu/ispass-trace.h",
+        "sha256": "1e962c73ca153dc66bf8c2004f58eb2a1f6a0fa8464c6ec4cd6d9318b584f46a"
+      }
+    ]
+  },
+  {
+    "worktree": "/home/ohdh95/graduate_work/Cylon/worktrees/page-femu-20261128",
+    "base_commit": "4f6fbc42e829e19ee18e87f686f6b2e36171a321",
+    "binary": "/home/ohdh95/graduate_work/Cylon/worktrees/page-femu-20261128/CylonFEMU/build-page-femu/qemu-system-x86_64",
+    "binary_sha256": "47f019526fa2e3ba79eedcdb93b9f9b74706a27c804b6cec839028130869b890",
+    "binary_bytes": 69252480,
+    "patch_sha256": "0fd98c46c24b656936d7b80252479c71905af7fbfd2e730cb1fdd6f8e2bca77e",
+    "untracked_source": [
+      {
+        "path": "CylonFEMU/hw/femu/ispass-trace-buffer.h",
+        "sha256": "764fded0bf3af73baaef07f923aecfede50abcf97c1b9150d59b9996e6cb058e"
+      },
+      {
+        "path": "CylonFEMU/hw/femu/ispass-trace.c",
+        "sha256": "5f0a12e6646c1008c9b95965f3c735dacf2d7d6e5ab3139c0be4ac8298454772"
+      },
+      {
+        "path": "CylonFEMU/hw/femu/ispass-trace.h",
+        "sha256": "1e962c73ca153dc66bf8c2004f58eb2a1f6a0fa8464c6ec4cd6d9318b584f46a"
+      }
+    ]
+  }
+]

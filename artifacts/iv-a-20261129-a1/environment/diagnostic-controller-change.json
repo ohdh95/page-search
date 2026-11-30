@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-29T12:14:13.934772+00:00",
+  "change": "CV>5% diagnostic repetitions, keeping the first three measurements including slow runs intact; no search or device changes",
+  "live_processes": "Main collector and supplemental coordinator were already running and retain their loaded code. The future supplemental child reads the revised collector, which automatically appends the diagnostic plan when --late-prepare-e1 is passed. HOLD release follows child completion.",
+  "files": {
+    "iv_a_collect.py": "a3b9d124932bf5ceda8caae471beb00c5470990cb5ceb680116ddbb9f903c5ea",
+    "iv_a_supplement.py": "2e3736e8517ffbbdfcc45cf8ddb7016dd63be5cb7fff1494c240bbc57555579e",
+    "iv_a_report.py": "a473f8f6422fcbceacd763ef38d83199b235c6e50a0919728da098b41a7e7800",
+    "iv_a_prepare_publication.py": "2dd86e518ad140f14b5ec5130aa571f653bec6c1d83f7ce8d331f12de6c94a1b"
+  }
+}

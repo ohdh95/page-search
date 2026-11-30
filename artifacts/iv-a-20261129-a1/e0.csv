@@ -1,0 +1,10 @@
+repetition,case,first_touch_nand_reads,different_line_nand_reads,prepare_us,probe_us,status
+r2,main,1,0,163.815,0.903,PASS
+r2,helper,1,0,102.039,0.938,PASS
+r2,dram,0,0,17.576,0.598,PASS
+r3,main,1,0,176.2,0.78,PASS
+r3,helper,1,0,106.252,0.806,PASS
+r3,dram,0,0,8.018,0.649,PASS
+r1-a2,main,1,0,98.403,1.027,PASS
+r1-a2,helper,1,0,189.378,0.563,PASS
+r1-a2,dram,0,0,7.45,0.788,PASS

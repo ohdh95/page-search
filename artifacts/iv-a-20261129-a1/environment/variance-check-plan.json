@@ -1,0 +1,50 @@
+[
+  {
+    "label": "VAR-W1-helper-immediate-wait-r4",
+    "phase": "variability-check",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 4
+  },
+  {
+    "label": "VAR-W1-late-load-r4",
+    "phase": "variability-check",
+    "W": 1,
+    "mode": "late-load",
+    "queries": 10000,
+    "repetition": 4
+  },
+  {
+    "label": "VAR-W1-sync-load-r4",
+    "phase": "variability-check",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 4
+  },
+  {
+    "label": "VAR-W1-sync-load-r5",
+    "phase": "variability-check",
+    "W": 1,
+    "mode": "sync-load",
+    "queries": 10000,
+    "repetition": 5
+  },
+  {
+    "label": "VAR-W1-late-load-r5",
+    "phase": "variability-check",
+    "W": 1,
+    "mode": "late-load",
+    "queries": 10000,
+    "repetition": 5
+  },
+  {
+    "label": "VAR-W1-helper-immediate-wait-r5",
+    "phase": "variability-check",
+    "W": 1,
+    "mode": "helper-immediate-wait",
+    "queries": 10000,
+    "repetition": 5
+  }
+]

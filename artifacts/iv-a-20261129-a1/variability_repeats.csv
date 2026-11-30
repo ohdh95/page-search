@@ -1,0 +1,7 @@
+label,W,mode,repetition,query_count,mean_latency_us,p99_us,recall10_pct,nand_reads_per_query,main_cpu_us,helper_cpu_us,separate_backing_session,included_in_primary_statistics,raw_directory
+VAR-W1-helper-immediate-wait-r4,1,helper-immediate-wait,4,10000,22163.3777446,27627.547,98.5719985962,221.8411,8546.0934067,12518.0230331,True,False,/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/runs/VAR-W1-helper-immediate-wait-r4
+VAR-W1-helper-immediate-wait-r5,1,helper-immediate-wait,5,10000,22136.1362672,27531.936,98.5719985962,221.8411,8550.7118199,12477.2084678,True,False,/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/runs/VAR-W1-helper-immediate-wait-r5
+VAR-W1-late-load-r4,1,late-load,4,10000,19043.1246511,23910.535,98.5719985962,221.8411,19040.4622819,0.0,True,False,/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/runs/VAR-W1-late-load-r4
+VAR-W1-late-load-r5,1,late-load,5,10000,19040.2448995,23956.193,98.5719985962,221.8411,19037.5491612,0.0,True,False,/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/runs/VAR-W1-late-load-r5
+VAR-W1-sync-load-r4,1,sync-load,4,10000,19425.1970891,24490.002,98.5719985962,221.8411,19421.7563818,0.0,True,False,/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/runs/VAR-W1-sync-load-r4
+VAR-W1-sync-load-r5,1,sync-load,5,10000,19368.9612736,24314.257,98.5719985962,221.8411,19365.6203358,0.0,True,False,/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/runs/VAR-W1-sync-load-r5

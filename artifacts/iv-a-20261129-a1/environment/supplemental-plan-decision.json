@@ -1,0 +1,10 @@
+{
+  "late_prepare_real_index_e1": true,
+  "queries": 32,
+  "widths": [
+    1,
+    4
+  ],
+  "reason": "cover the optional implemented mode in real-index equivalence as well as host fixtures",
+  "w4_helperwait_decision": "after core W1/W4 repetitions; add if reduction differs by more than 10 percentage points or changes sign"
+}

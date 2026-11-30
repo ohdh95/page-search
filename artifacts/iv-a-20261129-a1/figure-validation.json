@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "figures": [
+    {
+      "file": "execution_order.pdf",
+      "pages": 1,
+      "text_within_page": true,
+      "rendered": true,
+      "sha256": "64360c086cf464ff76611b28a822ded617e6443ad0fff8a48e6202f72c3640a6"
+    },
+    {
+      "file": "guest_overlap.pdf",
+      "pages": 1,
+      "text_within_page": true,
+      "rendered": true,
+      "sha256": "d2ffe48278fd9daf257ea4fe58d1560b06aec700e17f9916ea26816f3cb3462a"
+    },
+    {
+      "file": "latency_breakdown.pdf",
+      "pages": 1,
+      "text_within_page": true,
+      "rendered": true,
+      "sha256": "0ea0742cacd0b1adfdd8e1907048c1cad660040e8045938584c965f889ff1c8a"
+    },
+    {
+      "file": "nand_and_guest_cpu.pdf",
+      "pages": 1,
+      "text_within_page": true,
+      "rendered": true,
+      "sha256": "8bf209cc7d9c86f780e917eb1e2170bd6cc9e459de554ab6ed7e55b4a0074ee4"
+    }
+  ],
+  "visual_review": "Four rendered figures inspected on 2026-11-30; labels, legends and variability bars readable"
+}

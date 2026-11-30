@@ -1,0 +1,16 @@
+{
+  "baseline": "2422e169fafca4dd63d6d0fc8297f07f64f54bc3",
+  "measured_commit": "bc35203",
+  "files": [
+    {
+      "path": "src/page_search.cpp",
+      "sha256": "38bd07bf99a63470b0f1206cbd2e42f0bb363196fc7d9ed73b5d82f848abdbfe",
+      "identical_to_implementation_commit": true
+    },
+    {
+      "path": "src/page_access.cpp",
+      "sha256": "dcacd115a37ffd8e4c8e86b7f7bd873dc54310752951819fa785c1626874f92a",
+      "identical_to_implementation_commit": true
+    }
+  ]
+}

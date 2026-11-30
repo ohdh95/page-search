@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "W": 1,
+      "mode": "ssd-async",
+      "mean_latency_us": [
+        14800.4939956,
+        14823.3008295,
+        14891.7827754
+      ],
+      "cv_percent": 0.32018441850381124
+    },
+    {
+      "W": 1,
+      "mode": "ssd-sync",
+      "mean_latency_us": [
+        19557.7162992,
+        19521.2604561,
+        19543.6471422
+      ],
+      "cv_percent": 0.09408678611071822
+    },
+    {
+      "W": 4,
+      "mode": "ssd-async",
+      "mean_latency_us": [
+        7978.2510994,
+        7997.9491222999995,
+        7953.4507448
+      ],
+      "cv_percent": 0.27954301972855505
+    }
+  ],
+  "criterion": "sample CV >5% of the original three per-run means",
+  "additional_runs": 0,
+  "original_runs_preserved": true,
+  "extra_runs_pooled_into_primary": false,
+  "execution": "Separate retained session before releasing the backend for finalization"
+}

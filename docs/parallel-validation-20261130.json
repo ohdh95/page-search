@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-30",
+  "status": "PASS",
+  "scope": "implementation and host-RAM validation only",
+  "base_commit": "d240f9474bbe6d01b9d458d5cfdf25fa92385c41",
+  "tested_source": "parallel-source-sha256-20261130.json",
+  "build_revision_note": "build-parallel was configured on base_commit and tested with the recorded working-tree source hashes",
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "platform": "Linux-6.4.6-cylon-dualslot-fix-x86_64-with-glibc2.35",
+  "ctest": {
+    "passed": 10,
+    "total": 10,
+    "focused_final_rerun": 2,
+    "log": "parallel-ctest-20261130.txt"
+  },
+  "iv_a": {
+    "status": "PASS",
+    "comparisons": 27216,
+    "original_logical_trace_and_topk": true,
+    "backing_immutable": true,
+    "one_byte_per_page": true,
+    "forced_pending_read_overlap_W1_W4": true,
+    "controls_and_affinity": true,
+    "live_process_affinity_checked": true,
+    "native_identity_layout": true,
+    "parallel_helper_pool": true,
+    "device_validation": "NOT RUN"
+  },
+  "legacy_exact_search_comparisons": 49644,
+  "common_search_loop_unchanged": true,
+  "asan_ubsan": {
+    "status": "PASS",
+    "leak_detection": true,
+    "log": "parallel-asan-20261130.txt"
+  },
+  "optimized_demand_load": {
+    "instruction": "movzbl (%rdi),%eax",
+    "bytes": 1,
+    "log": "parallel-demand-load-20261130.txt"
+  },
+  "mailbox": {
+    "iterations_per_mode": 2000,
+    "modes": 7,
+    "partial_frontiers": true,
+    "independent_workers": 4,
+    "error_drains_peers": true,
+    "reusable_after_error": true,
+    "shutdown_drains": true
+  },
+  "forced_pending_load_checks": {
+    "order": "W1 then W4; within each, single then parallel; each pipeline ON then OFF",
+    "lines": [
+      "PASS forced delay backend=cmmh pipeline=1 W=1 submits=133 waits=133 pending_phases=266 pending_distances=793",
+      "PASS forced delay backend=cmmh pipeline=0 W=1 submits=133 waits=133 pending_phases=0 pending_distances=0",
+      "PASS forced delay backend=cmmh pipeline=1 W=1 submits=133 waits=133 pending_phases=266 pending_distances=793",
+      "PASS forced delay backend=cmmh pipeline=0 W=1 submits=133 waits=133 pending_phases=0 pending_distances=0",
+      "PASS forced delay backend=cmmh pipeline=1 W=4 submits=48 waits=48 pending_phases=96 pending_distances=751",
+      "PASS forced delay backend=cmmh pipeline=0 W=4 submits=48 waits=48 pending_phases=0 pending_distances=0",
+      "PASS forced delay backend=cmmh pipeline=1 W=4 submits=48 waits=48 pending_phases=96 pending_distances=751",
+      "PASS forced delay backend=cmmh pipeline=0 W=4 submits=48 waits=48 pending_phases=0 pending_distances=0"
+    ]
+  },
+  "application_trace_smoke": [
+    {
+      "mode": "sync-load",
+      "W": 1,
+      "H": 0,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.0,
+      "max_active_loads": 1
+    },
+    {
+      "mode": "helper-prefetch",
+      "W": 1,
+      "H": 1,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.023546546911032893,
+      "max_active_loads": 1
+    },
+    {
+      "mode": "parallel-load",
+      "W": 1,
+      "H": 1,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.0,
+      "max_active_loads": 1
+    },
+    {
+      "mode": "parallel-prefetch",
+      "W": 1,
+      "H": 1,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.08722303170376325,
+      "max_active_loads": 1
+    },
+    {
+      "mode": "sync-load",
+      "W": 4,
+      "H": 0,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.0,
+      "max_active_loads": 1
+    },
+    {
+      "mode": "helper-prefetch",
+      "W": 4,
+      "H": 1,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.21793835447931678,
+      "max_active_loads": 1
+    },
+    {
+      "mode": "parallel-load",
+      "W": 4,
+      "H": 4,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.0,
+      "max_active_loads": 2
+    },
+    {
+      "mode": "parallel-prefetch",
+      "W": 4,
+      "H": 4,
+      "scope": "host-RAM smoke only",
+      "cpu_accounting_valid": true,
+      "topk_and_work_equal": true,
+      "overlap_fraction": 0.08565390064333325,
+      "max_active_loads": 3
+    }
+  ],
+  "controller_analysis_tests": 9,
+  "experiment_matrix": {
+    "cells": 12,
+    "status": "DRY_RUN_ONLY",
+    "config": "configs/iv-a-parallel-w4.example.json"
+  },
+  "historical_native_nand_parser": {
+    "status": "PASS",
+    "cohort": "iv-a-20261129-a1/E1-W4-helper-prefetch",
+    "reads": 7713,
+    "scope": "existing H1 trace parser compatibility only; no new parallel device result"
+  },
+  "new_actual_device_experiments": "NOT RUN",
+  "new_nand_concurrency_evidence": false,
+  "vm_started": false,
+  "sudo_used": false,
+  "original_measurements_modified": false,
+  "large_input_hashes_recomputed": false,
+  "reproduction": [
+    "cmake -S . -B build-parallel -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build build-parallel -j4",
+    "ctest --test-dir build-parallel --output-on-failure",
+    "cmake -S . -B build-parallel-asan -DCMAKE_BUILD_TYPE=Debug -DCMMH_READER_SANITIZERS=ON",
+    "cmake --build build-parallel-asan --target page_access_test -j4",
+    "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 build-parallel-asan/page_access_test"
+  ]
+}

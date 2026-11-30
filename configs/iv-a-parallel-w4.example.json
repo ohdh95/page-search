@@ -1,0 +1,31 @@
+{
+  "binary": "/path/to/page-search/build-parallel/page_search",
+  "data_type": "uint8",
+  "index_layout": "partition",
+  "index_prefix": "/data/bigann360m-bnf",
+  "cmmh_graph": "/data/bigann360m-bnf_disk.index",
+  "query_file": "/data/query-10000.u8bin",
+  "ground_truth": "/data/groundtruth-10000.bin",
+  "input_provenance": "/data/existing-input-provenance.json",
+  "hooks": "/path/to/verified-parallel-device-hooks.json",
+  "cmmh_node": 1,
+  "main_cpu": 0,
+  "helper_cpus": [1, 2, 3, 4],
+  "modes": ["sync-load", "helper-prefetch", "parallel-load", "parallel-prefetch"],
+  "widths": [4],
+  "lists": [300],
+  "use_ratio": 1.0,
+  "next_n": 0,
+  "expected_device": {
+    "engine": "v2",
+    "page_bytes": 4096,
+    "cache_mib": 4915,
+    "cache_ways": 16,
+    "cache_policy": "FIFO",
+    "nand_read_us": 40
+  },
+  "repetitions": 3,
+  "trace_count": 0,
+  "timeout_seconds": 86400,
+  "expected_query_count": 10000
+}

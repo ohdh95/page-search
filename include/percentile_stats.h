@@ -46,6 +46,7 @@ namespace diskann {
     uint64_t ssd_submitted_ios = 0, ssd_cache_fills = 0, ssd_cache_evictions = 0;
     bool ssd_cache_instrumented = false;
     double latency_us = 0, search_thread_cpu_us = 0, helper_cpu_us = 0;
+    std::vector<double> helper_cpu_per_thread_us; // Persistent worker index order.
     double prepare_or_submit_us = 0, previous_page_us = 0, cached_node_us = 0;
     double wait_us = 0, seed_expand_us = 0;
     std::string search_cpu_affinity;

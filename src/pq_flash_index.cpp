@@ -747,7 +747,23 @@ namespace diskann {
     index_metadata.close();
 #endif
 
-  if (use_page_search_ || partition_layout_) {
+  if (use_page_search_ && identity_page_layout_) {
+    if (!num_points || num_points>UINT32_MAX || !nnodes_per_sector ||
+        !max_node_len || nnodes_per_sector>SECTOR_LEN/max_node_len)
+      throw std::runtime_error("invalid identity Page Search record geometry");
+    const uint64_t pages=(num_points+nnodes_per_sector-1)/nnodes_per_sector;
+    gp_layout_.resize(pages);gp_layout_.reserve_nodes(num_points);id2page_.resize(num_points);
+    for (uint64_t pid=0;pid<pages;++pid) {
+      auto page=gp_layout_[pid];
+      page.resize(std::min<uint64_t>(nnodes_per_sector,num_points-pid*nnodes_per_sector));
+      for (size_t slot=0;slot<page.size();++slot) {
+        const unsigned id=static_cast<unsigned>(pid*nnodes_per_sector+slot);
+        page[slot]=id;id2page_[id]=static_cast<unsigned>(pid);
+      }
+    }
+    diskann::cout << "Identity Page Search mapping: pages=" << pages
+                  << " nodes=" << num_points << " mapping_allocated_bytes=" << layout_mapping_bytes() << std::endl;
+  } else if (use_page_search_ || partition_layout_) {
     this->load_partition_data(index_prefix, nnodes_per_sector, num_points);
   }
   if(use_sq_){

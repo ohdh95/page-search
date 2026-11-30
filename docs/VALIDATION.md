@@ -1,4 +1,37 @@
-# Validation — 2026-11-29
+# Validation — parallel helpers, 2026-11-30
+
+Scope: host-RAM implementation tests only; no new VM/device performance experiment.
+The existing measured binary, raw data and `result.md` were preserved.
+
+| Check | Result |
+|---|---|
+| Release build and CTest | **10/10 PASS** |
+| IV-A vs pinned Starling processing sequence, exact results and work | **27,216 comparisons PASS** |
+| Existing Beam/SQ/SSD/CMM-H regression | **49,644 comparisons PASS** |
+| W1/W4 forced pending-load test, single and parallel helpers | PASS; all search computation on main |
+| Four simultaneous helper callbacks, partial-frontier reuse, pool shutdown | PASS |
+| Worker error drains peers and allows next query/generation | PASS |
+| Per-helper CPU accounting and CLI affinity metadata | PASS |
+| Native identity layout without partition sidecar | PASS; equivalent to identity partition map |
+| Retained backing, H0/H1/HW transitions, W1/W4 | PASS |
+| Reader ASan/UBSan with leak detection | PASS |
+| Native NAND parser, same-LUN exclusion, gate CPU proof and Next-N independence | PASS |
+| Real Cylon+ new-mode NAND overlap and 12 ×10k measurements | **NOT RUN** |
+
+The 27,216 comparisons cover nine modes (including SSD controls), W1/2/4/8,
+L10/25, sigma0/0.3/1, finite and unlimited I/O limits, seven queries and six
+fixtures (uint8 BIGANN128 and float DEEP96 × identity/permuted/singleton-tail).
+Assertions include full frontier/remaining/target/Top-K order, distance bits,
+logical page requests and exact/PQ work. CLI additionally checks Recall@10.
+The public common search loop `src/page_search.cpp` is unchanged from `d240f94`.
+
+Evidence is in [parallel validation](parallel-validation-20261130.json),
+[CTest log](parallel-ctest-20261130.txt) and
+[tested source hashes](parallel-source-sha256-20261130.json). Raw fixtures and
+logs are recreated under `build-parallel`, separate from the original measured build.
+See [parallel implementation guide](IV-A_PARALLEL_HELPERS.md) for policies and limits.
+
+## Historical initial implementation — 2026-11-29
 
 **Initial implementation record below; actual-device E0, real-index equivalence and repeated performance results are now in [result.md](../result.md). The measured build passed CTest 10/10, including AIO short-read validation and retained-backing equivalence. Optional LUN/cache-conflict tests, origin attribution and host/guest clock calibration remain unperformed.**
 

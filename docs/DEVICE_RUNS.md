@@ -2,7 +2,9 @@
 
 This repository supplies the ANNS implementations, E0 microbench, correctness tests,
 measurement gates, counter client, matrix runner and analyzers. It does not launch or
-modify a VM. Device E0 and E2–E5 have **not** been run for these new modes.
+modify a VM. Historical H0/H1/SSD runs are published in [result.md](../result.md).
+The new `parallel-load`/`parallel-prefetch` device runs have **not** been executed.
+Their current W4 plan and measurement definitions are in [IV-A_PARALLEL_HELPERS.md](IV-A_PARALLEL_HELPERS.md).
 
 ## Boundary and environment
 
@@ -77,7 +79,8 @@ An example hooks JSON:
 ```
 
 Environment passed to each hook: `IV_A_PID`, `IV_A_RUN_DIR`, `IV_A_GATE_DIR`,
-`IV_A_GATE_LINE`, `IV_A_BACKEND`. The stdout log already contains the backing
+`IV_A_GATE_LINE`, `IV_A_BACKEND`, `IV_A_EXPECTED_NEXT_N` and `IV_A_EXPECTED_DEVICE`
+(JSON object). The stdout log already contains the backing
 address/bytes and process PID. Hooks must preserve raw device/placement/host CPU
 records and write one JSON object to stdout. On failure they must exit nonzero.
 The ready JSON must contain:
@@ -146,7 +149,7 @@ once before its first query, not between queries.
 
 Analyze each `result_path_L` with `scripts/analyze_iv_a.py`; pass `--compare` for
 bit-exact Top-K/work/digest verification and before/after gate evidence for total
-NAND reads. The analyzer rejects generation changes, enabled Next-N, counter
+NAND reads. The analyzer rejects generation changes, unexpected Next-N (default zero), counter
 rollback and first-touch programs. It reports unverified origin/re-fetch as null.
 It does not align guest events to model service times. Record host NAND trace and
 host CPU separately until clock offset/drift and origin mapping are validated.
@@ -156,12 +159,56 @@ host CPU separately until clock offset/drift and origin mapping are validated.
 `--iv_a_session_plan plan.tsv` keeps one immutable CMM-H backing allocation across cells.
 Each line is `label page_mode W L query_count trace_first trace_count`. A session uses one
 backend, graph and query file; each cell constructs fresh reader/search objects and reloads PQ/mapping.
-The helper is created only for helper modes. H remains 1 regardless of W.
+Helpers are created only for helper modes: H1 for `helper-*`, HW for `parallel-*`.
+Use a `--page_helper_cpus` pool large enough for every cell's H; all selected CPUs
+are checked before staging, and pools are recreated only at cell boundaries.
 The graph is staged once; the controller must attest identical backing generation/address/PFN samples,
 restore normal timing, clear cache/EPT, and zero counters before **every** cell.
 `SESSION_NEXT pass=...` waits for `LOAD` before initialization; the existing READY/GO and
 SEARCH_MEASURED/SAVE gates delimit measurement; `SESSION_SAVED pass=...` confirms output.
 Output stems are `<result_path>_<label>_<L>`. All cells must use explicit IV-A modes, T1,
-partition layout, both measurement gates, and zero long-term SSD host cache.
+an explicit identity or partition layout, both measurement gates, and zero long-term SSD host cache.
 The normal per-invocation path remains available for independent equivalence checks.
 This retention changes setup only; cache warmth is never carried across measured cells.
+
+## Parallel-mode placement evidence and device requirements
+
+Distinct guest vCPUs are insufficient: all W+1 selected vCPUs must map to separate
+host **physical cores**, excluding SMT siblings. The ready hook must retain a fresh
+QMP `query-cpus-fast` response from the owned VM and run the read-only verifier:
+
+```bash
+# In the guest, at READY, before GO:
+python3 scripts/verify_page_cpu_map.py guest --pid SEARCH_PID \
+  --mode parallel-prefetch --width 4 --main-cpu 0 --helper-cpus 1,2,3,4
+# On the host, with the matching live QEMU process and fresh QMP response:
+python3 scripts/verify_page_cpu_map.py host --pid QEMU_PID \
+  --qmp-cpus query-cpus-fast.json --main-cpu 0 --helper-cpus 1,2,3,4 \
+  --reserved-host-cpus FTL_CPU,POLLER_CPU
+```
+
+Replace placeholders with actual values. The verifier reads `/proc` affinities and
+host package/core topology; it does not set affinity. It checks pool count/names,
+thread ownership, single-CPU masks, distinct physical cores and optional reserved
+FTL/poller cores. Embed the outputs as `page_guest_cpu_map` and `page_host_cpu_map`
+in the ready JSON. `run_gated.py` requires both for parallel modes and checks the
+search PID, mode, W/H and selected CPU IDs. Retain QMP peer ownership, VM identity,
+source/config and PFN residency evidence in the controller. Do not populate proof
+objects with constants. Generic `run_gated.py` runs next to the search process so
+its PID matches guest evidence; an SSH wrapper requires a transport-aware adapter.
+
+The new W4 config also supplies `expected_device`. Each ready hook must inspect the
+actual device, return `device_configuration_verified: true`, and include a
+`device_configuration` object matching each requested field (engine, page size,
+cache capacity/ways/policy and NAND latency). Missing/mismatched proof stops before
+GO. `next_n` remains independently checked in both ready evidence and counter data.
+These gates validate hook evidence, not device registers directly.
+
+The frozen H1 experiment controllers in historical artifacts are not H4 controllers.
+Do not launch them unchanged for this plan. In particular, the measured Cylon+ V2
+build uses its versioned counter/trace interface; the generic `femu-nand-reads-v*`
+snapshot hooks require a device-specific adapter. Preserve native raw counters,
+read-and-reset semantics and trace metadata; never silently substitute a different
+firmware or claim the generic QMP properties exist. Record the actual Cylon+ source
+revision and patches. The native `ispass-events-v2` NAND trace can be analyzed with
+`scripts/analyze_nand_overlap.py` independently of the generic counter interface.

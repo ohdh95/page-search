@@ -29,7 +29,7 @@ inline std::ofstream output_file(const std::string &path) {
 }
 inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t count) {
   auto out = output_file(stem + "_queries.csv");
-  out << "query_id,latency_us,logical_page_requests,beam_count,exact_distance_count,centroid_distance_count,pq_distance_count,seed_expand_count,extra_expand_count,cached_expand_count,prepare_or_submit_us,previous_page_us,cached_node_us,wait_us,seed_expand_us,search_thread_cpu_us,helper_cpu_us,n_ios,n_cmps,n_hops,n_cache_hits,search_cpu_affinity,ssd_cache_requests,ssd_cache_hits,ssd_cache_misses,ssd_submitted_ios,ssd_cache_fills,ssd_cache_evictions,page_touch_count,remaining_node_count,algorithm_digest,recall_percent\n";
+  out << "query_id,latency_us,logical_page_requests,beam_count,exact_distance_count,centroid_distance_count,pq_distance_count,seed_expand_count,extra_expand_count,cached_expand_count,prepare_or_submit_us,previous_page_us,cached_node_us,wait_us,seed_expand_us,search_thread_cpu_us,helper_cpu_us,n_ios,n_cmps,n_hops,n_cache_hits,search_cpu_affinity,ssd_cache_requests,ssd_cache_hits,ssd_cache_misses,ssd_submitted_ios,ssd_cache_fills,ssd_cache_evictions,page_touch_count,remaining_node_count,algorithm_digest,recall_percent,helper_cpu_per_thread_us\n";
   for (size_t i = 0; i < count; ++i) {
     const auto &q = stats[i];
     out << q.query_id << ',' << q.latency_us << ',' << q.logical_page_requests << ',' << q.beam_count
@@ -45,6 +45,8 @@ inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t
     else out << ",,,,,,";
     out << ',' << q.page_touch_count << ',' << q.remaining_node_count << ',' << q.algorithm_digest << ',';
     if (q.recall_percent >= 0) out << q.recall_percent;
+    out << ',';
+    for (size_t j=0;j<q.helper_cpu_per_thread_us.size();++j) { if(j) out << ';'; out << q.helper_cpu_per_thread_us[j]; }
     out << '\n';
   }
   bool any_trace=false;
@@ -99,7 +101,7 @@ inline void write_run_metadata(const std::string &stem, const RunMetadata &m, co
       << ",\n  \"latency_boundary\": \"search function entry to exit, including scratch acquisition\""
       << ",\n  \"pq_distance_count_scope\": \"lookup candidates including initial seeds; excludes centroid comparisons\""
       << ",\n  \"exact_distance_count_scope\": \"graph-vector comparator calls; centroid comparisons counted separately\""
-      << ",\n  \"helper_cpu_scope\": " << json_string(m.page_mode=="legacy" ? "query-attributed active reader tasks; excludes idle/startup time" : "helper thread CPU clock delta over query; includes mailbox/wakeup work; excludes host vCPU/FTL CPU")
+      << ",\n  \"helper_cpu_scope\": " << json_string(m.page_mode=="legacy" ? "query-attributed active reader tasks; excludes idle/startup time" : "sum of helper thread CPU clock deltas over query; per-thread values follow helper affinity order; includes mailbox/wakeup work; excludes host vCPU/FTL CPU")
       << ",\n  \"preparation_policy\": " << json_string(m.backend=="ssd" ? "4KiB block read" : m.page_mode=="legacy" ? (m.search_mode=="page"?"full_valid_span":"seed_record") : m.page_mode=="late-load" ? "none" : "one volatile byte demand load at page start")
       << ",\n  \"logical_page_request_policy\": " << json_string(m.search_mode == "page" ? "distinct uncached frontier pages" : "one per uncached node; duplicate physical pages retained")
       << ",\n  \"logical_requests_are_nand_reads\": false,\n  \"nand_counters\": null"

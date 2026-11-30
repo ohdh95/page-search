@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
   auto backing = std::make_shared<diskann::CmmhIndexBacking>(node, std::filesystem::file_size(disk));
   backing->stage_file(disk);
 #ifdef IV_A_PROBE
-  for (unsigned width : {1u,4u}) for (bool memory : {true}) for (bool pipeline : {true,false}) {
+  for (unsigned width : {1u,4u}) for (bool parallel : {false,true}) for (bool memory : {true}) for (bool pipeline : {true,false}) {
 #else
   const unsigned width=4;
   for (bool memory : {false, true}) for (bool pipeline : {true, false}) {
@@ -114,7 +114,7 @@ int main(int argc, char **argv) {
       };
       std::shared_ptr<AlignedFileReader> backend;
 #ifdef IV_A_PROBE
-      if (memory) backend = std::make_shared<PageAccessReader>(backing,PageAccessMode::HelperPrefetch,-1,touch);
+      if (memory) backend = std::make_shared<PageAccessReader>(backing,parallel ? (pipeline?PageAccessMode::ParallelPrefetch:PageAccessMode::ParallelLoad) : PageAccessMode::HelperPrefetch,std::vector<int>(parallel?width:1,-1),touch);
 #else
       if (memory) backend = std::make_shared<CmmhAlignedFileReader>(backing,3,-1,CmmhAlignedFileReader::Copy{},touch);
 #endif

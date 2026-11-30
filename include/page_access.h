@@ -6,22 +6,25 @@
 #include <functional>
 #include <memory>
 
-enum class PageAccessMode { SyncLoad, HelperPrefetch, HelperImmediateWait, LateLoad, LatePrepare };
+enum class PageAccessMode { SyncLoad, HelperPrefetch, HelperImmediateWait, LateLoad, LatePrepare, ParallelLoad, ParallelPrefetch };
 PageAccessMode parse_page_mode(const std::string &name);
 const char *page_mode_name(PageAccessMode mode);
 bool page_mode_has_helper(PageAccessMode mode);
+bool page_mode_is_parallel(PageAccessMode mode);
+size_t page_mode_helper_count(PageAccessMode mode, size_t width);
 
 // An actual volatile demand load, deliberately out of line for disassembly
 // verification. Touches exactly the first byte of the selected4KiB page.
 uint8_t page_demand_touch(const volatile uint8_t *address) noexcept;
 
-// IV-A only: one search context and at most one persistent helper. Unlike the
-// historical beam reader, W does not control helper count. Metadata is copied
-// into a single-in-flight mailbox; graph pages are never copied during search.
+// One search context, one in-flight generation. Single-helper modes assign the
+// whole batch to one worker; parallel modes assign one page to each of up to W
+// persistent workers. Only metadata is copied; graph pages remain in CMM-H.
 class PageAccessReader final : public AlignedFileReader {
  public:
   using Touch=std::function<uint8_t(const volatile uint8_t *)>;
   PageAccessReader(std::shared_ptr<diskann::CmmhIndexBacking>,PageAccessMode,int helper_cpu=-1,Touch touch={});
+  PageAccessReader(std::shared_ptr<diskann::CmmhIndexBacking>,PageAccessMode,std::vector<int> helper_cpus,Touch touch={});
   ~PageAccessReader() override;
   IOContext &get_ctx() override;
   void register_thread() override;
@@ -39,7 +42,7 @@ class PageAccessReader final : public AlignedFileReader {
   int prepare_beam(const std::vector<MemoryPage> &,IOContext &) override;
   void wait_beam(IOContext &,int) override;
   void drain_pending(IOContext &) noexcept override;
-  size_t helper_count() const { return page_mode_has_helper(mode_)?1:0; }
+  size_t helper_count() const { return jobs_.size(); }
   const std::vector<std::string> &helper_affinities() const { return affinities_; }
   uint64_t touched_pages() const { return touches_; } // Read after drain.
  private:
@@ -53,7 +56,7 @@ class PageAccessReader final : public AlignedFileReader {
   };
   void validate(IOContext &) const;
   void execute(Job &) noexcept;
-  void worker(int) noexcept;
+  void worker(size_t,int) noexcept;
   void shutdown() noexcept;
   void collect();
   std::shared_ptr<diskann::CmmhIndexBacking> backing_;
@@ -63,14 +66,16 @@ class PageAccessReader final : public AlignedFileReader {
   bool opened_=false,registered_=false,pending_=false,buffered_=false;
   std::thread::id owner_;
   diskann::QueryStats *stats_=nullptr;
-  clockid_t helper_clock_{};
-  uint64_t helper_query_start_=0;
+  std::vector<clockid_t> helper_clocks_;
+  std::vector<uint64_t> helper_query_start_;
   std::mutex mutex_;
   std::condition_variable work_,done_;
-  bool stopping_=false,ready_=false;
+  bool stopping_=false;
+  size_t ready_=0,remaining_=0,active_=0,batch_size_=0;
   uint64_t issued_=0,completed_=0,touches_=0;
   Job job_;
+  std::vector<Job> jobs_;
   std::exception_ptr startup_error_;
   std::vector<std::string> affinities_;
-  std::thread helper_; // All shared state initialized first.
+  std::vector<std::thread> helpers_; // All shared state initialized first.
 };

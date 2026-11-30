@@ -2,6 +2,7 @@
 #include "search_instrumentation.h"
 #include <cstring>
 #include <limits>
+#include <set>
 #include <pthread.h>
 #include <sys/prctl.h>
 #include <system_error>
@@ -12,6 +13,8 @@ PageAccessMode parse_page_mode(const std::string &s) {
   if(s=="helper-immediate-wait")return PageAccessMode::HelperImmediateWait;
   if(s=="late-load")return PageAccessMode::LateLoad;
   if(s=="late-prepare")return PageAccessMode::LatePrepare;
+  if(s=="parallel-load")return PageAccessMode::ParallelLoad;
+  if(s=="parallel-prefetch")return PageAccessMode::ParallelPrefetch;
   throw std::invalid_argument("unknown IV-A page mode: "+s);
 }
 const char *page_mode_name(PageAccessMode mode) {
@@ -21,40 +24,58 @@ const char *page_mode_name(PageAccessMode mode) {
     case PageAccessMode::HelperImmediateWait:return "helper-immediate-wait";
     case PageAccessMode::LateLoad:return "late-load";
     case PageAccessMode::LatePrepare:return "late-prepare";
+    case PageAccessMode::ParallelLoad:return "parallel-load";
+    case PageAccessMode::ParallelPrefetch:return "parallel-prefetch";
   }
   throw std::logic_error("invalid page access mode");
 }
+bool page_mode_is_parallel(PageAccessMode m) {
+  return m==PageAccessMode::ParallelLoad || m==PageAccessMode::ParallelPrefetch;
+}
 bool page_mode_has_helper(PageAccessMode m) {
-  return m==PageAccessMode::HelperPrefetch || m==PageAccessMode::HelperImmediateWait;
+  return m==PageAccessMode::HelperPrefetch || m==PageAccessMode::HelperImmediateWait || page_mode_is_parallel(m);
+}
+size_t page_mode_helper_count(PageAccessMode m,size_t width) {
+  if(!width || width>128)throw std::invalid_argument("page width must be in 1..128");
+  return page_mode_is_parallel(m)?width:page_mode_has_helper(m)?1:0;
 }
 __attribute__((noinline)) uint8_t page_demand_touch(const volatile uint8_t *p) noexcept { return *p; }
 
 PageAccessReader::PageAccessReader(std::shared_ptr<diskann::CmmhIndexBacking> b,PageAccessMode m,int cpu,Touch touch)
+ :PageAccessReader(std::move(b),m,page_mode_has_helper(m)?std::vector<int>{cpu}:std::vector<int>{},std::move(touch)) {}
+PageAccessReader::PageAccessReader(std::shared_ptr<diskann::CmmhIndexBacking> b,PageAccessMode m,std::vector<int> cpus,Touch touch)
  :backing_(std::move(b)),mode_(m),touch_(std::move(touch)) {
   ctx_=reinterpret_cast<IOContext>(this); // Opaque token, never passed to libaio.
-  if(!backing_ || !backing_->active_bytes() || cpu < -1 || cpu >= CPU_SETSIZE)
-    throw std::invalid_argument("IV-A backing/CPU configuration");
+  if(!backing_ || !backing_->active_bytes() || cpus.size()>128 ||
+     (page_mode_is_parallel(m)?cpus.empty():cpus.size()!=(page_mode_has_helper(m)?1u:0u)))
+    throw std::invalid_argument("IV-A backing/helper configuration");
+  std::set<int> pinned;
+  for(int cpu:cpus)if(cpu < -1 || cpu >= CPU_SETSIZE || (cpu>=0 && !pinned.insert(cpu).second))
+    throw std::invalid_argument("IV-A helper CPUs must be distinct and valid");
   if(!touch_)touch_=page_demand_touch;
-  if(helper_count()) {
-    helper_=std::thread(&PageAccessReader::worker,this,cpu);
+  jobs_.resize(cpus.size());affinities_.resize(cpus.size());helper_clocks_.resize(cpus.size());helper_query_start_.resize(cpus.size());
+  try {
+    for(size_t i=0;i<cpus.size();++i)helpers_.emplace_back(&PageAccessReader::worker,this,i,cpus[i]);
     std::unique_lock<std::mutex> lock(mutex_);
-    done_.wait(lock,[&]{return ready_;});
-    if(startup_error_){lock.unlock();shutdown();std::rethrow_exception(startup_error_);}
-    const int err=pthread_getcpuclockid(helper_.native_handle(),&helper_clock_);
-    if(err){lock.unlock();shutdown();throw std::system_error(err,std::generic_category(),"helper CPU clock");}
-  }
+    done_.wait(lock,[&]{return ready_==helper_count();});
+    if(startup_error_)std::rethrow_exception(startup_error_);
+    for(size_t i=0;i<helpers_.size();++i){
+      const int err=pthread_getcpuclockid(helpers_[i].native_handle(),&helper_clocks_[i]);
+      if(err)throw std::system_error(err,std::generic_category(),"helper CPU clock");
+    }
+  } catch(...) {shutdown();throw;}
 }
 PageAccessReader::~PageAccessReader(){shutdown();}
 void PageAccessReader::shutdown() noexcept {
   {std::lock_guard<std::mutex> lock(mutex_);stopping_=true;}
   work_.notify_all();
-  if(helper_.joinable())helper_.join(); // Any issued batch is drained first.
+  for(auto &helper:helpers_)if(helper.joinable())helper.join(); // Drain every issued job.
 }
 void PageAccessReader::open(const std::string &p) {
   if(opened_)throw std::logic_error("IV-A reader already open");
   backing_->require_staged_file(p);opened_=true;
 }
-void PageAccessReader::close(){if(pending_)wait_beam(ctx_,job_.pages.size());registered_=opened_=false;stats_=nullptr;}
+void PageAccessReader::close(){if(pending_)wait_beam(ctx_,batch_size_);registered_=opened_=false;stats_=nullptr;}
 void PageAccessReader::register_thread(){
   if(!opened_ || (registered_ && owner_!=std::this_thread::get_id()))
     throw std::logic_error("IV-A requires exactly one search context");
@@ -65,7 +86,7 @@ void PageAccessReader::validate(IOContext &ctx) const {
   if(!opened_ || !registered_ || ctx!=ctx_ || owner_!=std::this_thread::get_id())
     throw std::logic_error("invalid IV-A search context");
 }
-void PageAccessReader::deregister_thread(){if(pending_)wait_beam(ctx_,job_.pages.size());registered_=false;}
+void PageAccessReader::deregister_thread(){if(pending_)wait_beam(ctx_,batch_size_);registered_=false;}
 void PageAccessReader::deregister_all_threads(){deregister_thread();}
 const char *PageAccessReader::memory_address(uint64_t offset,uint64_t bytes) const {
   if(offset>backing_->active_bytes() || bytes>backing_->active_bytes()-offset)
@@ -75,12 +96,16 @@ const char *PageAccessReader::memory_address(uint64_t offset,uint64_t bytes) con
 void PageAccessReader::set_query_stats(IOContext &ctx,diskann::QueryStats *stats){
   validate(ctx);if(pending_)throw std::logic_error("query ends with pending batch");
   if(stats_ && stats)throw std::logic_error("overlapping queries");
-  if(helper_count()){
+  if(stats_){stats_->helper_cpu_us=0;stats_->helper_cpu_per_thread_us.assign(helper_count(),0);}
+  for(size_t i=0;i<helper_count();++i){
     timespec ts{};
-    if(clock_gettime(helper_clock_,&ts))throw std::runtime_error("helper CPU clock failed");
+    if(clock_gettime(helper_clocks_[i],&ts))throw std::runtime_error("helper CPU clock failed");
     const uint64_t now=uint64_t(ts.tv_sec)*1000000000+ts.tv_nsec;
-    if(stats_)stats_->helper_cpu_us=(now-helper_query_start_)/1000.0;
-    if(stats)helper_query_start_=now;
+    if(stats_){
+      const double us=(now-helper_query_start_[i])/1000.0;
+      stats_->helper_cpu_per_thread_us[i]=us;stats_->helper_cpu_us+=us;
+    }
+    if(stats)helper_query_start_[i]=now;
   }
   stats_=stats;
 }
@@ -95,20 +120,31 @@ void PageAccessReader::get_events(IOContext &ctx,int){validate(ctx);if(!buffered
 void PageAccessReader::read(std::vector<AlignedRead>&r,IOContext&ctx,bool){auto n=submit_reqs(r,ctx);get_events(ctx,n);}
 int PageAccessReader::prepare_beam(const std::vector<MemoryPage> &pages,IOContext &ctx){
   validate(ctx);
-  if(pending_ || buffered_ || pages.empty() || pages.size()>128)
-    throw std::logic_error("IV-A one nonempty batch at a time");
+  if(pending_ || buffered_ || pages.empty() || pages.size()>128 || (page_mode_is_parallel(mode_) && pages.size()>helper_count()))
+    throw std::logic_error("IV-A one nonempty batch at a time; parallel batch must fit helper pool");
+  std::set<uint64_t> distinct;
   for(const auto &p:pages){
     if(p.offset%4096 || !p.bytes || p.bytes>4096 || p.begin)
       throw std::invalid_argument("IV-A requires whole-page metadata and page-start touch");
     memory_address(p.offset,p.bytes);
+    if(page_mode_is_parallel(mode_) && !distinct.insert(p.offset).second)
+      throw std::invalid_argument("parallel frontier pages must be distinct");
   }
-  Job next;next.pages=pages;next.beam=stats_?stats_->beam_id:0;next.trace=stats_ && bool(stats_->trace);
+  // Build all potentially throwing metadata before publishing this generation.
+  const size_t active=page_mode_is_parallel(mode_)?pages.size():1;
+  std::vector<Job> next(active);
+  for(size_t i=0;i<active;++i){
+    next[i].pages=page_mode_is_parallel(mode_)?std::vector<MemoryPage>{pages[i]}:pages;
+    next[i].beam=stats_?stats_->beam_id:0;next[i].trace=stats_ && bool(stats_->trace);
+  }
   {std::lock_guard<std::mutex> lock(mutex_);
     if(stopping_ || issued_!=completed_ || issued_==std::numeric_limits<uint64_t>::max())
       throw std::logic_error("IV-A mailbox unavailable");
-    next.ticket=++issued_;job_=std::move(next);pending_=true;
+    ++issued_;batch_size_=pages.size();active_=active;remaining_=helper_count()?active:0;
+    for(size_t i=0;i<active;++i){next[i].ticket=issued_;if(helper_count())jobs_[i]=std::move(next[i]);else job_=std::move(next[i]);}
+    pending_=true;
   }
-  if(helper_count())work_.notify_one();
+  if(helper_count())work_.notify_all();
   else if(mode_==PageAccessMode::SyncLoad){execute(job_);completed_=issued_;collect();}
   return static_cast<int>(pages.size());
 }
@@ -128,43 +164,48 @@ void PageAccessReader::execute(Job &j) noexcept {
   j.cpu_ns=diskann::thread_cpu_ns()-cpu;
 }
 void PageAccessReader::collect(){
-  touches_+=job_.touches;
-  if(stats_){
-    stats_->page_touch_count+=job_.touches;
-    // Query-boundary CPU clock snapshots include mailbox/wakeup overhead too.
-    if(stats_->trace)stats_->trace->append(job_.events);
+  std::exception_ptr error;
+  for(size_t i=0;i<(helper_count()?active_:1);++i){
+    auto &j=helper_count()?jobs_[i]:job_;
+    touches_+=j.touches;
+    if(stats_){stats_->page_touch_count+=j.touches;if(stats_->trace)stats_->trace->append(j.events);}
+    if(j.error && !error)error=j.error;
+    j.events.clear();j.touches=0;j.cpu_ns=0;j.error=nullptr;
   }
-  auto error=job_.error;job_.events.clear();job_.touches=0;job_.cpu_ns=0;
   if(error){pending_=false;std::rethrow_exception(error);}
 }
 void PageAccessReader::wait_beam(IOContext &ctx,int count){
   validate(ctx);
-  if(!pending_ || count!=static_cast<int>(job_.pages.size()))throw std::logic_error("IV-A wrong or stale completion");
+  if(!pending_ || count!=static_cast<int>(batch_size_))throw std::logic_error("IV-A wrong or stale completion");
   if(helper_count()){
     std::unique_lock<std::mutex> lock(mutex_);done_.wait(lock,[&]{return completed_==issued_;});
-    lock.unlock();collect();
+    lock.unlock();pending_=false;collect();
   } else if(mode_==PageAccessMode::LatePrepare){execute(job_);completed_=issued_;collect();}
   else completed_=issued_; // SyncLoad already prepared; LateLoad does no touch.
   pending_=false;
 }
 void PageAccessReader::drain_pending(IOContext &ctx) noexcept {
-  if(pending_)try{wait_beam(ctx,job_.pages.size());}catch(...){pending_=false;}
+  if(pending_)try{wait_beam(ctx,batch_size_);}catch(...){pending_=false;}
 }
-void PageAccessReader::worker(int cpu) noexcept {
+void PageAccessReader::worker(size_t id,int cpu) noexcept {
+  std::exception_ptr startup;
   try{
-    prctl(PR_SET_NAME,"ps-prefetch",0,0,0);
+    const auto name=page_mode_is_parallel(mode_)?"ps-read-"+std::to_string(id):std::string("ps-prefetch");
+    prctl(PR_SET_NAME,name.c_str(),0,0,0);
     if(cpu>=0){cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(cpu,&mask);
       int err=pthread_setaffinity_np(pthread_self(),sizeof(mask),&mask);
-      if(err)throw std::system_error(err,std::generic_category(),"prefetch helper affinity");}
-    affinities_.push_back(diskann::current_cpu_affinity());
-  }catch(...){startup_error_=std::current_exception();}
-  {std::lock_guard<std::mutex> lock(mutex_);ready_=true;}
-  done_.notify_all();if(startup_error_)return;
+      if(err)throw std::system_error(err,std::generic_category(),"page helper affinity");}
+    affinities_[id]=diskann::current_cpu_affinity();
+  }catch(...){startup=std::current_exception();}
+  {std::lock_guard<std::mutex> lock(mutex_);if(startup && !startup_error_)startup_error_=startup;++ready_;}
+  done_.notify_all();if(startup)return;
+  uint64_t seen=0;
   for(;;){
-    {std::unique_lock<std::mutex> lock(mutex_);work_.wait(lock,[&]{return stopping_ || issued_!=completed_;});
-      if(issued_==completed_ && stopping_)return;}
-    execute(job_); // No mailbox mutex held during loads.
-    {std::lock_guard<std::mutex> lock(mutex_);completed_=issued_;}
+    {std::unique_lock<std::mutex> lock(mutex_);work_.wait(lock,[&]{return stopping_ || jobs_[id].ticket>seen;});
+      if(jobs_[id].ticket<=seen && stopping_)return;
+      seen=jobs_[id].ticket;}
+    execute(jobs_[id]); // No shared mutex held while a demand load blocks.
+    {std::lock_guard<std::mutex> lock(mutex_);if(--remaining_==0)completed_=seen;}
     done_.notify_one();
   }
 }

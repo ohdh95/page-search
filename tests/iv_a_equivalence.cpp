@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iostream>
 #include <numa.h>
+#include <atomic>
 
 template<class T> void check(const std::string &prefix) {
   const std::string disk=prefix+"_disk.index";
@@ -18,7 +19,7 @@ template<class T> void check(const std::string &prefix) {
   std::ofstream expected(prefix+"_iv_a_reference.txt");
   const std::vector<std::string> modes{"ssd-async"};
 #else
-  const std::vector<std::string> modes{"ssd-async","ssd-sync","sync-load","helper-prefetch","helper-immediate-wait","late-load","late-prepare"};
+  const std::vector<std::string> modes{"ssd-async","ssd-sync","sync-load","helper-prefetch","helper-immediate-wait","late-load","late-prepare","parallel-load","parallel-prefetch"};
 #endif
   size_t cases=0;
   for(const auto &mode:modes) {
@@ -26,13 +27,14 @@ template<class T> void check(const std::string &prefix) {
     std::ifstream expected(prefix+"_iv_a_reference.txt");
     if(!expected)throw std::runtime_error("missing reference");
 #endif
+    for(unsigned W:{1u,2u,4u,8u}) {
     std::shared_ptr<AlignedFileReader> reader;
     if(mode.rfind("ssd-",0)==0) reader=std::make_shared<LinuxAlignedFileReader>();
-    else reader=std::make_shared<PageAccessReader>(backing,parse_page_mode(mode));
+    else reader=std::make_shared<PageAccessReader>(backing,parse_page_mode(mode),std::vector<int>(page_mode_helper_count(parse_page_mode(mode),W),-1));
     diskann::PQFlashIndex<T> index(reader,true);
-    index.set_page_pipeline(mode!="ssd-sync" && mode!="helper-immediate-wait");
+    index.set_page_pipeline(mode!="ssd-sync" && mode!="helper-immediate-wait" && mode!="parallel-load");
     if(index.load(1,prefix.c_str(),disk))throw std::runtime_error("load failed");
-    for(unsigned W:{1u,4u}) for(float sigma:{0.f,.3f,1.f}) for(unsigned L:{10u,25u})
+    for(float sigma:{0.f,.3f,1.f}) for(unsigned L:{10u,25u})
     for(unsigned limit:{1u,4u,UINT32_MAX}) for(size_t q=0;q<count;++q) {
       const unsigned K=limit==UINT32_MAX?10:1;
       std::vector<uint64_t> ids(K);std::vector<float> distances(K);
@@ -65,22 +67,24 @@ template<class T> void check(const std::string &prefix) {
 #endif
       ++cases;
     }
+    }
   }
   if(std::memcmp(original.data(),backing->data(),original.size()))throw std::runtime_error("backing mutated");
 #ifndef ORIGINAL_REFERENCE
   // A helper exception must return query scratch and drain the ticket so the
   // same index can serve the next query (not merely survive reader teardown).
-  {
-    bool fail=true;
-    std::shared_ptr<AlignedFileReader> reader=std::make_shared<PageAccessReader>(backing,PageAccessMode::HelperPrefetch,-1,
-        [&](const volatile uint8_t *p){if(fail){fail=false;throw std::runtime_error("injected query read failure");}return page_demand_touch(p);});
+  for(auto mode:{PageAccessMode::HelperPrefetch,PageAccessMode::ParallelLoad,PageAccessMode::ParallelPrefetch}) {
+    std::atomic<bool> fail{true};
+    std::shared_ptr<AlignedFileReader> reader=std::make_shared<PageAccessReader>(backing,mode,std::vector<int>(page_mode_helper_count(mode,4),-1),
+        [&](const volatile uint8_t *p){if(fail.exchange(false)){throw std::runtime_error("injected query read failure");}return page_demand_touch(p);});
     diskann::PQFlashIndex<T> index(reader,true);
+    index.set_page_pipeline(mode!=PageAccessMode::ParallelLoad);
     if(index.load(1,prefix.c_str(),disk))throw std::runtime_error("load failed");
     uint64_t id;float distance;diskann::QueryStats failed,recovered;bool caught=false;
-    try{index.page_search(queries,1,0,25,&id,&distance,1,UINT32_MAX,false,1,&failed);}
+    try{index.page_search(queries,1,0,25,&id,&distance,4,UINT32_MAX,false,1,&failed);}
     catch(const std::runtime_error&){caught=true;}
     if(!caught)throw std::runtime_error("injected error not propagated");
-    index.page_search(queries,1,0,25,&id,&distance,1,UINT32_MAX,false,1,&recovered);
+    index.page_search(queries,1,0,25,&id,&distance,4,UINT32_MAX,false,1,&recovered);
     if(!recovered.seed_expand_count || recovered.helper_cpu_us<=0)throw std::runtime_error("query did not recover");
   }
 #endif

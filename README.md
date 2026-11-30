@@ -1,7 +1,11 @@
-# IV-A Page Search: PS-Load, PS-HelperPrefetch, SSD
+# IV-A Page Search: sequential / parallel CMM-H preparation and SSD
+
+2026-11-30: W개의 persistent helper를 쓰는 `parallel-load`와 `parallel-prefetch`를 추가했습니다.
+호스트 기능 검증은 완료했으며, **새 두 모드의 실제 장치 재실험은 실행하지 않았습니다.**
+[구현·검증·재현 방법](docs/IV-A_PARALLEL_HELPERS.md) · [W4 12회 실행 설정](configs/iv-a-parallel-w4.example.json).
 
 <!-- iv-a-device-results -->
-실제 BIGANN360M BNF 장치 실험과 대조군 결과는 [result.md](result.md)에 있습니다. E0·실제 인덱스 동등성·10k 반복 성능과 별도 trace를 검산했습니다.
+기존 H0/H1 및 SSD의 BIGANN360M BNF 장치 실험 결과는 [result.md](result.md)에 있습니다. 새 W-helper 모드의 결과와 구분해서 보존합니다.
 
 Starling Page Search의 검색 순서를 공유하는 실험용 구현입니다. 참조 리비전은
 `zilliztech/starling@17dc3e8a011533a62374445f53963e951b72883a`입니다.
@@ -10,13 +14,15 @@ Starling Page Search의 검색 순서를 공유하는 실험용 구현입니다.
 |---|---|---:|---|
 | `sync-load` — **PS-Load** | main이 선택된 페이지마다 시작 주소의 1바이트를 순서대로 demand load | 0 | 동기 준비 뒤 계산 |
 | `helper-prefetch` — **PS-HelperPrefetch** | persistent helper에 batch 게시, helper가 같은 load 수행 | **1 (W와 무관)** | 계산 뒤 wait |
+| `parallel-load` | 각 helper가 서로 다른 페이지의 시작 1바이트 demand load | **W** | 전부 wait 후 계산 |
+| `parallel-prefetch` | 각 helper가 서로 다른 페이지의 시작 1바이트 demand load | **W** | 계산 뒤 전부 wait |
 | `ssd-async` | 원래의 Linux AIO 4 KiB 읽기 | 0 | 계산 뒤 completion 수집 |
 | `ssd-sync` | 동일한 SSD 읽기 | 0 | submit 직후 wait |
 | `helper-immediate-wait` | 동일한 helper load | 1 | submit 직후 wait |
 | `late-load` | 별도 준비 없음 | 0 | target/remaining의 일반 load |
 | `late-prepare` | remaining 뒤 main이 페이지 시작 1바이트 load | 0 | 준비와 remaining은 겹치지 않음 |
 
-두 CMM-H 버전은 하나의 바이너리에서 모드로 선택합니다. 검색 루프를 복제하지 않았습니다.
+네 CMM-H 버전은 하나의 바이너리에서 모드로 선택합니다. 검색 루프를 복제하지 않았습니다.
 `page_search_ssd_reference`는 동결한 원본 SSD 소스를 사용하는 별도 실행 파일입니다.
 `legacy` 모드는 이전 main + W−1 beam helper 구현의 회귀 검증용입니다. IV-A 실행에는
 `--page_mode`를 명시하세요. 이전 실험 결과를 새 모드의 성능 결과로 재사용하지 않습니다.
@@ -48,8 +54,9 @@ R=31, permutation, 마지막 불완전/singleton 페이지, 거리 동률, 중�
 
 ## 검색 실행
 
-아래 경로와 CPU/NUMA 번호는 예시입니다. 인덱스 prefix에 `_partition.bin`,
-`_pq_compressed.bin`, `_pq_pivots.bin` 등이 있어야 합니다. graph의 첫 4 KiB는 header,
+아래 경로와 CPU/NUMA 번호는 예시입니다. BNF/MARGO partition 인덱스 prefix에는 `_partition.bin`,
+`_pq_compressed.bin`, `_pq_pivots.bin` 등이 있어야 합니다. DiskANN 기본 레이아웃은
+`--index_layout identity`로 선택하며 partition 파일 없이 사용할 수 있습니다. graph의 첫 4 KiB는 header,
 논리 page `pid`의 주소는 `base + (uint64_t(pid)+1)*4096`입니다.
 입력은 동일한 Starling BNF 레이아웃과 ground truth를 사용합니다.
 
@@ -68,7 +75,9 @@ build/page_search --page_mode sync-load --storage_backend cmmh \
 ```
 
 PS-HelperPrefetch는 `--page_mode helper-prefetch --page_helper_cpu 1`로 바꿉니다.
-W=4에서도 helper는 정확히 1개입니다. SSD는 `--page_mode ssd-async` 또는 `ssd-sync`로
+W=4에서도 helper는 정확히 1개입니다. 새 병렬 모드는 `-W 4 --page_mode parallel-load`
+또는 `parallel-prefetch`에 `--page_helper_cpus 1,2,3,4`를 사용합니다. W4는 main 1개와 helper 4개입니다.
+SSD는 `--page_mode ssd-async` 또는 `ssd-sync`로
 바꾸고 CMM-H NUMA/helper 옵션을 빼고 SSD graph 경로를 지정합니다.
 `--ssd_cache_mib`는 별도의 SSD FIFO 캐시 실험용이며 기본값 0입니다.
 IV-A CLI는 T=1, L2, Page Search, mem_L=0, node cache=0, SQ/reorder OFF를 강제하고
@@ -82,7 +91,7 @@ PFN residency, Next-N=0, host vCPU pinning은 아래 gate에서 외부 controlle
 ## 보존한 검색 순서와 메모리
 
 1. 현재 candidate에서 다음 distinct-page frontier를 먼저 확정합니다.
-2. 해당 모드로 현재 batch를 준비/게시합니다.
+2. 해당 모드로 현재 batch를 준비/게시합니다. `parallel-load`와 immediate-wait 대조군은 여기서 완료를 기다립니다.
 3. 이전 batch의 target을 제외한 모든 유효 노드의 exact distance를 계산합니다.
 4. 원본처럼 `floor(use_ratio*(page_size-1))`개를 거리·slot 순서로 이웃 확장합니다.
 5. 현재 batch 완료를 확인한 뒤 각 페이지의 target 하나를 계산·확장합니다.
@@ -118,6 +127,7 @@ monotonic ticket, mutex/condition_variable을 사용하며 load 중 mutex를 잡
   worker의 load 이벤트에는 전역 batch ticket이 있고 main 이벤트는 query/round로 연결합니다.
   helper 이벤트는 worker-local vector에 저장했다가 완료 확인 때 병합합니다.
 - helper CPU는 query 경계에서 helper thread CPU clock을 읽어 mailbox/wakeup 비용도 포함합니다.
+  `helper_cpu_us`는 전체 합, `helper_cpu_per_thread_us`는 affinity 순서의 각 helper 값입니다.
   host QEMU/vCPU/FTL CPU는 포함하지 않으며 controller가 별도 보존해야 합니다.
 - `batch_done`은 worker의 load 종료 직후, completion 게시 직전에 기록합니다.
   target 사용 전 완료 확인은 `wait_end`로 확인합니다.

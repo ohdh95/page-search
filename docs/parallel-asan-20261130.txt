@@ -1,0 +1,3 @@
+CMMH_STAGE_BEGIN bytes=20480 requested_threads=8 chunk_bytes=67108864 numa_node=0
+CMMH_STAGE_RESULT status=ok bytes=20480 requested_threads=8 actual_threads=8 chunk_bytes=67108864 elapsed_seconds=0.00296848 gib_per_second=0.00642534
+PASS IV-A mailbox, errors, one-byte touch, rapid reuse, shutdown and affinity failure

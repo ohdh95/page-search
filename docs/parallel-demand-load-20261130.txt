@@ -1,0 +1,5 @@
+0000000000231290 <page_demand_touch(unsigned char const volatile*)>:
+  231290:	f3 0f 1e fa          	endbr64
+  231294:	0f b6 07             	movzbl (%rdi),%eax
+  231297:	c3                   	ret
+  231298:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)

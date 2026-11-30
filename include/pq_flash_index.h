@@ -90,6 +90,10 @@ namespace diskann {
       if (load_flag) throw std::logic_error("configure layout before loading the index");
       partition_layout_ = enabled;
     }
+    void set_identity_page_layout(bool enabled) {
+      if (load_flag) throw std::logic_error("configure layout before loading the index");
+      identity_page_layout_ = enabled;
+    }
     uint64_t layout_mapping_bytes() const {
       return id2page_.capacity() * sizeof(unsigned) + gp_layout_.allocated_bytes();
     }
@@ -284,6 +288,7 @@ namespace diskann {
     // page search
     bool use_page_search_ = true;
     bool partition_layout_ = false;
+    bool identity_page_layout_ = false;
     bool page_pipeline_ = true;
     std::vector<unsigned> id2page_;
     FlatPageLayout gp_layout_;

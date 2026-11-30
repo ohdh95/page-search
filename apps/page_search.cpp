@@ -61,7 +61,30 @@ struct BackendOptions {
   uint64_t query_limit = 0;
   std::string session_plan;
   std::shared_ptr<diskann::CmmhIndexBacking> retained_backing;
+  std::string helper_cpu_list;
+  std::vector<int> helper_cpu_pool,helper_cpus,allowed_cpus;
 };
+
+bool immediate_page_wait(const std::string &mode) {
+  return mode=="ssd-sync" || mode=="helper-immediate-wait" || mode=="parallel-load";
+}
+std::vector<int> select_page_helper_cpus(const BackendOptions &b,unsigned width) {
+  const size_t count=b.storage=="cmmh"?page_mode_helper_count(parse_page_mode(b.page_mode),width):0;
+  std::vector<int> result;
+  if(!b.helper_cpu_pool.empty()) {
+    if(b.helper_cpu_pool.size()<count)throw std::invalid_argument("page_helper_cpus has fewer CPUs than the required helper count");
+    result.assign(b.helper_cpu_pool.begin(),b.helper_cpu_pool.begin()+count);
+  } else if(b.first_cpu>=0) {
+    for(size_t i=0;i<count;++i)result.push_back(b.first_cpu+int(i));
+  } else {
+    for(int cpu:b.allowed_cpus)if(cpu!=b.search_first_cpu && result.size()<count)result.push_back(cpu);
+  }
+  if(result.size()!=count)throw std::invalid_argument("not enough distinct CPUs for search plus helpers");
+  std::set<int> used{b.search_first_cpu};
+  for(int cpu:result)if(!used.insert(cpu).second || std::find(b.allowed_cpus.begin(),b.allowed_cpus.end(),cpu)==b.allowed_cpus.end())
+    throw std::invalid_argument("search/helper CPUs must be distinct and inside the original process affinity");
+  return result;
+}
 
 void print_stats(std::string category, std::vector<float> percentiles,
                  std::vector<float> results) {
@@ -108,7 +131,7 @@ int search_disk_index(
 
   std::string warmup_query_file = index_path_prefix + "_sample_data.bin";
   std::string partition_file = index_path_prefix + "_partition.bin";
-  if ((use_page_search || backend.partition_layout) && !file_exists(partition_file)) {
+  if (backend.partition_layout && !file_exists(partition_file)) {
     diskann::cerr << "Partition file not found: " << partition_file
                   << std::endl;
     diskann::cerr << "Page search requires a graph-partitioned index."
@@ -158,7 +181,7 @@ int search_disk_index(
     } else backing->require_staged_file(disk_file_path);
     backing->emit_verification_hooks(std::cout, "starling-page-pipeline");
     if (backend.page_mode != "legacy")
-      reader = std::make_shared<PageAccessReader>(backing, parse_page_mode(backend.page_mode), backend.first_cpu);
+      reader = std::make_shared<PageAccessReader>(backing, parse_page_mode(backend.page_mode), backend.helper_cpus);
     else reader = std::make_shared<CmmhAlignedFileReader>(backing, backend.helpers, backend.first_cpu);
     if (backend.page_mode == "legacy") std::cout << "CMMH_PAGE_PIPELINE helpers=" << backend.helpers
               << " main_beam_reader=1 pipeline_workers=0 page_copy=0 byte_touch_per_line=1 search_threads=" << num_threads << std::endl;
@@ -178,6 +201,7 @@ int search_disk_index(
 
   _pFlashIndex->set_page_pipeline(backend.page_pipeline != 0);
   _pFlashIndex->set_partition_layout(backend.partition_layout);
+  _pFlashIndex->set_identity_page_layout(use_page_search && !backend.partition_layout);
   int res = _pFlashIndex->load(num_threads, index_path_prefix.c_str(), disk_file_path);
 
   if (res != 0) {
@@ -433,7 +457,7 @@ int search_disk_index(
     meta.query_count = query_num; meta.recall = recall; meta.has_ground_truth = calc_recall_flag;
     meta.node_cache_size = num_nodes_to_cache; meta.mem_L = mem_L; meta.sq = use_sq;
     meta.io_limit = search_io_limit; meta.main_first_cpu = backend.search_first_cpu;
-    meta.helper_first_cpu = backend.first_cpu;
+    meta.helper_first_cpu = backend.page_mode=="legacy"?backend.first_cpu:backend.helper_cpus.empty()?-1:backend.helper_cpus.front();
     if (auto *cache = dynamic_cast<SsdCachedFileReader *>(reader.get())) {
       meta.ssd_cache_bytes = cache->cache_data_bytes();
       meta.ssd_cache_metadata_bytes = cache->cache_metadata_bytes();
@@ -500,8 +524,9 @@ int main(int argc, char** argv) {
     desc.add_options()("iv_a_session_plan", po::value<std::string>(&backend.session_plan),
                        "IV-A gated session: label page_mode W L query_count trace_first trace_count per line; retain graph only");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
-                       "IV-A: sync-load/helper-prefetch/helper-immediate-wait/late-load/late-prepare/ssd-async/ssd-sync; legacy retains old beam helpers");
-    desc.add_options()("page_helper_cpu", po::value<int>(&backend.first_cpu), "IV-A single helper CPU (distinct from search CPU)");
+                       "IV-A: sync-load/helper-prefetch/parallel-load/parallel-prefetch/helper-immediate-wait/late-load/late-prepare/ssd-async/ssd-sync");
+    desc.add_options()("page_helper_cpu", po::value<int>(&backend.first_cpu), "First IV-A helper CPU; parallel modes use W consecutive CPUs");
+    desc.add_options()("page_helper_cpus", po::value<std::string>(&backend.helper_cpu_list), "Explicit comma-separated helper CPU pool; first H CPUs used, disjoint from search CPU");
     desc.add_options()("trace_first", po::value<uint64_t>(&backend.trace_first)->default_value(0), "First traced query ID");
     desc.add_options()("trace_count", po::value<uint64_t>(&backend.trace_count)->default_value(UINT64_MAX), "Number of traced queries");
     desc.add_options()("search_trace", po::bool_switch(&backend.trace), "Write application event trace CSV");
@@ -573,6 +598,19 @@ int main(int argc, char** argv) {
     backend.pipeline_explicit = !vm["page_pipeline"].defaulted();
     backend.legacy_workers_explicit = !vm["cmmh_beam_workers"].defaulted();
     if (vm.count("page_helper_cpu")) backend.first_cpu = vm["page_helper_cpu"].as<int>();
+    if (vm.count("page_helper_cpus")) {
+      if(backend.page_mode=="legacy" || backend.first_cpu!=-1 || backend.helper_cpu_list.empty())
+        throw std::invalid_argument("page_helper_cpus needs an IV-A mode and cannot be combined with a first-helper CPU");
+      std::istringstream in(backend.helper_cpu_list);std::string token;std::set<int> seen;
+      if(backend.helper_cpu_list.back()==',')throw std::invalid_argument("empty helper CPU");
+      while(std::getline(in,token,',')) {
+        if(token.empty() || !std::all_of(token.begin(),token.end(),[](unsigned char c){return std::isdigit(c);}))
+          throw std::invalid_argument("invalid helper CPU list");
+        const int cpu=std::stoi(token);
+        if(cpu>=CPU_SETSIZE || !seen.insert(cpu).second)throw std::invalid_argument("invalid or duplicate helper CPU");
+        backend.helper_cpu_pool.push_back(cpu);
+      }
+    }
   } catch (const std::exception& ex) {
     std::cerr << ex.what() << '\n';
     return -1;
@@ -587,19 +625,20 @@ int main(int argc, char** argv) {
       if (ssd) { backend.storage="ssd"; backend.helpers=0; }
       else {
         if (backend.storage!="cmmh") throw std::invalid_argument("CMM-H page_mode requires cmmh backend");
-        backend.helpers=page_mode_has_helper(parse_page_mode(backend.page_mode))?1:0;
+        backend.helpers=page_mode_helper_count(parse_page_mode(backend.page_mode),W);
       }
-      const int pipeline = backend.page_mode=="ssd-sync" || backend.page_mode=="helper-immediate-wait" ? 0 : 1;
+      const int pipeline = immediate_page_wait(backend.page_mode)?0:1;
       if (backend.pipeline_explicit && backend.page_pipeline!=pipeline)
         throw std::invalid_argument("page_pipeline contradicts page_mode");
       backend.page_pipeline=pipeline;
       cpu_set_t allowed; CPU_ZERO(&allowed);
       if (sched_getaffinity(0,sizeof(allowed),&allowed)) throw std::runtime_error("cannot read allowed CPUs");
+      for(int cpu=0;cpu<CPU_SETSIZE;++cpu)if(CPU_ISSET(cpu,&allowed))backend.allowed_cpus.push_back(cpu);
       auto choose=[&](int avoid){ for(int c=0;c<CPU_SETSIZE;++c) if(CPU_ISSET(c,&allowed) && c!=avoid)return c; return -1; };
       if (backend.search_first_cpu==-1) backend.search_first_cpu=choose(-1);
-      if (backend.helpers && backend.first_cpu==-1) backend.first_cpu=choose(backend.search_first_cpu);
-      for (int cpu : {backend.search_first_cpu, backend.helpers?backend.first_cpu:backend.search_first_cpu})
-        if(cpu<0 || cpu>=CPU_SETSIZE || !CPU_ISSET(cpu,&allowed)) throw std::invalid_argument("IV-A needs available distinct pinned CPUs");
+      if(backend.search_first_cpu<0 || backend.search_first_cpu>=CPU_SETSIZE || !CPU_ISSET(backend.search_first_cpu,&allowed))
+        throw std::invalid_argument("IV-A needs an available pinned search CPU");
+      backend.helper_cpus=select_page_helper_cpus(backend,W);
     } catch(const std::exception &e) { std::cerr << e.what() << '\n'; return -1; }
   }
   if (!backend.experiment_pass_plan.empty() && (num_threads!=1 || num_nodes_to_cache || mem_L || use_sq ||
@@ -616,7 +655,7 @@ int main(int argc, char** argv) {
       (backend.storage == "cmmh" && backend.numa_node < 0) ||
       !num_threads || !W || W > MAX_N_SECTOR_READS || !K || Lvec.empty() ||
       backend.helpers < 0 || backend.helpers > 256 || backend.first_cpu < -1 ||
-      (backend.first_cpu >= 0 && static_cast<size_t>(backend.first_cpu) + backend.helpers > CPU_SETSIZE)) {
+      (backend.page_mode=="legacy" && backend.first_cpu >= 0 && static_cast<size_t>(backend.first_cpu) + backend.helpers > CPU_SETSIZE)) {
     std::cerr << "Require backend cmmh/ssd, positive T/K, W in 1..128, H in 0..256, valid helper CPU range, search_list, and explicit NUMA node for cmmh\n";
     return -1;
   }
@@ -626,7 +665,7 @@ int main(int argc, char** argv) {
     return -1;
   }
   if (backend.storage == "ssd" && (backend.numa_node != -1 || backend.wait_for_go ||
-                                  backend.allocation_bytes || backend.first_cpu != -1)) {
+                                  backend.allocation_bytes || backend.first_cpu != -1 || !backend.helper_cpu_pool.empty())) {
     std::cerr << "CMM-H placement/gate options require --storage_backend cmmh\n";
     return -1;
   }
@@ -668,9 +707,6 @@ int main(int argc, char** argv) {
   }
   backend.partition_layout = backend.layout == "partition" ||
       (backend.layout == "auto" && file_exists(index_path_prefix + "_partition.bin"));
-  if (use_page_search && !backend.partition_layout) {
-    std::cerr << "Page Search requires partition layout\n"; return -1;
-  }
   if (use_reorder_data && (use_page_search || backend.storage == "cmmh")) {
     std::cerr << "Reorder vectors are supported only by SSD Beam Search\n"; return -1;
   }
@@ -678,7 +714,7 @@ int main(int argc, char** argv) {
       (backend.search_first_cpu >= 0 && uint64_t(backend.search_first_cpu) + num_threads > CPU_SETSIZE)) {
     std::cerr << "Invalid search CPU range\n"; return -1;
   }
-  if (backend.storage == "cmmh" && backend.helpers && backend.first_cpu >= 0 && backend.search_first_cpu >= 0 &&
+  if (backend.page_mode=="legacy" && backend.storage == "cmmh" && backend.helpers && backend.first_cpu >= 0 && backend.search_first_cpu >= 0 &&
       backend.first_cpu < backend.search_first_cpu + int(num_threads) &&
       backend.search_first_cpu < backend.first_cpu + backend.helpers) {
     std::cerr << "Search and helper CPU ranges must not overlap\n"; return -1;
@@ -717,8 +753,8 @@ int main(int argc, char** argv) {
   try {
     if (!backend.session_plan.empty()) {
       if (backend.page_mode=="legacy" || !backend.measurement_wait || !backend.measurement_wait_save ||
-          !backend.experiment_pass_plan.empty() || backend.layout!="partition" || backend.ssd_cache_mib)
-        throw std::invalid_argument("IV-A session requires explicit IV-A mode, partition, GO/SAVE, no legacy plan or host cache");
+          !backend.experiment_pass_plan.empty() || backend.ssd_cache_mib)
+        throw std::invalid_argument("IV-A session requires explicit IV-A mode, GO/SAVE, no legacy plan or host cache");
       struct Cell {std::string label,mode;unsigned W,L;uint64_t count,first,trace;};
       std::vector<Cell> cells;std::set<std::string> names;std::ifstream input(backend.session_plan);
       if (!input) throw std::runtime_error("cannot open IV-A session plan");
@@ -733,9 +769,8 @@ int main(int argc, char** argv) {
           throw std::invalid_argument("invalid or duplicate IV-A session cell");
         const bool ssd=c.mode=="ssd-async"||c.mode=="ssd-sync";
         if (ssd!=(backend.storage=="ssd")) throw std::invalid_argument("session backend mismatch");
-        if (!ssd && page_mode_has_helper(parse_page_mode(c.mode)) &&
-            (backend.first_cpu<0 || backend.first_cpu==backend.search_first_cpu))
-          throw std::invalid_argument("session helpers require a distinct explicit helper CPU");
+        BackendOptions check=backend;check.page_mode=c.mode;
+        select_page_helper_cpus(check,c.W); // Validate every cell before staging.
         cells.push_back(c);
       }
       if (cells.empty()) throw std::invalid_argument("empty IV-A session plan");
@@ -748,8 +783,8 @@ int main(int argc, char** argv) {
               backend.allocation_bytes?backend.allocation_bytes:static_cast<uint64_t>(st.st_size));
           backend.retained_backing->stage_file(disk_file_path);
         }
-        backend.page_mode=c.mode;backend.helpers=backend.storage=="cmmh"&&page_mode_has_helper(parse_page_mode(c.mode))?1:0;
-        backend.page_pipeline=c.mode=="ssd-sync"||c.mode=="helper-immediate-wait"?0:1;
+        backend.page_mode=c.mode;backend.helper_cpus=select_page_helper_cpus(backend,c.W);
+        backend.helpers=backend.helper_cpus.size();backend.page_pipeline=immediate_page_wait(c.mode)?0:1;
         backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;
         const std::string result=result_path_prefix+"_"+c.label;const std::vector<unsigned> levels{c.L};
         int rc;

@@ -1,0 +1,81 @@
+{
+  "mode": "parallel-load",
+  "query_count": 10000,
+  "W": 4,
+  "H": 4,
+  "recall_percent": 98.5930023193,
+  "latency_us": {
+    "mean": 12289.0632831,
+    "p50": 12614.339,
+    "p95": 14749.123,
+    "p99": 15313.174
+  },
+  "work_mean": {
+    "logical_page_requests": 250.8544,
+    "beam_count": 64.121,
+    "seed_expand_count": 250.8544,
+    "remaining_node_count": 3762.816,
+    "extra_expand_count": 3762.816,
+    "exact_distance_count": 4013.6704,
+    "centroid_distance_count": 1.0,
+    "pq_distance_count": 90487.3958
+  },
+  "phase_mean_us": {
+    "prepare_or_submit_us": 250.6070282,
+    "previous_page_us": 5682.6162963,
+    "cached_node_us": 9.831628,
+    "wait_us": 4266.67104,
+    "seed_expand_us": 558.797377,
+    "other_us": 1520.5399135999996
+  },
+  "main_prepare_us": 0,
+  "helper_submit_us": 250.6070282,
+  "helper_wait_us": 4266.67104,
+  "cpu_mean_us": {
+    "main": 8339.4111105,
+    "helper": 13820.786764,
+    "total": 22160.1978745,
+    "per_helper": [
+      3487.2719705,
+      3467.7221896,
+      3437.3227007,
+      3428.4699032
+    ]
+  },
+  "nand": {
+    "backend": "cmmh",
+    "counter_semantics": "native_read_and_reset_window",
+    "count_point": "model_issue",
+    "query_count": 10000,
+    "nand_reads_total": 2277427,
+    "nand_reads_per_query": 227.7427,
+    "demand_reads": 2277427,
+    "device_prefetch_reads": 0,
+    "helper_origin_reads": null,
+    "main_origin_reads": null,
+    "refetch_reads": null,
+    "raw_counter_file": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/native-counter-raw.json",
+    "configuration_verified": true,
+    "generation": null,
+    "no_reset_during_search": true
+  },
+  "nand_compute_overlap": null,
+  "clock_scope": "guest steady clock; host NAND timeline analyzed separately",
+  "helper_cpu_scope": "sum of helper thread CPU clock deltas over query; per-thread values follow helper affinity order; includes mailbox/wakeup work; excludes host vCPU/FTL CPU",
+  "equivalent_to": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/run",
+  "label": "performance-W4-parallel-load-r1-none",
+  "phase": "performance",
+  "L": 300,
+  "queries": 10000,
+  "repetition": 1,
+  "trace_first": 0,
+  "trace_count": 0,
+  "device_trace": false,
+  "backend": "cmmh",
+  "status": "PASS",
+  "stem": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/run",
+  "layout": "partition",
+  "use_ratio": 1.0,
+  "equivalent_reference": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/run",
+  "logical_trace_equal_reference": false
+}

@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "configuration_verified": true,
+  "expected": {
+    "engine": "v2",
+    "device_mib": 98304,
+    "page_bytes": 4096,
+    "channels": 8,
+    "luns_per_channel": 8,
+    "nand_read_us": 40,
+    "next_n": 0,
+    "cache_mib": 4915,
+    "cache_ways": 16,
+    "cache_policy": "FIFO"
+  },
+  "actual": {
+    "engine": "v2",
+    "device_mib": 98304,
+    "page_bytes": 4096,
+    "channels": 8,
+    "luns_per_channel": 8,
+    "nand_read_us": 40.0,
+    "cache_mib": 4915,
+    "cache_ways": 16,
+    "cache_policy": "FIFO",
+    "next_n": 0
+  },
+  "raw": {
+    "femu_mode": 6,
+    "devsz_mb": 98304,
+    "secsz": 512,
+    "secs_per_pg": 8,
+    "nchs": 8,
+    "luns_per_ch": 8,
+    "pg_rd_lat": 40000,
+    "bufsz_mb": 4915,
+    "buffer_way": 4,
+    "replacement": 2,
+    "prefetch_degree": 0,
+    "cxl_skip_ftl": 0
+  },
+  "timing_scope": "live normal timing command plus configured read latency; native smoke also checks modeled service intervals"
+}

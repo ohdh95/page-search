@@ -1,0 +1,12 @@
+{
+  "label": "performance-W4-ssd-async-r1-none",
+  "phase": "performance",
+  "mode": "ssd-async",
+  "W": 4,
+  "L": 300,
+  "queries": 10000,
+  "repetition": 1,
+  "trace_first": 0,
+  "trace_count": 0,
+  "device_trace": false
+}

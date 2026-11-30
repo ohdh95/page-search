@@ -1,0 +1,23 @@
+{
+  "run_id": "iv-a-pilot-20261130-a1",
+  "source_commit": "33492d1493370f03e6e40b1296cff0a8614ae1b2",
+  "application_binary_sha256": "644190fae83fb1882e9163cae53e9ffb6428228e3a64fea2d6879f53ae02189b",
+  "backend_order": [
+    "cmmh",
+    "ssd"
+  ],
+  "query_count": 10000,
+  "repetitions": 1,
+  "total_cells": 6,
+  "guest_trace": false,
+  "native_trace": false,
+  "reused_measurements": false,
+  "bootstrap_changes": "new output/runtime/guest paths only; no algorithm, device binary or native measurement controller changes",
+  "bootstrap_sha256": {
+    "stage_ssd.py": "4c0122fb3001bc9bc2de7e38f915a5a3e304319c47c1e43e04506a9b7cd44fd7",
+    "boot_pilot_vm.py": "30683e8f9ab47080c35c4acb800769170d86900d8d38f1fb308b126d485dadf0",
+    "pin_vm.py": "b75ce17428a6eb66ce85fe577a5c0859523940435976865126bc9c85bcb7dc32",
+    "device.py": "49843704291662f562f8edcf77332583bb0c65c7b316ef851070e5abb8d5a9d9",
+    "run_pilot.py": "6873f969c39dbaf319c9213e2ea560b97b422fb6ec2f373fb31d8230ba6d7dc3"
+  }
+}

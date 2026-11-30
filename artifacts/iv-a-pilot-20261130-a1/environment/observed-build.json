@@ -1,0 +1,7 @@
+{
+  "controller_commit": "33492d1493370f03e6e40b1296cff0a8614ae1b2",
+  "application_binary_sha256": "644190fae83fb1882e9163cae53e9ffb6428228e3a64fea2d6879f53ae02189b",
+  "application_embedded_source_revision": "1d15b22-dirty",
+  "application_rebuilt": false,
+  "explanation": "Preserved build-native binary from the earlier implementation work. Search sources are unchanged in pinned 33492d1; raw metadata retains the original embedded build label."
+}

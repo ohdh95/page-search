@@ -1,0 +1,17 @@
+{
+  "backend": "ssd",
+  "counter_semantics": "native_explicit_reset_window",
+  "count_point": "model_issue",
+  "query_count": 10000,
+  "nand_reads_total": 2508544,
+  "nand_reads_per_query": 250.8544,
+  "demand_reads": 2508544,
+  "device_prefetch_reads": 0,
+  "helper_origin_reads": null,
+  "main_origin_reads": null,
+  "refetch_reads": null,
+  "raw_counter_file": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/ssd-session-a1/runs/performance-W4-ssd-async-r1-none/native-counter-raw.json",
+  "configuration_verified": true,
+  "generation": null,
+  "no_reset_during_search": true
+}

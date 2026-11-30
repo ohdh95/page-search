@@ -1,0 +1,653 @@
+{
+  "raw_root": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1",
+  "files": {
+    "cmmh-session-a1/guest-process.log": {
+      "bytes": 15129,
+      "sha256": "270125d1db47fd8e3e2fb7a86a71d25ebe6b68f6fcbd8ffc519d94a5de9bb1ce"
+    },
+    "cmmh-session-a1/runtime-launch.json": {
+      "bytes": 4782,
+      "sha256": "873f471e976015d8a1e592611d65e77fbe5b9166f1dcf70dc6f38fdb4f6474ec"
+    },
+    "cmmh-session-a1/plan.tsv": {
+      "bytes": 266,
+      "sha256": "1ec24e20d74a7aa78de7cb4e62f30c9d062fcff426fa9d6c5b31987d21071692"
+    },
+    "cmmh-session-a1/device-provenance.json": {
+      "bytes": 924,
+      "sha256": "99940cbf9b6f559d6664ee1795442a9b572505cde0e878ab75ce610580f4132b"
+    },
+    "cmmh-session-a1/external-dependencies.json": {
+      "bytes": 1328,
+      "sha256": "f5624dd9d90d76b07d141faaf0e895da6f9a54ee0408a4d378871e7608f74c96"
+    },
+    "cmmh-session-a1/manifest.json": {
+      "bytes": 5037,
+      "sha256": "6ee1a48fb9fcfa3efcd7c6365137e4a182f1c0bd303a713a9d2b5fab8cea8e88"
+    },
+    "cmmh-session-a1/runtime-pinning.json": {
+      "bytes": 3964,
+      "sha256": "66a926df04965b7d01b501990622668854de6a8e2c835d3738242a8264aea112"
+    },
+    "cmmh-session-a1/guest-inputs.json": {
+      "bytes": 185,
+      "sha256": "b7184758eb12b06161010cbbdfe0ea696e6da5b403a1563434ef6bc884b02413"
+    },
+    "cmmh-session-a1/application-binary.json": {
+      "bytes": 134,
+      "sha256": "c05547a3c077ec290ac3ff75e8d8d05276e86ebbca1978667688493ba66577b7"
+    },
+    "cmmh-session-a1/input-provenance.json": {
+      "bytes": 5236,
+      "sha256": "48994aa4e4183554deda919991a1a764bb50b57f6ead3d04a9acb3cd3d2de13d"
+    },
+    "cmmh-session-a1/command.json": {
+      "bytes": 1193,
+      "sha256": "2ebe0326421faf9beec9efcad871312678ca7f54b7b54a6b9af19507e4c853b6"
+    },
+    "cmmh-session-a1/controller-source-sha256.json": {
+      "bytes": 2164,
+      "sha256": "fb8e9993e61390127f3d964337e0b90db6553016a6f09b1460463c57da20b10b"
+    },
+    "cmmh-session-a1/status.json": {
+      "bytes": 303,
+      "sha256": "d22cf6858cde6b5778e6a20f545ef3bdc0f0d83af2af4bc9e046c95f35720e1b"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/plan.json": {
+      "bytes": 225,
+      "sha256": "ea93e6e477aa41a259846aa35daf2e394b97ff19a6fe304d4a9495467fbd86d2"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/native-counter-raw.txt": {
+      "bytes": 2983,
+      "sha256": "aaa3603bbb784e6dbcdca889ef176fc950350662c833bbb0b187e75d85ff7a60"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "5910be9f202169a56c8ee5cc5bb38664c223615dc1538d3124ab137648a1dfd7"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/run_dists_float.bin": {
+      "bytes": 400008,
+      "sha256": "e89c57a7dcb1d6ac739f56e5696c5aaa94ee35cf080411e2270fcae9f710e5fe"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "bffada9fc2f52704db2298c70cd455825105c88be5e37d7521f4a9536ab202f5"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "8908d597d2ba36f77bee09c46c53388953001e917e6d43894daf5183245824e4"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/run_metadata.json": {
+      "bytes": 2453,
+      "sha256": "f24f61278b896c57622f59d45e37cc40888c461641d1a01482d4735b3308dbf5"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/discard-before-cold.txt": {
+      "bytes": 720,
+      "sha256": "12a8df6d27c3b98ceb2f1ef6247ea33ca8ba92bce005587abd089c90e4b37f2c"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/native-counter-raw.json": {
+      "bytes": 774,
+      "sha256": "4abf3668601c1a8997bb58108aee17467b7f0f6d61d36076af7a5bc15c3fffb8"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/summary.json": {
+      "bytes": 2707,
+      "sha256": "b23694bd31d117ff042b1772e1a85e42026090ab2a2832bb9812a11304eeea6b"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/host-cpu-delta.json": {
+      "bytes": 9494,
+      "sha256": "e936da9c0140a52cff268d6c022979c244774cd4013a852642001a8163df041e"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/nand-window.json": {
+      "bytes": 615,
+      "sha256": "62189675c1d955a8d3b8cc43d368a1c0b576dbce6158d82d3a7b371ee31e4aa1"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/discard-before-cold.json": {
+      "bytes": 722,
+      "sha256": "db911e127223d231cf54109b0472d9b97bedc8ad9e4be27df182c1ffc29059d8"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/run_queries.csv": {
+      "bytes": 1543723,
+      "sha256": "882483634bed64e41cff9355aaa3178221264177eadbd4d0f3840ec00d678e12"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/run_idx_uint32.bin": {
+      "bytes": 400008,
+      "sha256": "4289fbd9d36d11751fc3ac986e4772218279b8c71eb792ec6d9ff5c112c20e2f"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/host-cpu-before.json": {
+      "bytes": 7263,
+      "sha256": "4491e8a3116cdd5c065e93bd1e027d32bf1ab660b9a34fc0785b1d920659f574"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "b4e539897d8d718d666d63af5f12832c9af500644fa30f1da291436703e41f33"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/host-cpu-after.json": {
+      "bytes": 6288,
+      "sha256": "486f0ba34f8a0850cb19722f714b010fdea7a77e6ef9f4ad5dfa9cf49ce35a37"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/measured-gate.json": {
+      "bytes": 75,
+      "sha256": "5bd63b8388360c36b942f605f6d6fafa340cb8efd360b9b0e5c89197eb373ab7"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/placement.json": {
+      "bytes": 17030,
+      "sha256": "9f58439e1203e627ea3fe43b721c72ed94a223a173ecd52c488ede528e4dc4b7"
+    },
+    "cmmh-session-a1/runs/performance-W4-sync-load-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/plan.json": {
+      "bytes": 231,
+      "sha256": "c29333ac37cf0c4d383fde7b0bf7bdfa04344ef3e02edf8652b373965d77a84e"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/native-counter-raw.txt": {
+      "bytes": 2983,
+      "sha256": "2b3a005285aec26d74c72c778d4b26b556c209d8e18dd6e34727db7881f07c5b"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "c4313ee0232ed91677a7d3991992afb4323407659e3434250664904e59eb2bd1"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/run_dists_float.bin": {
+      "bytes": 400008,
+      "sha256": "e89c57a7dcb1d6ac739f56e5696c5aaa94ee35cf080411e2270fcae9f710e5fe"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "bffada9fc2f52704db2298c70cd455825105c88be5e37d7521f4a9536ab202f5"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "9b128f42369aae18d24ab97d7bc9af072bbb3278195811feb76c41620f2c9d6f"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/run_metadata.json": {
+      "bytes": 2456,
+      "sha256": "f6cf765d723c6eaebc95326da0886b515be1bd8a1165d348dfb5bd76054b4e02"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/discard-before-cold.txt": {
+      "bytes": 3096,
+      "sha256": "a729c0193a1779642c4e0dd5018f505b5549ccd5c036aaee363ff12e8376069d"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/native-counter-raw.json": {
+      "bytes": 774,
+      "sha256": "9ba7e9b9dfcaf58ace12a0ee8f920009e091b6bd05c650266bbed9c46dc40480"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/summary.json": {
+      "bytes": 2421,
+      "sha256": "16bc07689705340169a619ed919a8c12a8034692c8775454e22d9f641193c291"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/host-cpu-delta.json": {
+      "bytes": 9581,
+      "sha256": "1a50978806d38e8375b842ef34128d73e4533457724d01b8fbd2ed46c27626cd"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/nand-window.json": {
+      "bytes": 618,
+      "sha256": "ca59cfa9fe7d990df3bac29fd55285943778c193f392eb51630ce1a6994b4153"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/discard-before-cold.json": {
+      "bytes": 757,
+      "sha256": "c175c6b34e3d797b202bc2e5772f25fbf524b0fd102c5a96e3d273b6efb7b601"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/run_queries.csv": {
+      "bytes": 1553605,
+      "sha256": "82b9647597a285c4acd2bf12f8263b87959ff8b7fcaabf328c70cf616f75922a"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/run_idx_uint32.bin": {
+      "bytes": 400008,
+      "sha256": "4289fbd9d36d11751fc3ac986e4772218279b8c71eb792ec6d9ff5c112c20e2f"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/host-cpu-before.json": {
+      "bytes": 8650,
+      "sha256": "209dbb09f11ed6f8c639821a6c7918cc4543f8233c1dbca08927ba9fc58b7858"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "b4e539897d8d718d666d63af5f12832c9af500644fa30f1da291436703e41f33"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/host-cpu-after.json": {
+      "bytes": 6287,
+      "sha256": "7b18bde837412d7bde37a39d7a4c83acd47572800dac9c0757d83d18c4148565"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/measured-gate.json": {
+      "bytes": 75,
+      "sha256": "f70e8759bd2c591963d04430a9d312dc2cd73d4191ec14238e677443eeab3bdf"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/placement.json": {
+      "bytes": 17033,
+      "sha256": "2e71a011a22968252a410f19ff660c3adf9a79bf2c0de5d138d7f03aa401ddf5"
+    },
+    "cmmh-session-a1/runs/performance-W4-late-prepare-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/plan.json": {
+      "bytes": 241,
+      "sha256": "0370cb5f7ddc2303d072bd1974ffabe01f6865069c4b4303ae1a6344d4c5c4d2"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/native-counter-raw.txt": {
+      "bytes": 2983,
+      "sha256": "1dcd3b9ee42e3277ca9f29edde1c00c3047c7fd116002e2dff07bc4af79a2c15"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "6080659da3a7f627d4ffff0588c17b50f1f1393b2495f97fe256f026a334eea8"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/run_dists_float.bin": {
+      "bytes": 400008,
+      "sha256": "e89c57a7dcb1d6ac739f56e5696c5aaa94ee35cf080411e2270fcae9f710e5fe"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "bffada9fc2f52704db2298c70cd455825105c88be5e37d7521f4a9536ab202f5"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "33da1f18ced8be28842b3f8941c0422aed1f9cd497240135bc0084505be36135"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/run_metadata.json": {
+      "bytes": 2475,
+      "sha256": "d8e1259aa060602ab607a85ab6df3b6c6a77e52724f098b86db3d71103927381"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/discard-before-cold.txt": {
+      "bytes": 720,
+      "sha256": "f5f33ab56461fe30358f4e0628e5df853746da848472f9c946a9d22162cf7440"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/native-counter-raw.json": {
+      "bytes": 774,
+      "sha256": "209021dbbddb326f4acc5fc2ddb0df33babcd021b7aede0d7d20066cfd7f6c70"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/summary.json": {
+      "bytes": 2840,
+      "sha256": "f20f9901661282cdd9a5679a93fdf57ff05b5cc04e23564ae2a6afa0b7b404d0"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/host-cpu-delta.json": {
+      "bytes": 9990,
+      "sha256": "321ce5e7046fadf41dc989fbe7cf421cd15653432e06e062358f8ee8f3341fed"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/nand-window.json": {
+      "bytes": 623,
+      "sha256": "55b3625e986d672877e78bc018f83cbfdfbeac16a8523b200620b623fec29359"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/discard-before-cold.json": {
+      "bytes": 722,
+      "sha256": "6c01fae996df22f77df7be52b7f0bd9169cded4b0d52fc20738c516d1a63451f"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/run_queries.csv": {
+      "bytes": 1944734,
+      "sha256": "a919c9ba13a0f15ad085b758a3480c0c80c1ce33e743f3ff12d1db1d5319341c"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/run_idx_uint32.bin": {
+      "bytes": 400008,
+      "sha256": "4289fbd9d36d11751fc3ac986e4772218279b8c71eb792ec6d9ff5c112c20e2f"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/host-cpu-before.json": {
+      "bytes": 14638,
+      "sha256": "fbf203d3e71ffb3669e0746c46fa5b981df76a30d4408820aba4cea95e7f1e22"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "b4e539897d8d718d666d63af5f12832c9af500644fa30f1da291436703e41f33"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/host-cpu-after.json": {
+      "bytes": 6307,
+      "sha256": "eb778ea1c67fe1deb14cebf0dcb55754bfcc545de58d238138abc30b8bf48e89"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/measured-gate.json": {
+      "bytes": 74,
+      "sha256": "c7f069a7ae0e7d6b3301b8f6bc7ba2e7a92df8c74b609527e6aad2a9ce050048"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/placement.json": {
+      "bytes": 18410,
+      "sha256": "f57c1d64559b85a9f2331cb31ba969e35ca197e6276e626a2a7bbc1b0094aad4"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-prefetch-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/plan.json": {
+      "bytes": 233,
+      "sha256": "214e196154b0dc6f2de69f0bba51fab88b2f570a4aa3a426c62a02d5e43fe469"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/native-counter-raw.txt": {
+      "bytes": 2983,
+      "sha256": "820a4f356c711efdb579c1f8cec482a394f1dccd410e5bffdef0716b7e68ff27"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "360263a380ab5a197a2172a6b1a8410a9958ab7290c9ae349ac966eab2165afa"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/run_dists_float.bin": {
+      "bytes": 400008,
+      "sha256": "e89c57a7dcb1d6ac739f56e5696c5aaa94ee35cf080411e2270fcae9f710e5fe"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "bffada9fc2f52704db2298c70cd455825105c88be5e37d7521f4a9536ab202f5"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "1d00cb17e1238cf616769d0bddda16c0ac1d72e1e904ce3fea83e14d6b8ab6d6"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/run_metadata.json": {
+      "bytes": 2472,
+      "sha256": "ae4054165c7386a1efc3c66455f8382cc22324f0d2bf4a0cc8c79ca00b4cf72c"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/discard-before-cold.txt": {
+      "bytes": 720,
+      "sha256": "17b1b2c747d3f821642bf0e05db834a300d25c82b6c15b307722dca0364268fd"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/native-counter-raw.json": {
+      "bytes": 774,
+      "sha256": "568577d598d90dc2d67b0b5cf7baa0e9ea75520a9bb9f62407fba69cebb35378"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/summary.json": {
+      "bytes": 2822,
+      "sha256": "ed81d300a229d80279cc3e034cf025fe2bbcb226fc472e8b52f932bf6481d41a"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/host-cpu-delta.json": {
+      "bytes": 9583,
+      "sha256": "2efb6e4132e342fe2bf7c8641416573340898e122f15137bfecf8ab84cde4985"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/nand-window.json": {
+      "bytes": 619,
+      "sha256": "94aa34ecf9cf5b81fee84135db3b69d7b9098c13d10f8eeff07a29f069a54efd"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/discard-before-cold.json": {
+      "bytes": 722,
+      "sha256": "29ff13ce6bec9fc526c4e804dac3330744cc3ed5afaca14e27fafa14147edf47"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/run_queries.csv": {
+      "bytes": 1969051,
+      "sha256": "d96182ae3f554c6e50ff7200880900422b92b5d9beb4909ca52e3c1c79c2db39"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/run_idx_uint32.bin": {
+      "bytes": 400008,
+      "sha256": "4289fbd9d36d11751fc3ac986e4772218279b8c71eb792ec6d9ff5c112c20e2f"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/host-cpu-before.json": {
+      "bytes": 7856,
+      "sha256": "df6607be249d2437b8e6e707eabc31dbf4d4cf3c185fce393c9bfb1ae4633634"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "b4e539897d8d718d666d63af5f12832c9af500644fa30f1da291436703e41f33"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/host-cpu-after.json": {
+      "bytes": 6870,
+      "sha256": "58b339730b0888b0ae4ec4962e9f8524b162215b7a8c06097e72cbef6baa80ef"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/measured-gate.json": {
+      "bytes": 75,
+      "sha256": "df1eb6119d5ff25c4c7a3acb8127ba08e50ae291844b7e858e21ce9e8c229514"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/placement.json": {
+      "bytes": 18406,
+      "sha256": "09e442235c3bf50fd7de825c8d5cf2fb0f0c83ddfd163b28a784d66ff3967225"
+    },
+    "cmmh-session-a1/runs/performance-W4-parallel-load-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "ssd-session-a1/guest-process.log": {
+      "bytes": 6758,
+      "sha256": "92f283d6171ad3d2ddd1a1377941b980499fec532a4b3ab9c874b8e4c0e23a56"
+    },
+    "ssd-session-a1/runtime-launch.json": {
+      "bytes": 4389,
+      "sha256": "74afe383a1957bf7e0155a67249c59b2231b76d0e0acf1860f0d78edb9543450"
+    },
+    "ssd-session-a1/plan.tsv": {
+      "bytes": 116,
+      "sha256": "82c7ab215d0409500b92761eea974872ccfe7ed3213aed03fe77230cbf22df46"
+    },
+    "ssd-session-a1/device-provenance.json": {
+      "bytes": 939,
+      "sha256": "7268444150d6e087ffc654c087e34b7566a547bb7830b1409133f390eef00f63"
+    },
+    "ssd-session-a1/external-dependencies.json": {
+      "bytes": 1328,
+      "sha256": "f5624dd9d90d76b07d141faaf0e895da6f9a54ee0408a4d378871e7608f74c96"
+    },
+    "ssd-session-a1/manifest.json": {
+      "bytes": 4250,
+      "sha256": "3558a3c88f1434fddd53ae3eeab45bc9ea2112fedad0f26ebf7f61d394af105f"
+    },
+    "ssd-session-a1/runtime-pinning.json": {
+      "bytes": 3730,
+      "sha256": "25ec4c2fe7760f53eed34cccfa2b272ab86641e5a9910a6f65d40ffdc458b20a"
+    },
+    "ssd-session-a1/guest-inputs.json": {
+      "bytes": 185,
+      "sha256": "b7184758eb12b06161010cbbdfe0ea696e6da5b403a1563434ef6bc884b02413"
+    },
+    "ssd-session-a1/application-binary.json": {
+      "bytes": 134,
+      "sha256": "c05547a3c077ec290ac3ff75e8d8d05276e86ebbca1978667688493ba66577b7"
+    },
+    "ssd-session-a1/input-provenance.json": {
+      "bytes": 5236,
+      "sha256": "48994aa4e4183554deda919991a1a764bb50b57f6ead3d04a9acb3cd3d2de13d"
+    },
+    "ssd-session-a1/command.json": {
+      "bytes": 1137,
+      "sha256": "9529bcc7887df1f34e2e16fe395b60c82b36705806ee32b1c1900877a259998a"
+    },
+    "ssd-session-a1/controller-source-sha256.json": {
+      "bytes": 2164,
+      "sha256": "fb8e9993e61390127f3d964337e0b90db6553016a6f09b1460463c57da20b10b"
+    },
+    "ssd-session-a1/status.json": {
+      "bytes": 199,
+      "sha256": "909f8eeabcb35ab2fa18b9f88e72e9ce031946dc672ff0f5f606641f2a509af6"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/plan.json": {
+      "bytes": 223,
+      "sha256": "1d2732c2384cd4e45543bdb999d9cd5d57dfa556e2a0028921754261c73e55d9"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/counter-zero.json": {
+      "bytes": 530,
+      "sha256": "92953f6baf5d9129fe526d3b73b40277eae8098f8f5d4f60306feeacfe324882"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/run_dists_float.bin": {
+      "bytes": 400008,
+      "sha256": "e89c57a7dcb1d6ac739f56e5696c5aaa94ee35cf080411e2270fcae9f710e5fe"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/run_metadata.json": {
+      "bytes": 2423,
+      "sha256": "cb8c6f24b6e218809d2da790e0091add05491fea290e0c6214f79dfd06adb984"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/native-counter-raw.json": {
+      "bytes": 542,
+      "sha256": "fa6f40eb4af096e1a795dc5a8efcba23f0d37138de2097eb2a86dd32d385ecf3"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/summary.json": {
+      "bytes": 2499,
+      "sha256": "6cd062755272cc460598491efa95213dffeb526c5b4f182dcc8d8f7732145f12"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/host-cpu-delta.json": {
+      "bytes": 9520,
+      "sha256": "3348b29b990e7d8a141c5449127a634e6726b144f83d1e3ba077836592780b4c"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/nand-window.json": {
+      "bytes": 612,
+      "sha256": "f6795b8f2643d52e499fb9ebbcc2fefb7397e8919847a851ba93c3a3c9d56b56"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/discard-before-cold.json": {
+      "bytes": 530,
+      "sha256": "d43bbe5deacc3de33f4ab8800d7c6713a7465f117e10c3f828add18b49ad1891"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/run_queries.csv": {
+      "bytes": 1523283,
+      "sha256": "5eb5c76cbf11eec64f38687a3d81496277b022de677070d669d3cc97f8ca0f30"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/run_idx_uint32.bin": {
+      "bytes": 400008,
+      "sha256": "4289fbd9d36d11751fc3ac986e4772218279b8c71eb792ec6d9ff5c112c20e2f"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/host-cpu-before.json": {
+      "bytes": 8217,
+      "sha256": "ad2b3f464537837ece9a5400b32866d8909a230f4744392a461b42b6fe09931a"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/device-configuration.json": {
+      "bytes": 1206,
+      "sha256": "6104382aae826c73e1fb29169f0100371465b1aeba09bd8fa00bd952ac8b2e0b"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "d7ae7aedfd7b4d392b16ff6924f5fe17c5d22580fa82b818c5c46f18c134d57f"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/host-cpu-after.json": {
+      "bytes": 6248,
+      "sha256": "a266bf4a63331fb9cda044b61c2039b40ac95584de8d06c25068d22a702ea58f"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/measured-gate.json": {
+      "bytes": 75,
+      "sha256": "2b6511940adfea46bc7839a2c25d110e54c9b4ef016482f69b116592ef58776a"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-sync-r1-none/placement.json": {
+      "bytes": 13821,
+      "sha256": "248359c1070864dbab01d96a01c0d6a82ad0020aaa1ddb9cadedd897bde3d376"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/plan.json": {
+      "bytes": 225,
+      "sha256": "11b709a45f17fb7920423438c5a4a8bcce94a646b589309911ec10244cae8bad"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/counter-zero.json": {
+      "bytes": 530,
+      "sha256": "92953f6baf5d9129fe526d3b73b40277eae8098f8f5d4f60306feeacfe324882"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/run_dists_float.bin": {
+      "bytes": 400008,
+      "sha256": "e89c57a7dcb1d6ac739f56e5696c5aaa94ee35cf080411e2270fcae9f710e5fe"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/run_metadata.json": {
+      "bytes": 2423,
+      "sha256": "9cf746432aff72d943accac2cd9f777583b338b0349f5b42c10a4b349b1bee55"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/native-counter-raw.json": {
+      "bytes": 542,
+      "sha256": "fa6f40eb4af096e1a795dc5a8efcba23f0d37138de2097eb2a86dd32d385ecf3"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/summary.json": {
+      "bytes": 2777,
+      "sha256": "dcc49b0286d471660f26cb2408b90891b50f0393fe79de31f61a29c32c85385e"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/host-cpu-delta.json": {
+      "bytes": 9648,
+      "sha256": "8ac2a9cd03712b8dbd6aa0334c03e29fc7d40a747fbd06169c3954391968c669"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/nand-window.json": {
+      "bytes": 613,
+      "sha256": "7d35be3ef765be84ec04e7754b83c06d77625b9a99a6f16edfe6fbba51f8fe40"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/discard-before-cold.json": {
+      "bytes": 542,
+      "sha256": "688a4c52337280880c561846e0e9baa569d706e5c7f9f342db48c45b51be92d1"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/run_queries.csv": {
+      "bytes": 1504133,
+      "sha256": "2bad3094cbb94d4e3b69662d205a16e9120822697841d4fbbd94dca02a30cca1"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/run_idx_uint32.bin": {
+      "bytes": 400008,
+      "sha256": "4289fbd9d36d11751fc3ac986e4772218279b8c71eb792ec6d9ff5c112c20e2f"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/host-cpu-before.json": {
+      "bytes": 7037,
+      "sha256": "502f68f98cb245e90899d635f439f04ffcbeb92df0159f5e4b524879194f99ce"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/device-configuration.json": {
+      "bytes": 1218,
+      "sha256": "9260c54e476f4c12bef5cfa87e288c7b869cccad2edd9cdf3e70a3e7678e1bc4"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "d7ae7aedfd7b4d392b16ff6924f5fe17c5d22580fa82b818c5c46f18c134d57f"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/host-cpu-after.json": {
+      "bytes": 6641,
+      "sha256": "2c42c7060cbde1e70ea32c8ddc26cb7f989e09eac2f418432cf9e6cdae4caaee"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/measured-gate.json": {
+      "bytes": 74,
+      "sha256": "82c7cd18b26aa2dd07f9cca67cde820fbe694266648429a1c7d6d5b576106d2e"
+    },
+    "ssd-session-a1/runs/performance-W4-ssd-async-r1-none/placement.json": {
+      "bytes": 13822,
+      "sha256": "04bbec1746a6908b14af023bf18cdbcb9273789e9d5cd4f82baf305e52bef905"
+    }
+  }
+}

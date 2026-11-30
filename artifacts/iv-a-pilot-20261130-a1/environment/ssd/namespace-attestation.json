@@ -1,0 +1,7 @@
+{
+  "device": "/dev/nvme0n1",
+  "model": "FEMU BlackBox-SSD Controller",
+  "bytes": 103079215104,
+  "serial": "vSSD0",
+  "logical_block_bytes": 512
+}

@@ -1,0 +1,6 @@
+{
+  "baseline": "sync-load",
+  "test": "parallel-prefetch",
+  "latency_reduction_percent": 57.34518272765455,
+  "scope": "combines helper resource use, parallel issue and wait position; not overlap-only effect"
+}

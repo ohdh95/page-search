@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE",
+  "completed": [
+    "performance-W4-ssd-sync-r1-none",
+    "performance-W4-ssd-async-r1-none"
+  ],
+  "current": "performance-W4-ssd-async-r1-none",
+  "phase": "complete"
+}

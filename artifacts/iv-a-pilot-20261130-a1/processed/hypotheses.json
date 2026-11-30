@@ -1,0 +1,15 @@
+{
+  "H1": {
+    "direction_supported": true,
+    "criterion": "SSD Async faster with lower exposed prepare+wait; inspect measured NAND change separately"
+  },
+  "H2": {
+    "direction_supported": true,
+    "criterion": "Direct-load repositioning improvement smaller than SSD improvement; both CMM-H controls have explicit overlap OFF"
+  },
+  "H3": {
+    "direction_supported": true,
+    "criterion": "Same H4: ParallelPrefetch faster with lower exposed prepare+wait"
+  },
+  "scope": "single-run preliminary direction only; no significance, measured overlap fraction or device superiority claim"
+}

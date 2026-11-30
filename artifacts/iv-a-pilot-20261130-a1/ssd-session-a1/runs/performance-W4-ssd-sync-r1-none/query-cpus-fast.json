@@ -1,0 +1,194 @@
+[
+  {
+    "thread-id": 1455544,
+    "props": {
+      "core-id": 0,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[0]",
+    "cpu-index": 0,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455545,
+    "props": {
+      "core-id": 1,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[2]",
+    "cpu-index": 1,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455546,
+    "props": {
+      "core-id": 2,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[3]",
+    "cpu-index": 2,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455547,
+    "props": {
+      "core-id": 3,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[4]",
+    "cpu-index": 3,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455548,
+    "props": {
+      "core-id": 4,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[5]",
+    "cpu-index": 4,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455549,
+    "props": {
+      "core-id": 5,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[6]",
+    "cpu-index": 5,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455550,
+    "props": {
+      "core-id": 6,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[7]",
+    "cpu-index": 6,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455551,
+    "props": {
+      "core-id": 7,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[8]",
+    "cpu-index": 7,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455552,
+    "props": {
+      "core-id": 8,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[9]",
+    "cpu-index": 8,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455553,
+    "props": {
+      "core-id": 9,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[10]",
+    "cpu-index": 9,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455554,
+    "props": {
+      "core-id": 10,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[11]",
+    "cpu-index": 10,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455555,
+    "props": {
+      "core-id": 11,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[12]",
+    "cpu-index": 11,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455556,
+    "props": {
+      "core-id": 12,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[13]",
+    "cpu-index": 12,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455557,
+    "props": {
+      "core-id": 13,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[14]",
+    "cpu-index": 13,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455558,
+    "props": {
+      "core-id": 14,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[15]",
+    "cpu-index": 14,
+    "target": "x86_64"
+  },
+  {
+    "thread-id": 1455559,
+    "props": {
+      "core-id": 15,
+      "thread-id": 0,
+      "node-id": 0,
+      "socket-id": 0
+    },
+    "qom-path": "/machine/unattached/device[16]",
+    "cpu-index": 15,
+    "target": "x86_64"
+  }
+]

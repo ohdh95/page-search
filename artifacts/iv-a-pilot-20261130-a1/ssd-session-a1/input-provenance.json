@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "layout": "Starling BNF16",
+  "sources": [
+    {
+      "role": "pq_compressed",
+      "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/margo_pq_compressed.bin",
+      "bytes": 11520000008,
+      "inode": 154409447,
+      "device": 64768,
+      "mtime_ns": 1787929408171108513,
+      "historical_sha256": "4212c2461f4c28e0b3a542d1f3ddfe3eff7d40b6e324203b453c868dcf6cc518",
+      "hash_recomputed": false,
+      "same_inode_as_sealed_source": true
+    },
+    {
+      "role": "pq_pivots",
+      "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/margo_pq_pivots.bin",
+      "bytes": 136356,
+      "inode": 154409446,
+      "device": 64768,
+      "mtime_ns": 1787927752640182799,
+      "historical_sha256": "b76fe89db92f9b63cdbfb7d2740f2c175bdd7bd487d3315339baf4b109b8f2be",
+      "hash_recomputed": false,
+      "same_inode_as_sealed_source": true
+    },
+    {
+      "role": "starling_bnf_disk_index",
+      "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/starling_bnf16_disk.index",
+      "bytes": 92160004096,
+      "inode": 154410033,
+      "device": 64768,
+      "mtime_ns": 1787976463804142067,
+      "historical_sha256": "56a7b2ac22c48e6cbdba785467f72bf9ecb999be8257a33cf33cbd6d0f10e385",
+      "hash_recomputed": false,
+      "same_inode_as_sealed_source": true
+    },
+    {
+      "role": "starling_bnf_layout_map",
+      "path": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6/exp28-native-a1/starling_bnf16_part.bin",
+      "bytes": 2970000024,
+      "inode": 154410044,
+      "device": 64768,
+      "mtime_ns": 1787975427631786062,
+      "historical_sha256": "e14475dde37a8628564800ab2a59796eaca6a51c304a650756cfb236ab5dd437",
+      "hash_recomputed": false,
+      "same_inode_as_sealed_source": true
+    }
+  ],
+  "source_seal": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-20261129-a1/historical-stage-seal.json",
+  "sampled_records_verified": 384,
+  "sampling_seed": 20261129,
+  "query_subsets": {
+    "32": {
+      "query.u8bin": {
+        "path": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q32-query.u8bin",
+        "resolved": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q32-query.u8bin",
+        "bytes": 4104,
+        "inode": 42629359,
+        "device": 64768,
+        "mtime_ns": 1795782195552120681,
+        "sha256": "74b6df9e11c814bbdc33f45c35054315a097cbbede332714aa660c83ec749ae4"
+      },
+      "gt.bin": {
+        "path": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q32-gt.bin",
+        "resolved": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q32-gt.bin",
+        "bytes": 25608,
+        "inode": 42629360,
+        "device": 64768,
+        "mtime_ns": 1795782195552120681,
+        "sha256": "540d12ef7be18f91b7da12360976c5d28568a122206ee957cfadf7f9ff730909"
+      },
+      "source-ids.u32": {
+        "path": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q32-source-ids.u32",
+        "resolved": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q32-source-ids.u32",
+        "bytes": 128,
+        "inode": 42629361,
+        "device": 64768,
+        "mtime_ns": 1795782195552120681,
+        "sha256": "abaebc56a3162ef5f68ea4422b67b6e952daa0075756896c043f899f531f3d55"
+      }
+    },
+    "10000": {
+      "query.u8bin": {
+        "path": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q10000-query.u8bin",
+        "resolved": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q10000-query.u8bin",
+        "bytes": 1280008,
+        "inode": 42629365,
+        "device": 64768,
+        "mtime_ns": 1795782195588120234,
+        "sha256": "95da05b7a850d2ce5c2b2d49201a9498522b6119f2d4f8c47b01cc455c461c7c"
+      },
+      "gt.bin": {
+        "path": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q10000-gt.bin",
+        "resolved": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q10000-gt.bin",
+        "bytes": 8000008,
+        "inode": 42629366,
+        "device": 64768,
+        "mtime_ns": 1795782195588120234,
+        "sha256": "99bb84b9370c90befccb6e80409f7e2b85c48d185d3823e4fb7dbe812f44c133"
+      },
+      "source-ids.u32": {
+        "path": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q10000-source-ids.u32",
+        "resolved": "/home/ohdh95/graduate_work/results/raw/ISPASS-07-PageSearch/pipeline-af-20261127-a1/inputs/q10000-source-ids.u32",
+        "bytes": 40000,
+        "inode": 42629367,
+        "device": 64768,
+        "mtime_ns": 1795782195600120086,
+        "sha256": "530b9c98abeffaa715f605d8541ba3f808b7c6a00a0d9da326b2dc937aed587a"
+      }
+    }
+  },
+  "query_shuffle_seed": 2026082401,
+  "large_input_hashes_recomputed": false,
+  "full_graph_readback": false
+}

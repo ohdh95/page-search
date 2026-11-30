@@ -1,0 +1,4 @@
+hypothesis,backend,baseline,test,baseline_normalized,test_normalized,latency_reduction_percent,nand_change_percent,prepare_wait_change_ms,remaining_change_ms,main_cpu_change_ms,helper_cpu_change_ms,results_and_work_equal,repeat_sd_available
+H1,ssd,ssd-sync,ssd-async,1,0.7190044790428796,28.099552095712045,0.0,-3.1375147628000004,-0.0017002496000007028,-0.1281996916999999,0.0,True,False
+H2,cmmh,late-prepare,sync-load,1,1.0009847871035642,-0.09847871035641202,0.0,0.0030727662999989747,0.0393952190000002,0.01934353330000249,0.0,True,False
+H3,cmmh,parallel-load,parallel-prefetch,1,0.6802751190968842,31.972488090311582,0.0,-4.1080836533000005,0.1897835922000004,-0.04038098899999909,-0.2093601754000023,True,False

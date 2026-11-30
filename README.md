@@ -1,5 +1,12 @@
 # IV-A Page Search: sequential / parallel CMM-H preparation and SSD
 
+2026-11-30: **최소 가설 검증 6개 구성 × 10,000쿼리 × 1회**를 새로 실행했습니다.
+SSD Sync→Async 지연 28.10% 감소, CMM-H LatePrepare→SyncLoad 0.10% 증가,
+ParallelLoad→ParallelPrefetch 31.97% 감소를 관측했습니다. 각 비교에서 결과·검색 작업량·NAND 수는 같습니다.
+단일 반복의 예비 결과이며, 상세 trace와 과거 측정값을 사용하지 않았습니다.
+[결과·해석·PDF](artifacts/iv-a-pilot-20261130-a1/RESULT.md) ·
+[조건·재현·원자료](artifacts/iv-a-pilot-20261130-a1/README.md).
+
 2026-11-30: native NAND 계측·retained-session controller·실제 CPU/PFN 검증·LUN probe·보고서 생성을 추가했습니다.
 **Cylon+ 6개 모드와 FEMU SSD 2개 모드의 각 32-query smoke 검증을 완료했습니다.**
 Top-K·검색 작업량·Recall 일치, 병렬 모드 NAND 최대 동시성 4, 동일 LUN 직렬화를 확인했습니다.

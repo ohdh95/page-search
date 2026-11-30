@@ -1,0 +1,364 @@
+{
+  "schema": "ispass-thread-cpu-snapshot-v1",
+  "pid": 1455500,
+  "domain": "host",
+  "boot_id": "5ec0a466-05d6-42a9-bc66-53439ed7e689",
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "clock_ticks_per_second": 100,
+  "wall_before_ns": 510835079121109,
+  "wall_after_ns": 510835081260015,
+  "process": {
+    "id": 1455500,
+    "comm": "qemu-system-x86",
+    "user_ticks": 343973,
+    "system_ticks": 11763,
+    "start_ticks": 51066337,
+    "processor": 49,
+    "guest_ticks": 226764
+  },
+  "threads": {
+    "1455500": {
+      "id": 1455500,
+      "comm": "qemu-system-x86",
+      "user_ticks": 2771,
+      "system_ticks": 6047,
+      "start_ticks": 51066337,
+      "processor": 49,
+      "guest_ticks": 0
+    },
+    "1455501": {
+      "id": 1455501,
+      "comm": "qemu-system-x86",
+      "user_ticks": 1,
+      "system_ticks": 0,
+      "start_ticks": 51066340,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455543": {
+      "id": 1455543,
+      "comm": "IO mon_iothread",
+      "user_ticks": 0,
+      "system_ticks": 0,
+      "start_ticks": 51066741,
+      "processor": 69,
+      "guest_ticks": 0
+    },
+    "1455544": {
+      "id": 1455544,
+      "comm": "CPU 0/KVM",
+      "user_ticks": 13769,
+      "system_ticks": 300,
+      "start_ticks": 51066741,
+      "processor": 2,
+      "guest_ticks": 13670
+    },
+    "1455545": {
+      "id": 1455545,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 14212,
+      "system_ticks": 3,
+      "start_ticks": 51066741,
+      "processor": 3,
+      "guest_ticks": 14213
+    },
+    "1455546": {
+      "id": 1455546,
+      "comm": "CPU 2/KVM",
+      "user_ticks": 14214,
+      "system_ticks": 3,
+      "start_ticks": 51066742,
+      "processor": 4,
+      "guest_ticks": 14214
+    },
+    "1455547": {
+      "id": 1455547,
+      "comm": "CPU 3/KVM",
+      "user_ticks": 14213,
+      "system_ticks": 3,
+      "start_ticks": 51066742,
+      "processor": 5,
+      "guest_ticks": 14214
+    },
+    "1455548": {
+      "id": 1455548,
+      "comm": "CPU 4/KVM",
+      "user_ticks": 14195,
+      "system_ticks": 22,
+      "start_ticks": 51066742,
+      "processor": 6,
+      "guest_ticks": 14195
+    },
+    "1455549": {
+      "id": 1455549,
+      "comm": "CPU 5/KVM",
+      "user_ticks": 14188,
+      "system_ticks": 16,
+      "start_ticks": 51066742,
+      "processor": 7,
+      "guest_ticks": 14184
+    },
+    "1455550": {
+      "id": 1455550,
+      "comm": "CPU 6/KVM",
+      "user_ticks": 14212,
+      "system_ticks": 5,
+      "start_ticks": 51066742,
+      "processor": 8,
+      "guest_ticks": 14213
+    },
+    "1455551": {
+      "id": 1455551,
+      "comm": "CPU 7/KVM",
+      "user_ticks": 14213,
+      "system_ticks": 4,
+      "start_ticks": 51066742,
+      "processor": 9,
+      "guest_ticks": 14213
+    },
+    "1455552": {
+      "id": 1455552,
+      "comm": "CPU 8/KVM",
+      "user_ticks": 14217,
+      "system_ticks": 1,
+      "start_ticks": 51066742,
+      "processor": 10,
+      "guest_ticks": 14216
+    },
+    "1455553": {
+      "id": 1455553,
+      "comm": "CPU 9/KVM",
+      "user_ticks": 14192,
+      "system_ticks": 25,
+      "start_ticks": 51066742,
+      "processor": 11,
+      "guest_ticks": 14193
+    },
+    "1455554": {
+      "id": 1455554,
+      "comm": "CPU 10/KVM",
+      "user_ticks": 14212,
+      "system_ticks": 3,
+      "start_ticks": 51066742,
+      "processor": 0,
+      "guest_ticks": 14214
+    },
+    "1455555": {
+      "id": 1455555,
+      "comm": "CPU 11/KVM",
+      "user_ticks": 14212,
+      "system_ticks": 4,
+      "start_ticks": 51066742,
+      "processor": 1,
+      "guest_ticks": 14212
+    },
+    "1455556": {
+      "id": 1455556,
+      "comm": "CPU 12/KVM",
+      "user_ticks": 14213,
+      "system_ticks": 4,
+      "start_ticks": 51066742,
+      "processor": 21,
+      "guest_ticks": 14211
+    },
+    "1455557": {
+      "id": 1455557,
+      "comm": "CPU 13/KVM",
+      "user_ticks": 14214,
+      "system_ticks": 3,
+      "start_ticks": 51066742,
+      "processor": 22,
+      "guest_ticks": 14215
+    },
+    "1455558": {
+      "id": 1455558,
+      "comm": "CPU 14/KVM",
+      "user_ticks": 14187,
+      "system_ticks": 30,
+      "start_ticks": 51066742,
+      "processor": 23,
+      "guest_ticks": 14186
+    },
+    "1455559": {
+      "id": 1455559,
+      "comm": "CPU 15/KVM",
+      "user_ticks": 14194,
+      "system_ticks": 21,
+      "start_ticks": 51066743,
+      "processor": 48,
+      "guest_ticks": 14196
+    },
+    "1455671": {
+      "id": 1455671,
+      "comm": "FEMU-FTL-Thread",
+      "user_ticks": 12611,
+      "system_ticks": 0,
+      "start_ticks": 51068860,
+      "processor": 12,
+      "guest_ticks": 0
+    },
+    "1455677": {
+      "id": 1455677,
+      "comm": "worker",
+      "user_ticks": 56,
+      "system_ticks": 429,
+      "start_ticks": 51068879,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455757": {
+      "id": 1455757,
+      "comm": "worker",
+      "user_ticks": 39,
+      "system_ticks": 377,
+      "start_ticks": 51070463,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455758": {
+      "id": 1455758,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12616,
+      "system_ticks": 1,
+      "start_ticks": 51070463,
+      "processor": 13,
+      "guest_ticks": 0
+    },
+    "1455759": {
+      "id": 1455759,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12618,
+      "system_ticks": 0,
+      "start_ticks": 51070463,
+      "processor": 14,
+      "guest_ticks": 0
+    },
+    "1455760": {
+      "id": 1455760,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12617,
+      "system_ticks": 0,
+      "start_ticks": 51070463,
+      "processor": 15,
+      "guest_ticks": 0
+    },
+    "1455761": {
+      "id": 1455761,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12617,
+      "system_ticks": 0,
+      "start_ticks": 51070463,
+      "processor": 16,
+      "guest_ticks": 0
+    },
+    "1455762": {
+      "id": 1455762,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12618,
+      "system_ticks": 0,
+      "start_ticks": 51070464,
+      "processor": 17,
+      "guest_ticks": 0
+    },
+    "1455763": {
+      "id": 1455763,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12618,
+      "system_ticks": 0,
+      "start_ticks": 51070464,
+      "processor": 18,
+      "guest_ticks": 0
+    },
+    "1455764": {
+      "id": 1455764,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12618,
+      "system_ticks": 0,
+      "start_ticks": 51070464,
+      "processor": 19,
+      "guest_ticks": 0
+    },
+    "1455765": {
+      "id": 1455765,
+      "comm": "CPU 1/KVM",
+      "user_ticks": 12616,
+      "system_ticks": 1,
+      "start_ticks": 51070464,
+      "processor": 20,
+      "guest_ticks": 0
+    },
+    "1455766": {
+      "id": 1455766,
+      "comm": "worker",
+      "user_ticks": 46,
+      "system_ticks": 382,
+      "start_ticks": 51070466,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455777": {
+      "id": 1455777,
+      "comm": "worker",
+      "user_ticks": 45,
+      "system_ticks": 368,
+      "start_ticks": 51070576,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455778": {
+      "id": 1455778,
+      "comm": "worker",
+      "user_ticks": 41,
+      "system_ticks": 374,
+      "start_ticks": 51070650,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455779": {
+      "id": 1455779,
+      "comm": "worker",
+      "user_ticks": 48,
+      "system_ticks": 377,
+      "start_ticks": 51070650,
+      "processor": 69,
+      "guest_ticks": 0
+    },
+    "1455780": {
+      "id": 1455780,
+      "comm": "worker",
+      "user_ticks": 37,
+      "system_ticks": 387,
+      "start_ticks": 51070652,
+      "processor": 69,
+      "guest_ticks": 0
+    },
+    "1455781": {
+      "id": 1455781,
+      "comm": "worker",
+      "user_ticks": 36,
+      "system_ticks": 396,
+      "start_ticks": 51070652,
+      "processor": 70,
+      "guest_ticks": 0
+    },
+    "1455782": {
+      "id": 1455782,
+      "comm": "worker",
+      "user_ticks": 40,
+      "system_ticks": 380,
+      "start_ticks": 51070652,
+      "processor": 71,
+      "guest_ticks": 0
+    },
+    "1455783": {
+      "id": 1455783,
+      "comm": "worker",
+      "user_ticks": 40,
+      "system_ticks": 364,
+      "start_ticks": 51070652,
+      "processor": 70,
+      "guest_ticks": 0
+    }
+  },
+  "disappeared_during_snapshot": []
+}

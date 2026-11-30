@@ -1,0 +1,7 @@
+{
+  "kernel": "6.4.6-cylon-dualslot-fix",
+  "taint": 8196,
+  "ext4_errors": 0,
+  "boot_id": "5ec0a466-05d6-42a9-bc66-53439ed7e689",
+  "meminfo": "Node 0 MemTotal:       428734580 kB\nNode 0 MemFree:        311820544 kB\nNode 0 MemUsed:        116914036 kB\nNode 0 SwapCached:            0 kB\nNode 0 Active:          3045340 kB\nNode 0 Inactive:       108945448 kB\nNode 0 Active(anon):    2374296 kB\nNode 0 Inactive(anon):   100704 kB\nNode 0 Active(file):     671044 kB\nNode 0 Inactive(file): 108844744 kB\nNode 0 Unevictable:       27760 kB\nNode 0 Mlocked:           27760 kB\nNode 0 Dirty:               320 kB\nNode 0 Writeback:             0 kB\nNode 0 FilePages:      109531612 kB\nNode 0 Mapped:           398996 kB\nNode 0 AnonPages:       2487808 kB\nNode 0 Shmem:              6180 kB\nNode 0 KernelStack:       33152 kB\nNode 0 PageTables:        26920 kB\nNode 0 SecPageTables:         0 kB\nNode 0 NFS_Unstable:          0 kB\nNode 0 Bounce:                0 kB\nNode 0 WritebackTmp:          0 kB\nNode 0 KReclaimable:    3268840 kB\nNode 0 Slab:            3819508 kB\nNode 0 SReclaimable:    3268840 kB\nNode 0 SUnreclaim:       550668 kB\nNode 0 AnonHugePages:         0 kB\nNode 0 ShmemHugePages:        0 kB\nNode 0 ShmemPmdMapped:        0 kB\nNode 0 FileHugePages:        0 kB\nNode 0 FilePmdMapped:        0 kB\nNode 0 HugePages_Total:     0\nNode 0 HugePages_Free:      0\nNode 0 HugePages_Surp:      0\n"
+}

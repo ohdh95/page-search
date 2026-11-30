@@ -1,0 +1,33 @@
+{
+  "demand": 317,
+  "prefetch": 0,
+  "total": 317,
+  "unmapped_programs": 1320,
+  "raw": {
+    "schema": "page-femu-nand/v1",
+    "demand": 317,
+    "gc_reads": 0,
+    "programs": 394521,
+    "gc_programs": 0,
+    "erases": 0,
+    "unmapped_reads": 1320,
+    "nvme_reads": 328,
+    "nvme_writes": 3159,
+    "read_ns": 0,
+    "program_ns": 0,
+    "erase_ns": 0,
+    "channel_ns": 0,
+    "pages": 25165824,
+    "page_bytes": 4096,
+    "channels": 8,
+    "luns_per_channel": 8,
+    "pages_per_block": 256,
+    "blocks_per_plane": 1536,
+    "planes": 1,
+    "device_data_cache": false,
+    "prefetch": 0,
+    "trace_enabled": false,
+    "trace_rows": 0,
+    "dropped": 0
+  }
+}

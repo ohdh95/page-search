@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "method": "independent math.fsum of raw query latency; raw native count; binary shapes; six phase sum; repeat-SD blank; both VM PIDs gone",
+  "cells": [
+    {
+      "mode": "ssd-sync",
+      "raw_mean_ms": 11.1726098064,
+      "phase_sum_verified": true,
+      "native_counter_verified": true,
+      "topk_shape": [
+        10000,
+        10
+      ],
+      "repeat_sd_is_missing": true
+    },
+    {
+      "mode": "ssd-async",
+      "raw_mean_ms": 8.0331564934,
+      "phase_sum_verified": true,
+      "native_counter_verified": true,
+      "topk_shape": [
+        10000,
+        10
+      ],
+      "repeat_sd_is_missing": true
+    },
+    {
+      "mode": "late-prepare",
+      "raw_mean_ms": 19.579779863299997,
+      "phase_sum_verified": true,
+      "native_counter_verified": true,
+      "topk_shape": [
+        10000,
+        10
+      ],
+      "repeat_sd_is_missing": true
+    },
+    {
+      "mode": "sync-load",
+      "raw_mean_ms": 19.599061778,
+      "phase_sum_verified": true,
+      "native_counter_verified": true,
+      "topk_shape": [
+        10000,
+        10
+      ],
+      "repeat_sd_is_missing": true
+    },
+    {
+      "mode": "parallel-load",
+      "raw_mean_ms": 12.2890632831,
+      "phase_sum_verified": true,
+      "native_counter_verified": true,
+      "topk_shape": [
+        10000,
+        10
+      ],
+      "repeat_sd_is_missing": true
+    },
+    {
+      "mode": "parallel-prefetch",
+      "raw_mean_ms": 8.359943988500001,
+      "phase_sum_verified": true,
+      "native_counter_verified": true,
+      "topk_shape": [
+        10000,
+        10
+      ],
+      "repeat_sd_is_missing": true
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "page-femu-vm/v1",
+  "qemu_argv": [
+    "/home/ohdh95/graduate_work/Cylon/worktrees/page-femu-20261128/CylonFEMU/build-page-femu/qemu-system-x86_64",
+    "-name",
+    "iv-a-pilot-ssd-40-a1,debug-threads=on",
+    "-machine",
+    "type=q35,accel=kvm",
+    "-enable-kvm",
+    "-cpu",
+    "host",
+    "-smp",
+    "16",
+    "-m",
+    "96G,maxmem=128G,slots=8",
+    "-object",
+    "memory-backend-ram,size=96G,policy=bind,host-nodes=0,id=ram-node0,prealloc=on,prealloc-threads=16",
+    "-numa",
+    "node,nodeid=0,cpus=0-15,memdev=ram-node0",
+    "--overcommit",
+    "cpu-pm=on",
+    "-device",
+    "virtio-scsi-pci,id=scsi0",
+    "-device",
+    "scsi-hd,drive=hd0",
+    "-drive",
+    "file=/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/runtime/iv-a-pilot-ssd-40-a1/os-overlay.qcow2,if=none,aio=threads,cache=writeback,format=qcow2,id=hd0",
+    "-device",
+    "femu,id=femu-ssd,devsz_mb=98304,namespaces=1,femu_mode=1,queues=8,secsz=512,secs_per_pg=8,pgs_per_blk=256,blks_per_pl=1536,pls_per_lun=1,luns_per_ch=8,nchs=8,pg_rd_lat=40000,pg_wr_lat=200000,blk_er_lat=2000000,ch_xfer_lat=0,gc_thres_pcent=75,gc_thres_pcent_high=95,bufsz_mb=0,replacement=2,prefetch_degree=0,buffer_way=4,multipoller_enabled=1,lba_index=0",
+    "-net",
+    "user,hostfwd=tcp:127.0.0.1:8080-:22",
+    "-net",
+    "nic,model=e1000",
+    "-nographic",
+    "-qmp",
+    "unix:/home/ohdh95/graduate_work/results/scratch/ivaq/iv-a-pilot-ssd-40-a1.qmp,server=on,wait=off",
+    "-L",
+    "/home/ohdh95/graduate_work/Cylon/worktrees/page-femu-20261128/CylonFEMU/pc-bios",
+    "-fsdev",
+    "local,id=exp22stage,path=/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/stage-83f57b6,security_model=none,readonly=on",
+    "-device",
+    "virtio-9p-pci,bus=pcie.0,fsdev=exp22stage,mount_tag=exp22stage"
+  ],
+  "uid": 1004,
+  "boot_id": "5ec0a466-05d6-42a9-bc66-53439ed7e689",
+  "binary_bytes": 69252480,
+  "binary_mtime_ns": 1795841332791329063,
+  "backend": "ssd",
+  "read_us": 40,
+  "qmp": "/home/ohdh95/graduate_work/results/scratch/ivaq/iv-a-pilot-ssd-40-a1.qmp",
+  "name": "iv-a-pilot-ssd-40-a1",
+  "guest_dram_gib": 96,
+  "cache_mib": 0,
+  "source_seed": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/ubuntu22-exp22-run.qcow2",
+  "seed_chain": [
+    {
+      "backing-filename-format": "qcow2",
+      "virtual-size": 536870912000,
+      "filename": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/ubuntu22-exp22-run.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 3755958272,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/ubuntu22-exp22-overlay.qcow2",
+      "backing-filename": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/ubuntu22-exp22-overlay.qcow2",
+      "dirty-flag": false
+    },
+    {
+      "backing-filename-format": "qcow2",
+      "virtual-size": 536870912000,
+      "filename": "/home/ohdh95/graduate_work/results/scratch/EXP-22-CMMH-Minimal/ubuntu22-exp22-overlay.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 3597414400,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "full-backing-filename": "/home/ohdh95/images/ubuntu22.qcow2",
+      "backing-filename": "/home/ohdh95/images/ubuntu22.qcow2",
+      "dirty-flag": false
+    },
+    {
+      "virtual-size": 536870912000,
+      "filename": "/home/ohdh95/images/ubuntu22.qcow2",
+      "cluster-size": 65536,
+      "format": "qcow2",
+      "actual-size": 458673995776,
+      "format-specific": {
+        "type": "qcow2",
+        "data": {
+          "compat": "1.1",
+          "compression-type": "zlib",
+          "lazy-refcounts": false,
+          "refcount-bits": 16,
+          "corrupt": false,
+          "extended-l2": false
+        }
+      },
+      "dirty-flag": false
+    }
+  ],
+  "node0_budget": 374867073024
+}

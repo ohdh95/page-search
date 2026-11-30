@@ -1,0 +1,17 @@
+{
+  "research_workspace": "/home/ohdh95/graduate_work",
+  "scope": "native control dependency closure; existing host scripts are required and hash-checked before use",
+  "sha256": {
+    "scripts/exp41-qmp-control.py": "ba5ed47ce21dd5312de714e760432c9ce1b57368ccf672da60a8b903728e292e",
+    "scripts/exp42-v11-control.py": "4bf15bd07b69e4457af6a295083c13cbdfbcee402206f698ee3513189176fe3f",
+    "scripts/ispass01-control.py": "a3715f1f5791ac4975a24dd52557d07f906d1359724f506fa4752684726f1d28",
+    "scripts/ispass03-thread-cpu.py": "181642fdc13b9e26df49eff4f3d20b716574bed1ca288efbf615e30d5205bfb7",
+    "scripts/paper06-control.py": "330f17912905d72da9886ad7eb2fb41922a45f14855139e79c2c30867f8b7cf3",
+    "scripts/paper06-stream.py": "8973986d87bb0409f35ce144be95904e96b88d0735c807196faac4843683e59e",
+    "scripts/run-exp02-cmmh-fifo.py": "7bd00ee152e69d15613723a5748d1e4993bef716df760532151eb1a2f413b6f6",
+    "scripts/start-cylon-ept-age.py": "a562a6f0d060d94246e310936436446142ecb26a8de9e97e295393530a37ca42",
+    "scripts/start-exp42-v11.py": "065e28ce05bbe6e7f90b228f1c4d45ec5b2a07804db1ab0ad3c27a03ea1d7179",
+    "scripts/start-ispass01-vm.py": "10213867ef2b61ccd48993c243d8660c3469f0ee30b692d7e987e51c062e3d7b",
+    "scripts/start-paper06-v2.py": "061138ac4b8412988d1f4ad59c5a7a5583af09b05ef5115793489c044f78e333"
+  }
+}

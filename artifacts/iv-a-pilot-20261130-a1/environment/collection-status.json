@@ -1,0 +1,15 @@
+{
+  "status": "COLLECTION_COMPLETE",
+  "completed_backends": [
+    "cmmh",
+    "ssd"
+  ],
+  "backend": "ssd",
+  "phase": "awaiting_analysis",
+  "started_utc": "2026-11-30T06:20:28.834574+00:00",
+  "updated_utc": "2026-11-30T06:44:50.070857+00:00",
+  "bootstrap_pid": 1455491,
+  "session": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-pilot-20261130-a1/ssd-session-a1",
+  "controller_pid": 1456373,
+  "finished_utc": "2026-11-30T06:44:50.070841+00:00"
+}

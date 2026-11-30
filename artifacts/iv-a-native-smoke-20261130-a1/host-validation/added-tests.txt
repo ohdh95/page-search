@@ -1,0 +1,9 @@
+Test project /home/ohdh95/graduate_work/page-search/build-native
+    Start 8: iv_a_native_controller
+1/2 Test #8: iv_a_native_controller ...........   Passed    1.45 sec
+    Start 9: iv_a_parallel_probe
+2/2 Test #9: iv_a_parallel_probe ..............   Passed    0.10 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   1.55 sec

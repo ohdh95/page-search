@@ -1,0 +1,12 @@
+PAPER06_GUEST_PID pid=6744
+CMMH_STAGE_BEGIN bytes=2101248 requested_threads=8 chunk_bytes=67108864 numa_node=1
+CMMH_STAGE_RESULT status=ok bytes=2101248 requested_threads=8 actual_threads=8 chunk_bytes=67108864 elapsed_seconds=0.0052006 gib_per_second=0.376291
+CMMH_BACKING cell=parallel-probe pid=6744 numa_node=1 address=0x7ff9b0dff000 allocation_bytes=2101248 active_bytes=2101248 generation=1 staged_path="/root/iv-a-native-20261130/lun-probe-a1/probe_input.bin"
+CMMH_NUMA_RESIDENCY_HOOK cell=parallel-probe numa_maps=/proc/6744/numa_maps address=0x7ff9b0dff000 bytes=2101248 expected_node=1
+CMMH_PFN_DIGEST_HOOK cell=parallel-probe pagemap=/proc/6744/pagemap address=0x7ff9b0dff000 bytes=2101248 page_size=4096
+PROBE_READY case=map W=4 pages=512
+PROBE_MEASURED case=map touches=512
+PROBE_READY case=independent W=4 pages=512
+PROBE_MEASURED case=independent touches=4
+PROBE_READY case=same W=4 pages=512
+PROBE_MEASURED case=same touches=4

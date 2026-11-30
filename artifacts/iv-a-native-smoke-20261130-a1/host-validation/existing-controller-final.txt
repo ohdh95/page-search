@@ -1,0 +1,7 @@
+Test project /home/ohdh95/graduate_work/page-search/build-native
+    Start 7: iv_a_analysis_controller
+1/1 Test #7: iv_a_analysis_controller .........   Passed    0.49 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.50 sec

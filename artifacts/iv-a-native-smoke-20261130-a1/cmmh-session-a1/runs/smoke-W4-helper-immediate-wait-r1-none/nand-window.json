@@ -1,0 +1,17 @@
+{
+  "backend": "cmmh",
+  "counter_semantics": "native_read_and_reset_window",
+  "count_point": "model_issue",
+  "query_count": 32,
+  "nand_reads_total": 7713,
+  "nand_reads_per_query": 241.03125,
+  "demand_reads": 7713,
+  "device_prefetch_reads": 0,
+  "helper_origin_reads": null,
+  "main_origin_reads": null,
+  "refetch_reads": null,
+  "raw_counter_file": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1/cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/native-counter-raw.json",
+  "configuration_verified": true,
+  "generation": null,
+  "no_reset_during_search": true
+}

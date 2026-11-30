@@ -1,0 +1,15 @@
+performance-W4-late-prepare-r1-none late-prepare 4 300 10000 0 0
+performance-W4-sync-load-r1-none sync-load 4 300 10000 0 0
+performance-W4-helper-prefetch-r1-none helper-prefetch 4 300 10000 0 0
+performance-W4-parallel-load-r1-none parallel-load 4 300 10000 0 0
+performance-W4-parallel-prefetch-r1-none parallel-prefetch 4 300 10000 0 0
+performance-W4-parallel-prefetch-r2-none parallel-prefetch 4 300 10000 0 0
+performance-W4-parallel-load-r2-none parallel-load 4 300 10000 0 0
+performance-W4-helper-prefetch-r2-none helper-prefetch 4 300 10000 0 0
+performance-W4-sync-load-r2-none sync-load 4 300 10000 0 0
+performance-W4-late-prepare-r2-none late-prepare 4 300 10000 0 0
+performance-W4-late-prepare-r3-none late-prepare 4 300 10000 0 0
+performance-W4-sync-load-r3-none sync-load 4 300 10000 0 0
+performance-W4-helper-prefetch-r3-none helper-prefetch 4 300 10000 0 0
+performance-W4-parallel-load-r3-none parallel-load 4 300 10000 0 0
+performance-W4-parallel-prefetch-r3-none parallel-prefetch 4 300 10000 0 0

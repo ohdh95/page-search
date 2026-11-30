@@ -1,0 +1,9 @@
+backend,cell,phase,queries,logical_page_requests,beam_count,seed_expand_count,remaining_node_count,extra_expand_count,exact_distance_count,centroid_distance_count,pq_distance_count
+cmmh,smoke-W4-late-prepare-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+cmmh,smoke-W4-sync-load-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+cmmh,smoke-W4-helper-prefetch-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+cmmh,smoke-W4-parallel-load-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+cmmh,smoke-W4-parallel-prefetch-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+cmmh,smoke-W4-helper-immediate-wait-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+ssd,smoke-W4-ssd-sync-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625
+ssd,smoke-W4-ssd-async-r1-none,smoke,32,246.59375,63.125,246.59375,3698.90625,3698.90625,3945.5,1.0,87048.40625

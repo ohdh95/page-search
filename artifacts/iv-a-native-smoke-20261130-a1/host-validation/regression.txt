@@ -1,0 +1,25 @@
+Test project /home/ohdh95/graduate_work/page-search/build-native
+      Start  1: ssd_fifo_cache_contract
+ 1/10 Test  #1: ssd_fifo_cache_contract ..........   Passed    0.10 sec
+      Start  2: cmmh_reader_contract
+ 2/10 Test  #2: cmmh_reader_contract .............   Passed    0.01 sec
+      Start  3: application_trace_analysis
+ 3/10 Test  #3: application_trace_analysis .......   Passed    0.04 sec
+      Start  4: starling_cmmh_equivalence
+ 4/10 Test  #4: starling_cmmh_equivalence ........   Passed   29.26 sec
+      Start  5: iv_a_mailbox
+ 5/10 Test  #5: iv_a_mailbox .....................   Passed    0.18 sec
+      Start  6: iv_a_correctness
+ 6/10 Test  #6: iv_a_correctness .................   Passed   16.52 sec
+      Start  7: iv_a_analysis_controller
+ 7/10 Test  #7: iv_a_analysis_controller .........   Passed    0.54 sec
+      Start  8: nand_counter_control
+ 8/10 Test  #8: nand_counter_control .............   Passed    0.06 sec
+      Start  9: aio_completion_validation
+ 9/10 Test  #9: aio_completion_validation ........   Passed    0.08 sec
+      Start 10: iv_a_retained_backing
+10/10 Test #10: iv_a_retained_backing ............   Passed    3.65 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =  50.46 sec

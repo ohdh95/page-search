@@ -1,0 +1,12 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5")
+-- Found Python3: /home/ohdh95/anaconda3/bin/python3.13 (found version "3.13.5") found components: Interpreter
+-- Configuring done (0.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ohdh95/graduate_work/page-search/build-native

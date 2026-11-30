@@ -1,0 +1,805 @@
+{
+  "raw_root": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1",
+  "files": {
+    "cmmh-session-a1/guest-process.log": {
+      "bytes": 22302,
+      "sha256": "16a57864077948f0d302ad81e96696bdac023964ae63ce53416e095cb25e477f"
+    },
+    "cmmh-session-a1/runtime-launch.json": {
+      "bytes": 4794,
+      "sha256": "ff10a7eaae87406479bdc2aadb9f138d9affb560e75861412794b45b75a8cf86"
+    },
+    "cmmh-session-a1/plan.tsv": {
+      "bytes": 372,
+      "sha256": "f2e0948e9645b99889fba9c37b67c20d2ff73efcf217e508ef703f385957d3f1"
+    },
+    "cmmh-session-a1/device-provenance.json": {
+      "bytes": 924,
+      "sha256": "99940cbf9b6f559d6664ee1795442a9b572505cde0e878ab75ce610580f4132b"
+    },
+    "cmmh-session-a1/external-dependencies.json": {
+      "bytes": 1328,
+      "sha256": "f5624dd9d90d76b07d141faaf0e895da6f9a54ee0408a4d378871e7608f74c96"
+    },
+    "cmmh-session-a1/manifest.json": {
+      "bytes": 5592,
+      "sha256": "1195a32e9eab0a7e89863f49e47f2784e73f03b3062ecbdc70831eda97b9ffaf"
+    },
+    "cmmh-session-a1/source-snapshot-note.json": {
+      "bytes": 435,
+      "sha256": "70331fc5aaf1206a96a21edcd306ea803af2b5b2ed93c0d60f24361289d2dfa9"
+    },
+    "cmmh-session-a1/runtime-pinning.json": {
+      "bytes": 2262,
+      "sha256": "5b379666a758cda6b69e81e585e8e831beade90e72664351a88258bf80dd3c15"
+    },
+    "cmmh-session-a1/guest-inputs.json": {
+      "bytes": 185,
+      "sha256": "b7184758eb12b06161010cbbdfe0ea696e6da5b403a1563434ef6bc884b02413"
+    },
+    "cmmh-session-a1/application-binary.json": {
+      "bytes": 135,
+      "sha256": "e6e725cc0d45742c206c2dbd57ae80c1a9d41ea9764f80761623c1ac55332a78"
+    },
+    "cmmh-session-a1/input-provenance.json": {
+      "bytes": 5236,
+      "sha256": "48994aa4e4183554deda919991a1a764bb50b57f6ead3d04a9acb3cd3d2de13d"
+    },
+    "cmmh-session-a1/command.json": {
+      "bytes": 1188,
+      "sha256": "2dfe445222bbda99789c2838700a908a3fbd6e66478913f465147a0ea8845dcb"
+    },
+    "cmmh-session-a1/controller-source-sha256.json": {
+      "bytes": 2164,
+      "sha256": "3df39434bb765e30191ddfb5fa12f87ad74cca1bd7a8fe8362acfc32549f1de8"
+    },
+    "cmmh-session-a1/status.json": {
+      "bytes": 363,
+      "sha256": "3f24d43fcc3b8cde8563ace1dfd7149356a64a320efa0f8ed8c32e48cb76b295"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/plan.json": {
+      "bytes": 222,
+      "sha256": "762575945ca0aa8111fe5d23df394daf408dd7b53512efe62ef0a7c09537d450"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/nand-concurrency.json": {
+      "bytes": 1132,
+      "sha256": "7697cca921918f30c168fc93f696239f9a99674310d434d519ae856ab7646752"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/native-counter-raw.txt": {
+      "bytes": 740,
+      "sha256": "6ec3de989d890a38ebcf2393dc0f9c79227ddab25842c3705af41e7c7f95007b"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "360263a380ab5a197a2172a6b1a8410a9958ab7290c9ae349ac966eab2165afa"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "8c45d6852dfcc03fdcdfd7d2cdcf9a91a3510254368ed19700e5c51969944eb0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "1d00cb17e1238cf616769d0bddda16c0ac1d72e1e904ce3fea83e14d6b8ab6d6"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/run_metadata.json": {
+      "bytes": 2455,
+      "sha256": "615cc7f460e666164893d3f85ffdac3bd0180b0aeeafe858e124120ad740c8aa"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/discard-before-cold.txt": {
+      "bytes": 717,
+      "sha256": "0e9257f1e8ef223552744afe0a950ccb1e515d894b8389f064ef48929873dd57"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/native-counter-raw.json": {
+      "bytes": 739,
+      "sha256": "4c56d85d768ce74db08bfb983d71a80ba30366e9e13858cc890ee02557463f09"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/summary.json": {
+      "bytes": 1376737,
+      "sha256": "e992a51a17579073014e1a6cf4a6b3cad0bc064d62a204ed68e7ba8e6a634fcd"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/host-cpu-delta.json": {
+      "bytes": 11986,
+      "sha256": "2cf4c8e56ca28548334116589c13dc9577d2b175f403604773ec16e7d4bf8779"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/nand-window.json": {
+      "bytes": 614,
+      "sha256": "9c4402c97e61c5f32bd562bae1a6e3a961a2d9c90a958b8bebf66baed130383d"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/discard-before-cold.json": {
+      "bytes": 719,
+      "sha256": "51fd47404a88ae4aff967644a49dd843c30a2818fe445e3301e9a031acaa9564"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/run_queries.csv": {
+      "bytes": 5962,
+      "sha256": "10a07930a9d914103b2b12010aef25b927db3c5efc4bd928ead84a181918801f"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/run_trace.csv": {
+      "bytes": 10560735,
+      "sha256": "ffb81461ecc444a4dcb04ca7676bb9bbc9cb3ae894577631957fad973878bd1d"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/host-cpu-before.json": {
+      "bytes": 8263,
+      "sha256": "8b1356572949637bf5450e39b2f1071bd1d1f7ad5a192cf5c61c45e0216a65b5"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/trace-start.json": {
+      "bytes": 249,
+      "sha256": "ac632e47100199dff19e1681f3c6f01b68b5a91145771a32348aa7fd4a4f52b9"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/frontier-load-validation.json": {
+      "bytes": 156,
+      "sha256": "a393c969295af76b1e10f27515f8edb91bb81a1e5e1e0acf9b99f6867b9a4022"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/trace-stop.json": {
+      "bytes": 255,
+      "sha256": "6c23fd62059e9a1e406b7e1370f5fd885a77f9d6505088c0a18c05580d7fa562"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/host-cpu-after.json": {
+      "bytes": 8263,
+      "sha256": "e0dd78148c68fa909c14f107f04639616177a6a7b4f6c85df6acc7be775707a0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "db5a469adf5e29f162bb6cb9af43353df5715925e7a18b3616dc84d4ec81cb7b"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/placement.json": {
+      "bytes": 17312,
+      "sha256": "82ec624b2ef60ec5db96d70351d98d1aadcded8908134ad496940ea6158876d8"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-prefetch-r1-none/device-trace.csv": {
+      "bytes": 34796286,
+      "sha256": "dcb43c68730529aea3fdb69ccea83cbd21163cc0440846f2adaab5ff28addbc0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/plan.json": {
+      "bytes": 210,
+      "sha256": "a563b48d12ca6102488accfda26813a29da3e94994147a1734549a5b08f478a6"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/nand-concurrency.json": {
+      "bytes": 1132,
+      "sha256": "0709644d1b99bcf2834daeb519cf8501d39b971939cc43c13c28dbf0856a882c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/native-counter-raw.txt": {
+      "bytes": 740,
+      "sha256": "47b1fae5a3f8e84beecc9808201a5300699e2d7da130183c8527d2867d22b2cb"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "5910be9f202169a56c8ee5cc5bb38664c223615dc1538d3124ab137648a1dfd7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "8c45d6852dfcc03fdcdfd7d2cdcf9a91a3510254368ed19700e5c51969944eb0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "8908d597d2ba36f77bee09c46c53388953001e917e6d43894daf5183245824e4"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/run_metadata.json": {
+      "bytes": 2447,
+      "sha256": "6b70b61b95c0af54fdf39acd4352308a086748d6cd2ea8b3e079142ee9500e2f"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/discard-before-cold.txt": {
+      "bytes": 717,
+      "sha256": "b8bf08436eddc5823bb378d2cc02325a80a68aa204f37c4db7744203108a4f03"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/native-counter-raw.json": {
+      "bytes": 739,
+      "sha256": "50dc07efbf9c866639de9bb52b0261835fa78de308c114079975519101074dfd"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/summary.json": {
+      "bytes": 1356606,
+      "sha256": "25ca79a2e4bcdae664d2e35ad9540d8b2ac24d647db95612b0fab128bd38b5a9"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/host-cpu-delta.json": {
+      "bytes": 11978,
+      "sha256": "253e9b990c74880e8465e84350c41e1f5194474b9b72f7d3a4f91978a2512152"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/nand-window.json": {
+      "bytes": 608,
+      "sha256": "d9752a8d08dcc843dd28532e1d8de8ab59dd3450c8f0ea2177e3beb6fdc4b52a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/discard-before-cold.json": {
+      "bytes": 719,
+      "sha256": "bb7fa3550430ed4928fe460ab7f48f5b01e45304f37f66b258c832d598f754b3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/run_queries.csv": {
+      "bytes": 5446,
+      "sha256": "f3a234e4e3f58b9c2e9639756c5baa58ea97c004459ad499036c26ded905f489"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/run_trace.csv": {
+      "bytes": 10544247,
+      "sha256": "976d52f6d960e1d8c5ca5da256e6abb893088c8e8e064d6f2f7195b2977cc6d6"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/host-cpu-before.json": {
+      "bytes": 8261,
+      "sha256": "9c8f87ed29fedb96d599dfadac77665afbadf50e292f89a76ca5edcc1b617cf2"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/trace-start.json": {
+      "bytes": 249,
+      "sha256": "c0db08f83292a722e909150e13a3d6d6608cf8bbb8fa00f67b82d123f541ce37"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/frontier-load-validation.json": {
+      "bytes": 156,
+      "sha256": "a393c969295af76b1e10f27515f8edb91bb81a1e5e1e0acf9b99f6867b9a4022"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/trace-stop.json": {
+      "bytes": 255,
+      "sha256": "201a95b43af551775522217eea40938dcf378040538025636a55ba3032947b7a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/host-cpu-after.json": {
+      "bytes": 8261,
+      "sha256": "8df5623149cdf8aea36e90695c198461ff8e34fb652ff400cb68dd76e1bc4f3c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "6cf0c7b0c0d3fffd08951478936c85fe5e3a08d504fae17eab9d5be5a2f08812"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/placement.json": {
+      "bytes": 16958,
+      "sha256": "13c58effdf463da8f6361cc947d73c8695607c2b55026dd83dff7a33e4812d9a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-sync-load-r1-none/device-trace.csv": {
+      "bytes": 34718562,
+      "sha256": "482238db1402504696cd1ab6eec386c97af3707bf31e6352e003d4df30070706"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/plan.json": {
+      "bytes": 218,
+      "sha256": "63fd5b0865fddc848ec4a7b38c3b3bd3c8dc4e1a4e680083d462984dd4eef1f3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/nand-concurrency.json": {
+      "bytes": 1146,
+      "sha256": "f3a1f6f5aa355f136de9bfa761081dbd8daec7977a88b961409cb4ad3383af3f"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/native-counter-raw.txt": {
+      "bytes": 740,
+      "sha256": "d9ebd29d24d380eb8688f1d0d25b009d07c2e7352b41c0d5bf0ac7227622dea3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "6080659da3a7f627d4ffff0588c17b50f1f1393b2495f97fe256f026a334eea8"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "8c45d6852dfcc03fdcdfd7d2cdcf9a91a3510254368ed19700e5c51969944eb0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "33da1f18ced8be28842b3f8941c0422aed1f9cd497240135bc0084505be36135"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/run_metadata.json": {
+      "bytes": 2466,
+      "sha256": "951a4c9e52f7f2472653adfd944e57a6ad199f07e1ebe6d6248665a163664fd1"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/discard-before-cold.txt": {
+      "bytes": 717,
+      "sha256": "699ebae03e96dcfceb43ad7780de6592c4a7f100ed233fd685f571473a95ac29"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/native-counter-raw.json": {
+      "bytes": 739,
+      "sha256": "a1525ba3c7b4b76b492f2d5cf17185ca74fe22744a0648e6e2cf34b72aa54f97"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/summary.json": {
+      "bytes": 1370573,
+      "sha256": "a3b01f2d9205599e84057178d6c8538341e38fb49bd163c4b53b125330f4af77"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/host-cpu-delta.json": {
+      "bytes": 11978,
+      "sha256": "29c7711c63f0e186092d5e5c913a57291d6bee93ad97f78ca35b0bd3ebb5acf8"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/nand-window.json": {
+      "bytes": 612,
+      "sha256": "ac2f147e41b97e17e308c1af715e3ec9f50db00f3bbd597fe9469af72523302a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/discard-before-cold.json": {
+      "bytes": 719,
+      "sha256": "bd336e7d07faebbfddb03fc65aeb8f31565dea599f3a80ec0cc0a49f784b2145"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/run_queries.csv": {
+      "bytes": 6791,
+      "sha256": "632839c1b67450c01dcf8109b06108df73a75ac7b847362a77768880aec8ab96"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/run_trace.csv": {
+      "bytes": 10711629,
+      "sha256": "76287dce1f687d7b902d2944d331d83a7aae884eca1a78f909f6fbef6a6c2688"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/host-cpu-before.json": {
+      "bytes": 8266,
+      "sha256": "e8155064a1d6f89d166d479ae780a26089d25765cc96493a820eebe52b32e0c3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/trace-start.json": {
+      "bytes": 249,
+      "sha256": "722a9f6661c8f30af50b96379d054223a4ef5aa53986406a91e9253456205b11"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/frontier-load-validation.json": {
+      "bytes": 156,
+      "sha256": "a393c969295af76b1e10f27515f8edb91bb81a1e5e1e0acf9b99f6867b9a4022"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/trace-stop.json": {
+      "bytes": 255,
+      "sha256": "480221e4829286390f6a0a41ecb04704e3d7317f499de219afba29b2224274ab"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/host-cpu-after.json": {
+      "bytes": 8266,
+      "sha256": "f631caabecec09f70269800e3650ea788993452a914dc92e275caaac2af5bed5"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "5fe8fefb180e669decfcd02384e11520bacee9e7f3afe4e1017b7f09121f167b"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/placement.json": {
+      "bytes": 18334,
+      "sha256": "484b352ff0c04d32da5bfa8e269065e292f954d8706ed8037ed12ce25567823e"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-load-r1-none/device-trace.csv": {
+      "bytes": 34796286,
+      "sha256": "a00be90ff976ab614b5201c1fbf2bb230df350d27690ec8a82dbca0aadb1df02"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/plan.json": {
+      "bytes": 226,
+      "sha256": "b02c2ee9ef5e4841089a75368f75c1e90eddff09197b950864cfe087bc521013"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/nand-concurrency.json": {
+      "bytes": 1146,
+      "sha256": "7ea348f65b5c74c3be90bc34dfdc78fac5b4414366f964e0541c52b7bb43c379"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/native-counter-raw.txt": {
+      "bytes": 740,
+      "sha256": "260e2d226d3efd9b76a937dcc31d556ec5c285ff0a51bd624c65c885e4475a62"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "0cf751c4e81a2cc7a20de5ce293807b53bad5cd9436d5c7f2a11e7379632c685"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "8c45d6852dfcc03fdcdfd7d2cdcf9a91a3510254368ed19700e5c51969944eb0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "42944591f96d5efdd912a56aef896d6226c8938c3733d07ddd6361922b8ab5e0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/run_metadata.json": {
+      "bytes": 2469,
+      "sha256": "af59639377ba3462ccac26c359ede3528120cbb426a2fd0850afa51492a426e4"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/discard-before-cold.txt": {
+      "bytes": 717,
+      "sha256": "14362b23ad325fda9016bf895c201879d14b2f044253b36bd2ab8ff0e61e57eb"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/native-counter-raw.json": {
+      "bytes": 739,
+      "sha256": "0f23ef679d1b3a4a18020c9ef126d5f8ad89356dc97513cd02e6011ed39798d9"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/summary.json": {
+      "bytes": 1375165,
+      "sha256": "d05f1a52e6e9b0e304b061378e51217bb52c1c49a90cd96aa5c3fcf9255b9aab"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/host-cpu-delta.json": {
+      "bytes": 11977,
+      "sha256": "3eaf97e409c4be2ad64d74a3e01f93adab566091d32ca1157abcf35cd7eee997"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/nand-window.json": {
+      "bytes": 616,
+      "sha256": "5f2f0a5f99516caaabed612a12c586741a3be1ae680f5b2a20e071604062a2d7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/discard-before-cold.json": {
+      "bytes": 719,
+      "sha256": "4be100fc0eba33acc7e8260d1ba1ce0ff191eee2c999dfbe176af78e2e215bf3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/run_queries.csv": {
+      "bytes": 6736,
+      "sha256": "cb92caf5d79c35e8d7efe7f4b71fb204d7bd03f4e9264f232bac9c0e710ac427"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/run_trace.csv": {
+      "bytes": 10711629,
+      "sha256": "aa2e4310d6cf9b7d8ac98bb54196111db6a4c833941ac4798756798390e33798"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/host-cpu-before.json": {
+      "bytes": 8270,
+      "sha256": "e399e3afa75aa6add715c07ad0cd23e5640fb715eb18aab6c24c6a4858ca2436"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/trace-start.json": {
+      "bytes": 249,
+      "sha256": "b37e1c6f7257ab6ce6a297e802149de665471b8cf31133eb1a442b37048f2142"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/frontier-load-validation.json": {
+      "bytes": 156,
+      "sha256": "a393c969295af76b1e10f27515f8edb91bb81a1e5e1e0acf9b99f6867b9a4022"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/trace-stop.json": {
+      "bytes": 255,
+      "sha256": "68ab647905dd5b8cf086612ff189848ac5cd54829922709eabba4b91bb9bc0ac"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/host-cpu-after.json": {
+      "bytes": 8270,
+      "sha256": "ae624dbd4d2aa791251972b050c941c3659cce4f0209805d2c2d67d8b8da267a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "ebf7b3a8fb14bffdfc3360cdc9a7e048156a7aecbe74abf8f905850a49e59221"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/placement.json": {
+      "bytes": 18338,
+      "sha256": "7b046068f81bd983669f4c7052c80c5efaa73f69194fd4f3e1aae0a4aed84210"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/device-trace.csv": {
+      "bytes": 34796286,
+      "sha256": "442664745ceb47041920750f5a0232418c68fc9e7d36c697159ae6c09bac58e8"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/plan.json": {
+      "bytes": 234,
+      "sha256": "3c1727c3ad29bdf273341248e691fbcfe15fcc377c9a0081e0bb726d6dc85be3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/nand-concurrency.json": {
+      "bytes": 1132,
+      "sha256": "81e5e46c23ac22b3221579ae72900cbab4803a75f9f3e9711c4e8924926b2bbe"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/native-counter-raw.txt": {
+      "bytes": 740,
+      "sha256": "fb20a2eecd700b8381d31ab1b864ef72aad3f367edd23d63977466c34f11dc10"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "a42a4a591d350063d4b3701e5452ccbb7deb6e37164e422f58c34a425dd50d39"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "8c45d6852dfcc03fdcdfd7d2cdcf9a91a3510254368ed19700e5c51969944eb0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "4f4343ec371ce7612a643453c23902ebca198669d0676f8ae7d8dda035606a7c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/run_metadata.json": {
+      "bytes": 2462,
+      "sha256": "172ead92baacc3113500ffb8e82b1b82e11a9dde4e4803095a892346a4dd19c4"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/discard-before-cold.txt": {
+      "bytes": 717,
+      "sha256": "5d3cfc57dc76b18db5ee9170fb1d7d069cbbdf9f3c418ebc1b2d426faa497cb1"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/native-counter-raw.json": {
+      "bytes": 739,
+      "sha256": "666a7717f395e3ddfd89c0ad46e1a0e6bceeb29759398c3487b8266b953d6ed1"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/summary.json": {
+      "bytes": 1356703,
+      "sha256": "3e456869c6086b19275e4725e4661b5061359e46d0680dcbd1ca63921c5787de"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/host-cpu-delta.json": {
+      "bytes": 11978,
+      "sha256": "cdf0d86c79c511b28d6de6759f0e0fd851df9453081f738519c5d3d3e3c8e432"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/nand-window.json": {
+      "bytes": 620,
+      "sha256": "543a7fa3a856bf901a034a5ee257dce54f7554306a2159d7c4fed84fb725a021"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/discard-before-cold.json": {
+      "bytes": 719,
+      "sha256": "dc340c8b6d4beca817bd1dd14d08367632958b76796d4cbf0645ef7a3df3d77d"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/run_queries.csv": {
+      "bytes": 5998,
+      "sha256": "d5142a045b66815b4bd60374c8edde99b787854ad54b260cbacb0e331852746a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/run_trace.csv": {
+      "bytes": 10560735,
+      "sha256": "a8712aa086d3818189a81e550523a8e6d2b5ef6b8a83d91af23f792fdbdd6507"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/host-cpu-before.json": {
+      "bytes": 8271,
+      "sha256": "a90e8d242d6cdbbf766f22ac71f3f8f98d3026ea0b4a93b8ebdc095c1bb9c159"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/trace-start.json": {
+      "bytes": 249,
+      "sha256": "02705d25ebfb738dbe8924f321d2f680bdccdfde85d6ac0307b46916f16f7c98"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/frontier-load-validation.json": {
+      "bytes": 156,
+      "sha256": "a393c969295af76b1e10f27515f8edb91bb81a1e5e1e0acf9b99f6867b9a4022"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/trace-stop.json": {
+      "bytes": 255,
+      "sha256": "0bde2ca0bc973e0fcd6e4ce9f82c4a08b900c5323416bc78b2ca475d8e1ec059"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/host-cpu-after.json": {
+      "bytes": 8271,
+      "sha256": "06027af07ee4c80935f6ba5f2627b9fee73aed50e63c43b4c88adbb446e917e3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "a863e05db52e2042adea7a7181e81dc5c989fe1744ce9e33496ef98c207d5fe5"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/placement.json": {
+      "bytes": 17639,
+      "sha256": "4352eeb6c33990b9476069eff7753ebc87f8dd80c162ef28a1681ae911cfb4ff"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-helper-immediate-wait-r1-none/device-trace.csv": {
+      "bytes": 34796286,
+      "sha256": "c9aab82c19b1778c5fc9d01caf42368e84228022e2fee43b8e644e2c2468a2d3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/plan.json": {
+      "bytes": 216,
+      "sha256": "e918a1e89ea23cc58d4c084995edca0658121b7680153436858dc854385f68e7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/nand-concurrency.json": {
+      "bytes": 1132,
+      "sha256": "380429d508b60d386e1211b3b4681860544441cae139abb1eaddf24fc88937be"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/native-counter-raw.txt": {
+      "bytes": 740,
+      "sha256": "512ef2e3e00cffc8bb36dba7104b7e8db7e44ebe9843df305fcef98f3113b93a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "c4313ee0232ed91677a7d3991992afb4323407659e3434250664904e59eb2bd1"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/retained-backing.json": {
+      "bytes": 1844,
+      "sha256": "8c45d6852dfcc03fdcdfd7d2cdcf9a91a3510254368ed19700e5c51969944eb0"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "9b128f42369aae18d24ab97d7bc9af072bbb3278195811feb76c41620f2c9d6f"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run_metadata.json": {
+      "bytes": 2450,
+      "sha256": "2d23fd4221364c36b203fe36abc9ce3ee39bb8a5b8c32d0d10d9d62756f1a8e9"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/discard-before-cold.txt": {
+      "bytes": 3096,
+      "sha256": "d10607e30dce91cb7180db194e60a00d8c179455989d4e8ecb02e4ebb9a730dc"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/native-counter-raw.json": {
+      "bytes": 739,
+      "sha256": "8eea8652364712f5363fdf1bb4c93793e2bbc443f05ce6b32920990fdc5c8604"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/summary.json": {
+      "bytes": 1356308,
+      "sha256": "48be75da0d99a8289b41ce9cc4a20e83192ba8858d956b0a9e3411ffb180076a"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/host-cpu-delta.json": {
+      "bytes": 11978,
+      "sha256": "fed0e8ddfc8eec980cca0304a594ad7899b8013520c8e1c6436a3c8682c66494"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/nand-window.json": {
+      "bytes": 611,
+      "sha256": "7b1eb45c950fd5cc341eef902f63bb6ba95998f58b1682abc32f6c42a5c82e82"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/discard-before-cold.json": {
+      "bytes": 757,
+      "sha256": "c175c6b34e3d797b202bc2e5772f25fbf524b0fd102c5a96e3d273b6efb7b601"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run_queries.csv": {
+      "bytes": 5445,
+      "sha256": "d7974eabf356844df4d2b7bbebf831d86cd142304a6d981868531133347d88ec"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run_trace.csv": {
+      "bytes": 10544247,
+      "sha256": "b588d7390f7557ae95e1b30d8631149b8ec09b96e997ace562c8bc2f3b9353ba"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/host-cpu-before.json": {
+      "bytes": 8257,
+      "sha256": "ea90ed6b15fc59133b640ce61434e2c250793bdbbcda7f3937124b6474e87a88"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/trace-start.json": {
+      "bytes": 249,
+      "sha256": "84f3c1fd248204acd32dff6328191d6b002b56744ffd8259a9251b3af6cfdee3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/frontier-load-validation.json": {
+      "bytes": 156,
+      "sha256": "a393c969295af76b1e10f27515f8edb91bb81a1e5e1e0acf9b99f6867b9a4022"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/trace-stop.json": {
+      "bytes": 255,
+      "sha256": "5bc3db8a748a5da2bf4e35594e2e36922e31b69b4996c5136d2a412f18817cb9"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/host-cpu-after.json": {
+      "bytes": 8257,
+      "sha256": "c238e792054399b8cda23a43c51a010a5b9f01580926ccbf8e7cb9ecbd083cab"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "5883a0b150389009ef5e35e50b482998cfa37e54da4f741a77e942f1143f5ce4"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/placement.json": {
+      "bytes": 16961,
+      "sha256": "e679f1d774707029737e3e11c57693e3eeb8dc336621c0ad949603ad878c5b10"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/device-trace.csv": {
+      "bytes": 34496406,
+      "sha256": "915015186a8f0f6c74fc37ea7e16e602a87bdba55453e941a9bf9d635cc3d4dd"
+    }
+  }
+}

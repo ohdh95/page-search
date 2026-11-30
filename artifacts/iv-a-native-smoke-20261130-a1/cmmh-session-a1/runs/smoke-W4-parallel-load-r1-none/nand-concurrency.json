@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "reads": 7713,
+  "clock_domain": "QEMU_CLOCK_REALTIME",
+  "service_sum_ns": 308520000,
+  "service_union_ns": 97147908,
+  "mean_service_concurrency_active": 3.1757760547967746,
+  "max_service_concurrency": 4,
+  "mean_service_concurrency_span": 0.6913348468544076,
+  "mean_scope": "sum of modeled NAND service durations / union of service intervals; excludes idle",
+  "completion_scope": "paired NAND model endpoints; host completion observer delay is excluded",
+  "same_lun_serialization_verified": true,
+  "nand_guest_compute_overlap": null,
+  "origin_scope": "all model-issued reads in this trace; frontier/main/helper origin not inferred",
+  "guest_clock_calibrated": false,
+  "trace_metadata": {
+    "schema": "ispass-events-v2",
+    "clock_domain": "host",
+    "engine": "v2",
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "epoch": 4,
+    "model_clock": "QEMU_CLOCK_REALTIME",
+    "model_clock_comparable_to_timestamp": false,
+    "channel_transfer_modeled": false,
+    "capacity": 2000000,
+    "recorded": 107982,
+    "dropped": 0,
+    "clock_errors": 0,
+    "complete": true,
+    "unknown_u64": 18446744073709551615
+  }
+}

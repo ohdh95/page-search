@@ -1,0 +1,39 @@
+{
+  "path": {
+    "mmio_read_callbacks": 7713,
+    "skip_ftl_bypasses": 0,
+    "mapped_nand_reads": 7713,
+    "unmapped_read_alloc_writes": 0,
+    "modeled_nand_wait_ns": 315737122
+  },
+  "pending": {
+    "demand_joins": 0,
+    "completions": 7713,
+    "inflight_peak": 4,
+    "pending": 0
+  },
+  "prefetch": {
+    "scheduled": 0,
+    "completed": 0,
+    "nand_reads": 0,
+    "modeled_nand_wait_ns": 0,
+    "demand_joins": 0
+  },
+  "skips": {
+    "resident": 0,
+    "inflight": 0,
+    "invalid": 0,
+    "unmapped": 0,
+    "inflight_cap": 0,
+    "slot_reservation": 0
+  },
+  "tlb_accounting": {
+    "pages": 0,
+    "flushes": 0,
+    "windows": 0
+  },
+  "resident_pages": 7713,
+  "tag": 14000012,
+  "degree": 0,
+  "total_nand_reads": 7713
+}

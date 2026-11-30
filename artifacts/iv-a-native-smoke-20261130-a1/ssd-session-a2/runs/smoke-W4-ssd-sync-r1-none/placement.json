@@ -1,0 +1,201 @@
+{
+  "status": "ok",
+  "guest": {
+    "status": "ok",
+    "domain": "guest",
+    "pid": 9197,
+    "mode": "ssd-sync",
+    "W": 4,
+    "H": 0,
+    "main_vcpu": 0,
+    "helpers": []
+  },
+  "host": {
+    "status": "ok",
+    "domain": "host",
+    "qemu_pid": 1439898,
+    "rows": [
+      {
+        "vcpu": 0,
+        "host_tid": 1439985,
+        "host_cpu": 2,
+        "physical_core": [
+          0,
+          2
+        ]
+      }
+    ],
+    "physical_cores_distinct": true,
+    "boot_id": "5ec0a466-05d6-42a9-bc66-53439ed7e689",
+    "process_start_ticks": 50806925
+  },
+  "ftl_pollers": [
+    {
+      "tid": 1440144,
+      "host_cpu": 12
+    },
+    {
+      "tid": 1440232,
+      "host_cpu": 13
+    },
+    {
+      "tid": 1440233,
+      "host_cpu": 14
+    },
+    {
+      "tid": 1440234,
+      "host_cpu": 15
+    },
+    {
+      "tid": 1440235,
+      "host_cpu": 16
+    },
+    {
+      "tid": 1440236,
+      "host_cpu": 17
+    },
+    {
+      "tid": 1440237,
+      "host_cpu": 18
+    },
+    {
+      "tid": 1440238,
+      "host_cpu": 19
+    },
+    {
+      "tid": 1440239,
+      "host_cpu": 20
+    }
+  ],
+  "memory": {
+    "status": "ok",
+    "pid": 9197,
+    "backing": null,
+    "pfn_samples": [],
+    "all_pages_walked": false,
+    "numa_maps": [
+      "558a59a5f000 bind:0 file=/root/iv-a-native-20261130/page_search mapped=14 N0=14 kernelpagesize_kB=4",
+      "558a59a6d000 bind:0 file=/root/iv-a-native-20261130/page_search mapped=305 N0=305 kernelpagesize_kB=4",
+      "558a59d4e000 bind:0 file=/root/iv-a-native-20261130/page_search mapped=66 N0=66 kernelpagesize_kB=4",
+      "558a59d9d000 bind:0 file=/root/iv-a-native-20261130/page_search anon=4 dirty=4 active=0 N0=4 kernelpagesize_kB=4",
+      "558a59da1000 bind:0 file=/root/iv-a-native-20261130/page_search anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "558a5b067000 bind:0 heap anon=3577609 dirty=3577609 active=0 N0=3577609 kernelpagesize_kB=4",
+      "7f8d46e00000 bind:0 file=/usr/lib/x86_64-linux-gnu/libc.so.6 mapped=40 mapmax=24 N0=40 kernelpagesize_kB=4",
+      "7f8d46e28000 bind:0 file=/usr/lib/x86_64-linux-gnu/libc.so.6 mapped=309 mapmax=25 N0=309 kernelpagesize_kB=4",
+      "7f8d46fbd000 bind:0 file=/usr/lib/x86_64-linux-gnu/libc.so.6 mapped=48 mapmax=25 N0=48 kernelpagesize_kB=4",
+      "7f8d47015000 bind:0 file=/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "7f8d47016000 bind:0 file=/usr/lib/x86_64-linux-gnu/libc.so.6 anon=4 dirty=4 active=0 N0=4 kernelpagesize_kB=4",
+      "7f8d4701a000 bind:0 file=/usr/lib/x86_64-linux-gnu/libc.so.6 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7f8d4701c000 bind:0 anon=5 dirty=5 active=0 N0=5 kernelpagesize_kB=4",
+      "7f8d47200000 bind:0 file=/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30 mapped=153 mapmax=3 N0=153 kernelpagesize_kB=4",
+      "7f8d4729a000 bind:0 file=/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30 mapped=185 mapmax=3 N0=185 kernelpagesize_kB=4",
+      "7f8d473ab000 bind:0 file=/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30 mapped=36 mapmax=3 active=30 N0=36 kernelpagesize_kB=4",
+      "7f8d4741a000 bind:0 file=/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30",
+      "7f8d4741b000 bind:0 file=/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30 anon=11 dirty=11 active=0 N0=11 kernelpagesize_kB=4",
+      "7f8d47426000 bind:0 file=/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30 anon=3 dirty=3 active=0 N0=3 kernelpagesize_kB=4",
+      "7f8d47429000 bind:0 anon=3 dirty=3 active=0 N0=3 kernelpagesize_kB=4",
+      "7f8d47600000 bind:0 file=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4.5.9 mapped=19 active=1 N0=19 kernelpagesize_kB=4",
+      "7f8d47613000 bind:0 file=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4.5.9 mapped=37 active=0 N0=37 kernelpagesize_kB=4",
+      "7f8d47639000 bind:0 file=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4.5.9 mapped=16 active=0 N0=16 kernelpagesize_kB=4",
+      "7f8d47649000 bind:0 file=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4.5.9 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d4764a000 bind:0 file=/usr/lib/x86_64-linux-gnu/libtcmalloc.so.4.5.9 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d4764b000 bind:0 anon=418 dirty=418 active=0 N0=418 kernelpagesize_kB=4",
+      "7f8d47a00000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_core.so mapped=539 active=2 N0=539 kernelpagesize_kB=4",
+      "7f8d4bde2000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_core.so",
+      "7f8d4bfe1000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_core.so anon=7 dirty=7 active=0 N0=7 kernelpagesize_kB=4",
+      "7f8d4bfe8000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_core.so anon=30 dirty=30 active=0 N0=30 kernelpagesize_kB=4",
+      "7f8d4c018000 bind:0 anon=7 dirty=7 active=0 N0=7 kernelpagesize_kB=4",
+      "7f8d4c0e0000 bind:0 file=/usr/lib/llvm-14/lib/libomp.so.5 mapped=32 active=1 N0=32 kernelpagesize_kB=4",
+      "7f8d4c1ee000 bind:0 file=/usr/lib/llvm-14/lib/libomp.so.5",
+      "7f8d4c1ef000 bind:0 file=/usr/lib/llvm-14/lib/libomp.so.5 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d4c1f0000 bind:0 file=/usr/lib/llvm-14/lib/libomp.so.5 anon=6 dirty=6 active=0 N0=6 kernelpagesize_kB=4",
+      "7f8d4c1f6000 bind:0 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7f8d4c200000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_thread.so mapped=962 active=1 N0=962 kernelpagesize_kB=4",
+      "7f8d4f196000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_thread.so",
+      "7f8d4f396000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_thread.so anon=7 dirty=7 active=0 N0=7 kernelpagesize_kB=4",
+      "7f8d4f39d000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_thread.so anon=1844 dirty=1844 active=0 N0=1844 kernelpagesize_kB=4",
+      "7f8d4fad1000 bind:0",
+      "7f8d4fb08000 bind:0 file=/[aio]\\040(deleted) mapped=16 active=0 N0=16 kernelpagesize_kB=4",
+      "7f8d4fb19000 bind:0 file=/usr/lib/x86_64-linux-gnu/libm.so.6 mapped=14 mapmax=11 N0=14 kernelpagesize_kB=4",
+      "7f8d4fb27000 bind:0 file=/usr/lib/x86_64-linux-gnu/libm.so.6 mapped=57 mapmax=11 N0=57 kernelpagesize_kB=4",
+      "7f8d4fba3000 bind:0 file=/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "7f8d4fbfe000 bind:0 file=/usr/lib/x86_64-linux-gnu/libm.so.6 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d4fbff000 bind:0 file=/usr/lib/x86_64-linux-gnu/libm.so.6 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d4fc00000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_ilp64.so mapped=417 active=1 N0=417 kernelpagesize_kB=4",
+      "7f8d50663000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_ilp64.so",
+      "7f8d50862000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_ilp64.so anon=6 dirty=6 active=0 N0=6 kernelpagesize_kB=4",
+      "7f8d50868000 bind:0 file=/usr/lib/x86_64-linux-gnu/libmkl_intel_ilp64.so anon=19 dirty=19 active=0 N0=19 kernelpagesize_kB=4",
+      "7f8d5087b000 bind:0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d5088b000 bind:0 anon=5 dirty=5 active=0 N0=5 kernelpagesize_kB=4",
+      "7f8d50892000 bind:0 file=/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5 mapped=3 mapmax=20 N0=3 kernelpagesize_kB=4",
+      "7f8d50895000 bind:0 file=/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5 mapped=16 mapmax=20 N0=16 kernelpagesize_kB=4",
+      "7f8d508b0000 bind:0 file=/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5",
+      "7f8d508bb000 bind:0 file=/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508bc000 bind:0 file=/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508bd000 bind:0 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7f8d508bf000 bind:0 file=/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1 mapped=2 mapmax=2 active=1 N0=2 kernelpagesize_kB=4",
+      "7f8d508c1000 bind:0 file=/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1 mapped=10 active=0 N0=10 kernelpagesize_kB=4",
+      "7f8d508cb000 bind:0 file=/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1 mapped=3 active=0 N0=3 kernelpagesize_kB=4",
+      "7f8d508ce000 bind:0 file=/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508cf000 bind:0 file=/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508d0000 bind:0 anon=7 dirty=7 active=0 N0=7 kernelpagesize_kB=4",
+      "7f8d508da000 bind:0 file=/usr/lib/x86_64-linux-gnu/libpthread.so.0 mapped=1 N0=1 kernelpagesize_kB=4",
+      "7f8d508db000 bind:0 file=/usr/lib/x86_64-linux-gnu/libpthread.so.0 mapped=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508dc000 bind:0 file=/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "7f8d508dd000 bind:0 file=/usr/lib/x86_64-linux-gnu/libpthread.so.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508de000 bind:0 file=/usr/lib/x86_64-linux-gnu/libpthread.so.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508df000 bind:0 file=/usr/lib/x86_64-linux-gnu/libdl.so.2 mapped=1 N0=1 kernelpagesize_kB=4",
+      "7f8d508e0000 bind:0 file=/usr/lib/x86_64-linux-gnu/libdl.so.2 mapped=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508e1000 bind:0 file=/usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "7f8d508e2000 bind:0 file=/usr/lib/x86_64-linux-gnu/libdl.so.2 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508e3000 bind:0 file=/usr/lib/x86_64-linux-gnu/libdl.so.2 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d508e4000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgcc_s.so.1 mapped=3 mapmax=4 N0=3 kernelpagesize_kB=4",
+      "7f8d508e7000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgcc_s.so.1 mapped=16 mapmax=4 N0=16 kernelpagesize_kB=4",
+      "7f8d508fe000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgcc_s.so.1 mapped=4 mapmax=4 N0=4 kernelpagesize_kB=4",
+      "7f8d50902000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgcc_s.so.1 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50903000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgcc_s.so.1 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50904000 bind:0 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7f8d50906000 bind:0 file=/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0 mapped=3 mapmax=2 N0=3 kernelpagesize_kB=4",
+      "7f8d50909000 bind:0 file=/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0 mapped=6 mapmax=2 N0=6 kernelpagesize_kB=4",
+      "7f8d5090f000 bind:0 file=/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0 mapped=2 mapmax=2 N0=2 kernelpagesize_kB=4",
+      "7f8d50911000 bind:0 file=/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50912000 bind:0 file=/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50913000 bind:0 file=/usr/lib/x86_64-linux-gnu/libaio.so.1.0.1 mapped=1 mapmax=2 N0=1 kernelpagesize_kB=4",
+      "7f8d50914000 bind:0 file=/usr/lib/x86_64-linux-gnu/libaio.so.1.0.1 mapped=1 mapmax=2 N0=1 kernelpagesize_kB=4",
+      "7f8d50915000 bind:0 file=/usr/lib/x86_64-linux-gnu/libaio.so.1.0.1",
+      "7f8d50916000 bind:0 file=/usr/lib/x86_64-linux-gnu/libaio.so.1.0.1 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50917000 bind:0 file=/usr/lib/x86_64-linux-gnu/libaio.so.1.0.1 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50918000 bind:0 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7f8d5091a000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0 mapped=10 active=1 N0=10 kernelpagesize_kB=4",
+      "7f8d50924000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0 mapped=48 active=0 N0=48 kernelpagesize_kB=4",
+      "7f8d50955000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0 mapped=12 active=0 N0=12 kernelpagesize_kB=4",
+      "7f8d50962000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50963000 bind:0 file=/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d50964000 bind:0 file=/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0 mapped=15 active=1 N0=15 kernelpagesize_kB=4",
+      "7f8d50973000 bind:0 file=/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0 mapped=38 active=0 N0=38 kernelpagesize_kB=4",
+      "7f8d50999000 bind:0 file=/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0 mapped=11 active=0 N0=11 kernelpagesize_kB=4",
+      "7f8d509a5000 bind:0 file=/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0 anon=3 dirty=3 active=0 N0=3 kernelpagesize_kB=4",
+      "7f8d509a8000 bind:0 file=/usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.74.0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d509b2000 bind:0 anon=3 dirty=3 active=0 N0=3 kernelpagesize_kB=4",
+      "7f8d509b5000 bind:0 file=/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 mapped=2 mapmax=24 N0=2 kernelpagesize_kB=4",
+      "7f8d509b7000 bind:0 file=/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 mapped=42 mapmax=25 N0=42 kernelpagesize_kB=4",
+      "7f8d509e1000 bind:0 file=/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 mapped=11 mapmax=24 N0=11 kernelpagesize_kB=4",
+      "7f8d509ec000 bind:0 anon=1 dirty=1 active=0 N0=1 kernelpagesize_kB=4",
+      "7f8d509ed000 bind:0 file=/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7f8d509ef000 bind:0 file=/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 anon=2 dirty=2 active=0 N0=2 kernelpagesize_kB=4",
+      "7fffd8198000 bind:0 stack anon=5 dirty=5 active=1 N0=5 kernelpagesize_kB=4",
+      "7fffd81be000 bind:0",
+      "7fffd81c2000 bind:0"
+    ],
+    "graph_fds": [
+      {
+        "fd": "6",
+        "path": "/mnt/page-femu/bnf_disk.index",
+        "flags": 49152
+      }
+    ],
+    "dram_node": 0,
+    "backing_numa_line": null
+  },
+  "auxiliary_guest_affinities": {}
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "external dependency closure for optional dated research-host VM bootstrap",
+  "sha256": {
+    "scripts/cylon-dualslot-smoke-control.py": "8fe0c482ac5a1140655110225cfd76a7210c0a8f5e44e8d92aca29188ae6fbac",
+    "scripts/exp41-qmp-control.py": "ba5ed47ce21dd5312de714e760432c9ce1b57368ccf672da60a8b903728e292e",
+    "scripts/exp42-v11-control.py": "4bf15bd07b69e4457af6a295083c13cbdfbcee402206f698ee3513189176fe3f",
+    "scripts/experiment-host-health.py": "4e36efe64113c427a358bc30524bf1c8e0b38fc1da96c354b61d941838d72ab9",
+    "scripts/run-cylon-dualslot-smoke.py": "4d4ec03c8d3a7ea954b93f3be63cbe95a4d033c526d16cf129a8570fcaf056fb",
+    "scripts/run-exp02-cmmh-fifo.py": "7bd00ee152e69d15613723a5748d1e4993bef716df760532151eb1a2f413b6f6",
+    "scripts/run-page-pipeline-retained.py": "012d424093db920fb92bdb328837cade9495689612bb289b4d6e76129f4f5338",
+    "scripts/smoke-exp42-system-ram.py": "c5a06aa586b318fb478a10230683030435f4be87ee58941614dcc493b9db1813",
+    "scripts/start-cylon-dualslot-smoke.py": "456c74ca74a8ee3f2f5c09e7d2ca9e75968ccb16a958ccbc2c3b4455bea14d3a",
+    "scripts/start-exp42-v11.py": "065e28ce05bbe6e7f90b228f1c4d45ec5b2a07804db1ab0ad3c27a03ea1d7179"
+  }
+}

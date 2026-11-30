@@ -1,0 +1,92 @@
+{
+  "mode": "parallel-prefetch",
+  "query_count": 32,
+  "W": 4,
+  "H": 4,
+  "recall_percent": 99.6875,
+  "latency_us": {
+    "mean": 9574.0619375,
+    "p50": 9455.382,
+    "p95": 13772.177,
+    "p99": 13884.812
+  },
+  "work_mean": {
+    "logical_page_requests": 246.59375,
+    "beam_count": 63.125,
+    "seed_expand_count": 246.59375,
+    "remaining_node_count": 3698.90625,
+    "extra_expand_count": 3698.90625,
+    "exact_distance_count": 3945.5,
+    "centroid_distance_count": 1.0,
+    "pq_distance_count": 87048.40625
+  },
+  "phase_mean_us": {
+    "prepare_or_submit_us": 288.3440625,
+    "previous_page_us": 7013.06653125,
+    "cached_node_us": 41.7368125,
+    "wait_us": 141.72384375,
+    "seed_expand_us": 663.82684375,
+    "other_us": 1425.3638437500013
+  },
+  "main_prepare_us": 0,
+  "helper_submit_us": 288.3440625,
+  "helper_wait_us": 141.72384375,
+  "cpu_mean_us": {
+    "main": 9516.16678125,
+    "helper": 14759.08653125,
+    "total": 24275.253312499997,
+    "per_helper": [
+      3648.5451875,
+      3723.0733125,
+      3685.9115,
+      3701.55653125
+    ]
+  },
+  "nand": {
+    "backend": "cmmh",
+    "counter_semantics": "native_read_and_reset_window",
+    "count_point": "model_issue",
+    "query_count": 32,
+    "nand_reads_total": 7713,
+    "nand_reads_per_query": 241.03125,
+    "demand_reads": 7713,
+    "device_prefetch_reads": 0,
+    "helper_origin_reads": null,
+    "main_origin_reads": null,
+    "refetch_reads": null,
+    "raw_counter_file": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1/cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/native-counter-raw.json",
+    "configuration_verified": true,
+    "generation": null,
+    "no_reset_during_search": true
+  },
+  "nand_compute_overlap": null,
+  "clock_scope": "guest steady clock; host NAND timeline analyzed separately",
+  "helper_cpu_scope": "sum of helper thread CPU clock deltas over query; per-thread values follow helper affinity order; includes mailbox/wakeup work; excludes host vCPU/FTL CPU",
+  "guest_overlap": {
+    "load_union_ns": 67033857,
+    "load_remaining_overlap_ns": 66596413,
+    "overlap_fraction": 0.9934742827046339,
+    "mean_active_loads": 3.4872379788619354,
+    "max_active_loads": 4
+  },
+  "equivalent_to": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1/cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run",
+  "label": "smoke-W4-parallel-prefetch-r1-none",
+  "phase": "smoke",
+  "L": 300,
+  "queries": 32,
+  "repetition": 1,
+  "trace_first": 0,
+  "trace_count": 16,
+  "device_trace": true,
+  "backend": "cmmh",
+  "status": "PASS",
+  "stem": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1/cmmh-session-a1/runs/smoke-W4-parallel-prefetch-r1-none/run",
+  "layout": "partition",
+  "use_ratio": 1.0,
+  "equivalent_reference": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1/cmmh-session-a1/runs/smoke-W4-late-prepare-r1-none/run",
+  "logical_trace_equal_reference": true,
+  "publication_omissions": {
+    "guest_overlap.rounds": 5214,
+    "raw_summary": "See raw_directory and raw-files-sha256.json; aggregate values unchanged"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "backend": "cmmh",
+  "counter_semantics": "native_read_and_reset_window",
+  "count_point": "model_issue",
+  "query_count": 1,
+  "nand_reads_total": 4,
+  "nand_reads_per_query": 4.0,
+  "demand_reads": 4,
+  "device_prefetch_reads": 0,
+  "helper_origin_reads": null,
+  "main_origin_reads": null,
+  "refetch_reads": null,
+  "raw_counter_file": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1/lun-probe-a1/same/native-counter-raw.json",
+  "configuration_verified": true,
+  "generation": null,
+  "no_reset_during_search": true
+}

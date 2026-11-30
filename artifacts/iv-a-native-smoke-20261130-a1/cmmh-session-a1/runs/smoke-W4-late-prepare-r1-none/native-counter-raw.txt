@@ -1,0 +1,12 @@
+NAND size: 98304 MB, Buffer size: 4915 MB, eviction: FIFO, prefetch: 0, way: 16, == 14000003 ==
+Entry cnt: 7713/1258240
+Buffer read: 0 hit/ 7713 miss
+Buffer write: 0 hit/ 0 miss
+Buffer ops: 7713 insert/ 0 evict
+Victim LPNs (0 captured, 0 dropped):
+CXL path: mmio_read_callbacks=7713 skip_ftl_bypasses=0 mapped_nand_reads=7713 unmapped_read_alloc_writes=0 modeled_nand_wait_ns=308520000
+CXL pending fill: demand_joins=0 completions=7713 inflight_peak=1 pending=0
+CXL Next-N async: scheduled=0 completed=0 nand_reads=0 modeled_nand_wait_ns=0 demand_joins=0
+CXL Next-N skips: resident=0 inflight=0 invalid=0 unmapped=0 inflight_cap=0 slot_reservation=0
+CXL TLB batch: pages=0 flushes=0 windows=0
+FTL mapping digest: disabled (no mapping scan)

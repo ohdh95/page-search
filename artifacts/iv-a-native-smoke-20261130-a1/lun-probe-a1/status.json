@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "short native LUN microprobe, not search performance",
+  "completed": [
+    "map",
+    "independent",
+    "same"
+  ],
+  "independent_overlap_observed": true
+}

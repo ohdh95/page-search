@@ -1,5 +1,9 @@
 # IV-A parallel page preparation
 
+This is the earlier implementation-only record. The subsequent native-controller
+extension and actual Cylon+/FEMU smoke are documented in
+[IV-A_NATIVE_CONTROLLER.md](IV-A_NATIVE_CONTROLLER.md) and its linked validation cohort.
+
 2026-11-30 implementation cohort. User-approved scope: implementation, host functional
 validation and GitHub push. **No new Cylon+ / SSD experiment was run.** Historical H1
 measurements in `result.md` and `artifacts/iv-a-20261129-a1` remain separate and unchanged.

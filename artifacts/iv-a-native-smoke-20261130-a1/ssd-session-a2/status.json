@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE",
+  "completed": [
+    "smoke-W4-ssd-sync-r1-none",
+    "smoke-W4-ssd-async-r1-none"
+  ],
+  "current": "smoke-W4-ssd-async-r1-none",
+  "phase": "complete"
+}

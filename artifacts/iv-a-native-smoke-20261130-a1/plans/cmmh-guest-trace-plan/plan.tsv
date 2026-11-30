@@ -1,0 +1,15 @@
+guest-trace-W4-late-prepare-r1-early late-prepare 4 300 10000 0 16
+guest-trace-W4-sync-load-r1-early sync-load 4 300 10000 0 16
+guest-trace-W4-helper-prefetch-r1-early helper-prefetch 4 300 10000 0 16
+guest-trace-W4-parallel-load-r1-early parallel-load 4 300 10000 0 16
+guest-trace-W4-parallel-prefetch-r1-early parallel-prefetch 4 300 10000 0 16
+guest-trace-W4-late-prepare-r1-middle late-prepare 4 300 10000 4992 16
+guest-trace-W4-sync-load-r1-middle sync-load 4 300 10000 4992 16
+guest-trace-W4-helper-prefetch-r1-middle helper-prefetch 4 300 10000 4992 16
+guest-trace-W4-parallel-load-r1-middle parallel-load 4 300 10000 4992 16
+guest-trace-W4-parallel-prefetch-r1-middle parallel-prefetch 4 300 10000 4992 16
+guest-trace-W4-late-prepare-r1-late late-prepare 4 300 10000 9984 16
+guest-trace-W4-sync-load-r1-late sync-load 4 300 10000 9984 16
+guest-trace-W4-helper-prefetch-r1-late helper-prefetch 4 300 10000 9984 16
+guest-trace-W4-parallel-load-r1-late parallel-load 4 300 10000 9984 16
+guest-trace-W4-parallel-prefetch-r1-late parallel-prefetch 4 300 10000 9984 16

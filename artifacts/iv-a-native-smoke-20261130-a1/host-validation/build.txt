@@ -1,0 +1,78 @@
+[  3%] Building CXX object CMakeFiles/cmmh_reader_test.dir/tests/reader_test.cpp.o
+[  3%] Building CXX object CMakeFiles/cmmh_reader_test.dir/src/cmmh_aligned_file_reader.cpp.o
+[  4%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/ann_exception.cpp.o
+[  6%] Building CXX object CMakeFiles/page_access_test.dir/tests/page_access_test.cpp.o
+[  7%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/aux_utils.cpp.o
+[  9%] Building CXX object CMakeFiles/page_access_test.dir/src/page_access.cpp.o
+[ 11%] Building CXX object CMakeFiles/cmmh_reader_test.dir/src/cmmh_index_backing.cpp.o
+[ 12%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/distance.cpp.o
+[ 14%] Linking CXX executable cmmh_reader_test
+[ 14%] Built target cmmh_reader_test
+[ 15%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/index.cpp.o
+[ 17%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/linux_aligned_file_reader.cpp.o
+[ 19%] Building CXX object CMakeFiles/page_access_test.dir/src/cmmh_index_backing.cpp.o
+[ 20%] Linking CXX executable page_access_test
+[ 20%] Built target page_access_test
+[ 22%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/cmmh_aligned_file_reader.cpp.o
+[ 23%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/page_access.cpp.o
+[ 25%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/cmmh_index_backing.cpp.o
+[ 26%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/logger.cpp.o
+[ 28%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/math_utils.cpp.o
+[ 30%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/memory_mapper.cpp.o
+[ 31%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/natural_number_map.cpp.o
+[ 33%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/natural_number_set.cpp.o
+[ 34%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/page_search.cpp.o
+[ 36%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/partition_and_pq.cpp.o
+[ 38%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/pq_flash_index.cpp.o
+[ 39%] Building CXX object CMakeFiles/starling_page_search_core.dir/src/utils.cpp.o
+[ 41%] Linking CXX static library libstarling_page_search_core.a
+[ 41%] Built target starling_page_search_core
+[ 42%] Building CXX object CMakeFiles/page_search.dir/apps/page_search.cpp.o
+[ 44%] Building CXX object CMakeFiles/ssd_cache_test.dir/tests/ssd_cache_test.cpp.o
+[ 46%] Building CXX object CMakeFiles/page_search_ssd_reference.dir/apps/ssd_reference.cpp.o
+[ 47%] Building CXX object CMakeFiles/read_microbench.dir/tests/read_microbench.cpp.o
+[ 49%] Linking CXX executable ssd_cache_test
+[ 49%] Built target ssd_cache_test
+[ 50%] Building CXX object CMakeFiles/ssd_original_equivalence.dir/tests/search_equivalence.cpp.o
+[ 52%] Linking CXX executable read_microbench
+[ 52%] Built target read_microbench
+[ 53%] Building CXX object CMakeFiles/cmmh_search_equivalence.dir/tests/search_equivalence.cpp.o
+[ 55%] Building CXX object CMakeFiles/ssd_original_equivalence.dir/tests/reference_page_search.cpp.o
+[ 57%] Building CXX object CMakeFiles/page_search_ssd_reference.dir/tests/reference_page_search.cpp.o
+[ 58%] Linking CXX executable cmmh_search_equivalence
+[ 58%] Built target cmmh_search_equivalence
+[ 60%] Generating observed_page_search.cpp
+[ 61%] Building CXX object CMakeFiles/cmmh_pipeline_overlap.dir/tests/pipeline_overlap.cpp.o
+[ 63%] Building CXX object CMakeFiles/cmmh_pipeline_overlap.dir/observed_page_search.cpp.o
+[ 65%] Linking CXX executable page_search
+[ 65%] Built target page_search
+[ 66%] Generating observed_reference.cpp
+[ 68%] Building CXX object CMakeFiles/iv_a_reference.dir/tests/iv_a_equivalence.cpp.o
+[ 69%] Building CXX object CMakeFiles/ssd_original_equivalence.dir/tests/reference_pq_flash_index.cpp.o
+[ 71%] Building CXX object CMakeFiles/page_search_ssd_reference.dir/tests/reference_pq_flash_index.cpp.o
+[ 73%] Building CXX object CMakeFiles/iv_a_reference.dir/observed_reference.cpp.o
+[ 74%] Linking CXX executable cmmh_pipeline_overlap
+[ 74%] Built target cmmh_pipeline_overlap
+[ 76%] Building CXX object CMakeFiles/iv_a_equivalence.dir/tests/iv_a_equivalence.cpp.o
+[ 77%] Linking CXX executable iv_a_equivalence
+[ 77%] Built target iv_a_equivalence
+[ 79%] Building CXX object CMakeFiles/iv_a_pipeline_overlap.dir/tests/pipeline_overlap.cpp.o
+[ 80%] Linking CXX executable ssd_original_equivalence
+[ 80%] Built target ssd_original_equivalence
+[ 82%] Building CXX object CMakeFiles/page_prepare_microbench.dir/apps/page_prepare_microbench.cpp.o
+[ 84%] Building CXX object CMakeFiles/iv_a_reference.dir/tests/reference_pq_flash_index.cpp.o
+[ 85%] Linking CXX executable page_search_ssd_reference
+[ 85%] Built target page_search_ssd_reference
+[ 87%] Building CXX object CMakeFiles/page_parallel_probe.dir/apps/page_parallel_probe.cpp.o
+[ 88%] Building CXX object CMakeFiles/iv_a_pipeline_overlap.dir/observed_page_search.cpp.o
+[ 90%] Linking CXX executable page_prepare_microbench
+[ 90%] Built target page_prepare_microbench
+[ 92%] Building CXX object CMakeFiles/aio_completion_test.dir/tests/aio_completion_test.cpp.o
+[ 93%] Linking CXX executable page_parallel_probe
+[ 95%] Linking CXX executable aio_completion_test
+[ 95%] Built target page_parallel_probe
+[ 95%] Built target aio_completion_test
+[ 96%] Linking CXX executable iv_a_reference
+[ 96%] Built target iv_a_reference
+[ 98%] Linking CXX executable iv_a_pipeline_overlap
+[100%] Built target iv_a_pipeline_overlap

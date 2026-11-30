@@ -1,0 +1,6 @@
+smoke-W4-late-prepare-r1-none late-prepare 4 300 32 0 16
+smoke-W4-sync-load-r1-none sync-load 4 300 32 0 16
+smoke-W4-helper-prefetch-r1-none helper-prefetch 4 300 32 0 16
+smoke-W4-parallel-load-r1-none parallel-load 4 300 32 0 16
+smoke-W4-parallel-prefetch-r1-none parallel-prefetch 4 300 32 0 16
+smoke-W4-helper-immediate-wait-r1-none helper-immediate-wait 4 300 32 0 16

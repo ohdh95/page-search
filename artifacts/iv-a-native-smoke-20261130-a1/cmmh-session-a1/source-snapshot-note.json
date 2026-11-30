@@ -1,0 +1,10 @@
+{
+  "captured_during": "initial graph staging, before first GO",
+  "loaded_runner_reconstructed": true,
+  "differences_removed": [
+    "status-only staging phase label",
+    "new source_snapshot call/import",
+    "new post-query frontier-load validator"
+  ],
+  "measured_code_scope": "native session runner and iv_a_native/host.py, counters.py, plan.py; extra future utility files are included but were not imported by this process"
+}

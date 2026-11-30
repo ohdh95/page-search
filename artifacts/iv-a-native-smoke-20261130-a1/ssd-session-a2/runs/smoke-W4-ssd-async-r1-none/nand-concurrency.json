@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "reads": 7891,
+  "mean_service_concurrency_active": 3.3856881457279813,
+  "max_service_concurrency": 4,
+  "same_lun_serialization_verified": true,
+  "guest_clock_calibrated": false,
+  "origin_scope": "all issued reads in this short window"
+}

@@ -1,0 +1,14 @@
+[
+  "env",
+  "OMP_NUM_THREADS=1",
+  "OMP_DYNAMIC=FALSE",
+  "numactl",
+  "--physcpubind=0,1,2,3,4,5,6,7,8,9,10,11",
+  "--membind=0",
+  "/root/iv-a-native-20261130/page_parallel_probe",
+  "1",
+  "0",
+  "1,2,3,4",
+  "512",
+  "/root/iv-a-native-20261130/lun-probe-a1/probe"
+]

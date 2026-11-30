@@ -1,4 +1,21 @@
-# Validation — parallel helpers, 2026-11-30
+# Validation — native controller and device smoke, 2026-11-30
+
+The new `build-native` passed all 12 CTest cases (ten regression cases plus two
+native-controller/probe cases). Subsequent controller-only fixes passed focused
+tests, including both SSD affinity CLI modes and exclusion of trace latency from
+three-run statistics. The search loop/readers and historical measured builds are unchanged.
+
+Actual BIGANN360M BNF, W4/L300/K10/sigma1/T1 smoke passed: six CMM-H modes and two
+SSD modes, 32 queries each. All result IDs/distances, logical work/digests, sampled
+processing order and Recall@10 (99.6875%) agree, including across backends.
+CMM-H retained backing/address/generation/PFN samples match across H0/H1/H4.
+Parallel NAND peak concurrency is 4; the physically selected same-LUN probe is 1.
+All VMs were cleanly closed. No full 10k × three-repeat performance rerun was made.
+
+See [raw/processed evidence and limitations](../artifacts/iv-a-native-smoke-20261130-a1/RESULT.md)
+and [execution procedure](IV-A_NATIVE_CONTROLLER.md). Earlier validation records follow.
+
+## Historical parallel-helper implementation — 2026-11-30
 
 Scope: host-RAM implementation tests only; no new VM/device performance experiment.
 The existing measured binary, raw data and `result.md` were preserved.

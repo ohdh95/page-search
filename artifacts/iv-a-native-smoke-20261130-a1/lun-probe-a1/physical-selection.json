@@ -1,0 +1,62 @@
+{
+  "independent": [
+    {
+      "file_page": 144,
+      "gpa": 194508664832,
+      "lpn": 11246059,
+      "channel_id": 0,
+      "lun_id": 0
+    },
+    {
+      "file_page": 31,
+      "gpa": 194512396288,
+      "lpn": 11246970,
+      "channel_id": 0,
+      "lun_id": 1
+    },
+    {
+      "file_page": 56,
+      "gpa": 194512236544,
+      "lpn": 11246931,
+      "channel_id": 0,
+      "lun_id": 2
+    },
+    {
+      "file_page": 68,
+      "gpa": 194520510464,
+      "lpn": 11248951,
+      "channel_id": 0,
+      "lun_id": 3
+    }
+  ],
+  "same": [
+    {
+      "file_page": 144,
+      "gpa": 194508664832,
+      "lpn": 11246059,
+      "channel_id": 0,
+      "lun_id": 0
+    },
+    {
+      "file_page": 164,
+      "gpa": 194533453824,
+      "lpn": 11252111,
+      "channel_id": 0,
+      "lun_id": 0
+    },
+    {
+      "file_page": 190,
+      "gpa": 194530807808,
+      "lpn": 11251465,
+      "channel_id": 0,
+      "lun_id": 0
+    },
+    {
+      "file_page": 209,
+      "gpa": 194536980480,
+      "lpn": 11252972,
+      "channel_id": 0,
+      "lun_id": 0
+    }
+  ]
+}

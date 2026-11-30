@@ -1,0 +1,9 @@
+{
+  "device": "/dev/nvme0",
+  "model": "FEMU CXL-SSD Controller",
+  "opcode": 239,
+  "cdw10": 3,
+  "completion": 0,
+  "action": "restore-compiled-normal-delays",
+  "numeric_live_readback": false
+}

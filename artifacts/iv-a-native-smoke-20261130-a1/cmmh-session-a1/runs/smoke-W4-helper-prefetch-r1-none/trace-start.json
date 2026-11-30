@@ -1,0 +1,12 @@
+{
+  "schema": "ispass-trace-control-v1",
+  "enabled": true,
+  "epoch": 3,
+  "capacity": 2000000,
+  "attempted": 0,
+  "dropped": 0,
+  "clock_errors": 0,
+  "clock_domain": "host",
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "query_mapping": "not-collected"
+}

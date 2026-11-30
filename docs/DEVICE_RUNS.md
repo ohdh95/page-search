@@ -1,10 +1,16 @@
 # IV-A device execution
 
-This repository supplies the ANNS implementations, E0 microbench, correctness tests,
-measurement gates, counter client, matrix runner and analyzers. It does not launch or
-modify a VM. Historical H0/H1/SSD runs are published in [result.md](../result.md).
-The new `parallel-load`/`parallel-prefetch` device runs have **not** been executed.
-Their current W4 plan and measurement definitions are in [IV-A_PARALLEL_HELPERS.md](IV-A_PARALLEL_HELPERS.md).
+Use [the native controller](IV-A_NATIVE_CONTROLLER.md) for the preserved Cylon+ V2
+and FEMU SSD builds: it supports their real counter interfaces, retained sessions,
+H0/H1/HW placement verification, physical-LUN probes and separate performance/trace
+plans. Actual 32-query smoke tests passed for six CMM-H modes and both SSD modes;
+see [the separate validation cohort](../artifacts/iv-a-native-smoke-20261130-a1/RESULT.md).
+Full 10k performance measurements for the new modes have not been run.
+Historical H0/H1/SSD performance remains in [result.md](../result.md).
+
+The general hook-based tools below remain available for compatible cumulative-counter
+firmware. They do not boot VMs. An optional, dated research-host smoke bootstrap is
+documented separately in the native guide; it is not a general launcher.
 
 ## Boundary and environment
 

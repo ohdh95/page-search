@@ -1,0 +1,241 @@
+{
+  "raw_root": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1",
+  "files": {
+    "ssd-session-a2/guest-process.log": {
+      "bytes": 6697,
+      "sha256": "a15bea80a57f1243cd96429b74ae32fe75b11ff95909d582cd102273da50a19c"
+    },
+    "ssd-session-a2/runtime-launch.json": {
+      "bytes": 4401,
+      "sha256": "4c20f487b68d0919d1ba6b9ec4a558568bb06ea9d9d468ea89acc978100cd1b0"
+    },
+    "ssd-session-a2/plan.tsv": {
+      "bytes": 100,
+      "sha256": "47e2329652fdbe09dcd8ceb4bbd352cab7c8d0343fb042cce0f0285991e048ef"
+    },
+    "ssd-session-a2/device-provenance.json": {
+      "bytes": 939,
+      "sha256": "7268444150d6e087ffc654c087e34b7566a547bb7830b1409133f390eef00f63"
+    },
+    "ssd-session-a2/external-dependencies.json": {
+      "bytes": 1328,
+      "sha256": "f5624dd9d90d76b07d141faaf0e895da6f9a54ee0408a4d378871e7608f74c96"
+    },
+    "ssd-session-a2/manifest.json": {
+      "bytes": 4229,
+      "sha256": "459cffe4e9bc1eda0d65fb6c7dfc61d0ebbf0ee3cf8fd7613f660800677f70bd"
+    },
+    "ssd-session-a2/runtime-pinning.json": {
+      "bytes": 4760,
+      "sha256": "7946f4fddb0fac8e666510cacccc2cc158decd62474fe3090fc5d45f3ba17dd2"
+    },
+    "ssd-session-a2/guest-inputs.json": {
+      "bytes": 185,
+      "sha256": "b7184758eb12b06161010cbbdfe0ea696e6da5b403a1563434ef6bc884b02413"
+    },
+    "ssd-session-a2/application-binary.json": {
+      "bytes": 135,
+      "sha256": "e6e725cc0d45742c206c2dbd57ae80c1a9d41ea9764f80761623c1ac55332a78"
+    },
+    "ssd-session-a2/input-provenance.json": {
+      "bytes": 5236,
+      "sha256": "48994aa4e4183554deda919991a1a764bb50b57f6ead3d04a9acb3cd3d2de13d"
+    },
+    "ssd-session-a2/command.json": {
+      "bytes": 1135,
+      "sha256": "ee27da04a6e16c09038fdc51c1a8122df3bc1b658444ec3af11655b1d8d13b2a"
+    },
+    "ssd-session-a2/controller-source-sha256.json": {
+      "bytes": 2164,
+      "sha256": "889f5302570c6831545b60e5029402edc11a12d6cecfeb141474d5bf612339b0"
+    },
+    "ssd-session-a2/status.json": {
+      "bytes": 181,
+      "sha256": "465288dd852de093b88dad62133dac1084ed44b44335bb2afa0e9ee1c17f65cf"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/plan.json": {
+      "bytes": 210,
+      "sha256": "720c540ca60c5624ba239682a56ec7e8f855e1f7736f2081869334f87aa12454"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/nand-concurrency.json": {
+      "bytes": 266,
+      "sha256": "89142236a17828fa6b00a18c4c91bcce5c746d7fe72f46dd75e717c9a344daee"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/counter-zero.json": {
+      "bytes": 533,
+      "sha256": "2ce99776ade1c81f1df7c3a5ba2179318385a31a3b497e176054fdf5a7803311"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/run_metadata.json": {
+      "bytes": 2416,
+      "sha256": "a525a0f1f5b966602cf4734b282881c8ad858a181d1a8e62965636a424e99de6"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/native-counter-raw.json": {
+      "bytes": 539,
+      "sha256": "e75a23601259a80e22b21cc4894c9f8d6393e8e21c042f1c60e480503fffbe90"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/summary.json": {
+      "bytes": 1348365,
+      "sha256": "fe68c812c29fc7bd6e28c1046ef36fbe325adbf1fb018b3df788d540cafa60de"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/host-cpu-delta.json": {
+      "bytes": 11990,
+      "sha256": "ea48048f62027381126c60068ef44306e136bdf9c9ab081c935643d8efe9d79c"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/nand-window.json": {
+      "bytes": 606,
+      "sha256": "7660da2c51f4e8619cdbee6ffddb1002d825018f80424bbb25c57b201900ab2c"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/discard-before-cold.json": {
+      "bytes": 539,
+      "sha256": "6dd92ee4917b9781c73c2366c3883e642ca50c692395c11c5b2de706868d76c2"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/run_queries.csv": {
+      "bytes": 5312,
+      "sha256": "57e5d4cfe0d9a8fd2bcce34ba4c1f583f94d1909d085f8a400e9effa831609b0"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/run_trace.csv": {
+      "bytes": 9958318,
+      "sha256": "5c6f826ecf0c3bd0f7db8c8ac33a6466ae009a8175cd7d882f05bf0fb4b08d12"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/host-cpu-before.json": {
+      "bytes": 8227,
+      "sha256": "cf14ef5c551b0c1df55f26fe7094cc47670cf878ab13fe09f33dfee2b1bcef29"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/trace-start.json": {
+      "bytes": 529,
+      "sha256": "bb6b8c48120c23a52529cbcbb6235ec25d4cc303b0f4b1eaf306d90233a95a6b"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/device-configuration.json": {
+      "bytes": 1215,
+      "sha256": "33c7b5288ccda8a407aa1f5dec2566473e171777695346a87eac41f936d227b4"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "0c1518af9fb5e387ffc8b308c95378e891ed3b2a68ebb4d748d1a5fb88f4de8f"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/trace-stop.json": {
+      "bytes": 539,
+      "sha256": "e75a23601259a80e22b21cc4894c9f8d6393e8e21c042f1c60e480503fffbe90"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/host-cpu-after.json": {
+      "bytes": 8227,
+      "sha256": "7df26cc0be3ef2cce6c8f49fd0ef4c8e728476047ab3d0c875857e1f9d7259fe"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "48dda80b94aeb4b4cddf336ed4fb7105bf721a68daeb0cf8b541389313ded0b5"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/placement.json": {
+      "bytes": 13853,
+      "sha256": "7189a32f6586f269efc2ce9f447f174bae7aca6373bdf91d3e007a4a38d83b8d"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-async-r1-none/device-trace.csv": {
+      "bytes": 673806,
+      "sha256": "4e57b5ad956a52209fc300433913e522bac23fc63e7c11357b309ab796077be1"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/plan.json": {
+      "bytes": 208,
+      "sha256": "80b61e48f78fa8a17de4e4b0d820b660728a2ece39bbd38eec45ed43335e5a8a"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/nand-concurrency.json": {
+      "bytes": 266,
+      "sha256": "54000d576fc3bee5a493bd56d5d6f3ada95fe928a3fa3526c53019f7442485a7"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/counter-zero.json": {
+      "bytes": 530,
+      "sha256": "92953f6baf5d9129fe526d3b73b40277eae8098f8f5d4f60306feeacfe324882"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/run_dists_float.bin": {
+      "bytes": 1288,
+      "sha256": "4298b1fe12729e93134461fe93f64af9078ec76062a23620f7f6a38f782c4c5c"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/run_metadata.json": {
+      "bytes": 2416,
+      "sha256": "bf2e222058290f5d5207bd193e4e6ba3b397fbec8870df65f6b237c7c7607f35"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/native-counter-raw.json": {
+      "bytes": 539,
+      "sha256": "e75a23601259a80e22b21cc4894c9f8d6393e8e21c042f1c60e480503fffbe90"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/summary.json": {
+      "bytes": 1348081,
+      "sha256": "b57dd24b36430bb9862d20a56f6df267bc2e2660bb04ff643a070f79b19daa2f"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/host-cpu-delta.json": {
+      "bytes": 11993,
+      "sha256": "a21cc43ddf7c911793d18001ba7844df4d1a38e2b8c21a4e7019da0e27bd66d7"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/nand-window.json": {
+      "bytes": 605,
+      "sha256": "207aa497bd4a256d34fa0286ea23d95a7307b8cf108db6f7fe4acc000b5047cd"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/discard-before-cold.json": {
+      "bytes": 530,
+      "sha256": "bc0b7200785f74c59f800a712a541303839023b73587f219d075e3c0ee8277fb"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/run_queries.csv": {
+      "bytes": 5357,
+      "sha256": "05dbde94af8fcbf2f6361b4c8b30f0a6026d75e1f1a6bd7783430d9823eeca5c"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/run_idx_uint32.bin": {
+      "bytes": 1288,
+      "sha256": "79671c740eea23130f5130a330d635eab87afe5cc50cff487f8b46e1b85eebde"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/run_trace.csv": {
+      "bytes": 9958318,
+      "sha256": "9a392cda4aad103870619d98a47712dc116bec28fa56372e27ca184afbcdafe6"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/host-cpu-before.json": {
+      "bytes": 8219,
+      "sha256": "3fbe59ed898c09e7c4bbab2c38d4e544c852f6241e14277111e67ee7afe719da"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/trace-start.json": {
+      "bytes": 529,
+      "sha256": "bb6b8c48120c23a52529cbcbb6235ec25d4cc303b0f4b1eaf306d90233a95a6b"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/device-configuration.json": {
+      "bytes": 1206,
+      "sha256": "60a1f1e7c05813b9f194e2f30bd78de93f2a310f262202e00f17a2d0bfcbf49b"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "0c1518af9fb5e387ffc8b308c95378e891ed3b2a68ebb4d748d1a5fb88f4de8f"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/trace-stop.json": {
+      "bytes": 539,
+      "sha256": "e75a23601259a80e22b21cc4894c9f8d6393e8e21c042f1c60e480503fffbe90"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/ready-gate.json": {
+      "bytes": 17,
+      "sha256": "d8c04533e172ec38f0ffa01a7ef9547c8b1ce1cd9900b0d70199febd15b94712"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/host-cpu-after.json": {
+      "bytes": 8219,
+      "sha256": "bba7855a85a58d131f1dafed76bbcb321920e2294a176b882f6a14d95e28182a"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/measured-gate.json": {
+      "bytes": 69,
+      "sha256": "b3bbb14537dc9722ab218f43d94ff472f04bfd5479a1aa675d7498aee3042f6b"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/placement.json": {
+      "bytes": 13852,
+      "sha256": "05fd3afc7cb8298f1e0425584e7f45ce9d59df00063d6adbbf14eb154b1f8320"
+    },
+    "ssd-session-a2/runs/smoke-W4-ssd-sync-r1-none/device-trace.csv": {
+      "bytes": 673806,
+      "sha256": "8e09d0e76d99e782731faacb4ff07abc73d7a2556a0868dc3b36f3782a39dfd0"
+    }
+  }
+}

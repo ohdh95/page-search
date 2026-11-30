@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/ohdh95/graduate_work/page-search/scripts/research_host/pin_vm.py", line 150, in <module>
+    pin(args.runtime)
+  File "/home/ohdh95/graduate_work/page-search/scripts/research_host/pin_vm.py", line 65, in pin
+    manifest = scope()
+  File "/home/ohdh95/graduate_work/page-search/scripts/research_host/pin_vm.py", line 32, in scope
+    data = regular(SCOPE)
+  File "/home/ohdh95/graduate_work/page-search/scripts/research_host/pin_vm.py", line 26, in regular
+    assert path.resolve() == path and not path.is_symlink()
+AttributeError: 'NoneType' object has no attribute 'resolve'

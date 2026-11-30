@@ -1,0 +1,9 @@
+backend,cell,phase,query_first,trace_count,overlap_fraction,max_active_loads,meaning
+cmmh,smoke-W4-late-prepare-r1-none,smoke,0,16,0.0,1,load-call wall time vs remaining (includes stalls)
+cmmh,smoke-W4-sync-load-r1-none,smoke,0,16,0.0,1,load-call wall time vs remaining (includes stalls)
+cmmh,smoke-W4-helper-prefetch-r1-none,smoke,0,16,0.592028523412439,1,load-call wall time vs remaining (includes stalls)
+cmmh,smoke-W4-parallel-load-r1-none,smoke,0,16,0.0,4,load-call wall time vs remaining (includes stalls)
+cmmh,smoke-W4-parallel-prefetch-r1-none,smoke,0,16,0.9934742827046339,4,load-call wall time vs remaining (includes stalls)
+cmmh,smoke-W4-helper-immediate-wait-r1-none,smoke,0,16,0.0,1,load-call wall time vs remaining (includes stalls)
+ssd,smoke-W4-ssd-sync-r1-none,smoke,0,16,,,N/A; guest load intervals do not measure SSD I/O
+ssd,smoke-W4-ssd-async-r1-none,smoke,0,16,,,N/A; guest load intervals do not measure SSD I/O

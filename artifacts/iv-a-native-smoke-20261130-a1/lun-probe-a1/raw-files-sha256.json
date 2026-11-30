@@ -1,0 +1,277 @@
+{
+  "raw_root": "/home/ohdh95/graduate_work/results/raw/IV-A-PageSearch/iv-a-native-smoke-20261130-a1",
+  "files": {
+    "lun-probe-a1/plan.json": {
+      "bytes": 2602,
+      "sha256": "c411de535f89094347ab0877af0090ea91b013dbbbfa2305a87a63ac034a40c8"
+    },
+    "lun-probe-a1/guest-process.log": {
+      "bytes": 943,
+      "sha256": "b918b20a75b850da7ed1449e102a6e3c3073d485aba7018fa624250793ef4794"
+    },
+    "lun-probe-a1/runtime-launch.json": {
+      "bytes": 4794,
+      "sha256": "ff10a7eaae87406479bdc2aadb9f138d9affb560e75861412794b45b75a8cf86"
+    },
+    "lun-probe-a1/device-provenance.json": {
+      "bytes": 924,
+      "sha256": "99940cbf9b6f559d6664ee1795442a9b572505cde0e878ab75ce610580f4132b"
+    },
+    "lun-probe-a1/external-dependencies.json": {
+      "bytes": 1328,
+      "sha256": "f5624dd9d90d76b07d141faaf0e895da6f9a54ee0408a4d378871e7608f74c96"
+    },
+    "lun-probe-a1/physical-selection.json": {
+      "bytes": 1063,
+      "sha256": "05e3b02cc734c72c1b930fe79f395e66be7f4c63af22dec0af1a28cd65c596b5"
+    },
+    "lun-probe-a1/fast-staging.json": {
+      "bytes": 193,
+      "sha256": "4cd40e7f5649677376aba5848a02cc34cabc977d801361f834c76fbe5e2b8580"
+    },
+    "lun-probe-a1/runtime-pinning.json": {
+      "bytes": 2262,
+      "sha256": "5b379666a758cda6b69e81e585e8e831beade90e72664351a88258bf80dd3c15"
+    },
+    "lun-probe-a1/probe-binary.json": {
+      "bytes": 143,
+      "sha256": "5a1baba6152b262e6d638337f6313d282a8e8d6437d34346dcbe66dcba8c7a8a"
+    },
+    "lun-probe-a1/command.json": {
+      "bytes": 272,
+      "sha256": "99b85e07f49fd0e947cffe60658dad432f4274f9230791fff5cbd5cb42d76a68"
+    },
+    "lun-probe-a1/controller-source-sha256.json": {
+      "bytes": 2164,
+      "sha256": "570fa78436736bb83ac7b3063e171de9e69de4292ae524a1090c0565012e28d6"
+    },
+    "lun-probe-a1/status.json": {
+      "bytes": 192,
+      "sha256": "d04c004cfee6321933f7958c3cb76403721684e26a503f775c980378dc527a4a"
+    },
+    "lun-probe-a1/map/nand-concurrency.json": {
+      "bytes": 1127,
+      "sha256": "afad132fed679aa9929dcf9177462ab20ee2403e4b386ae6659189856f4d88ab"
+    },
+    "lun-probe-a1/map/native-counter-raw.txt": {
+      "bytes": 733,
+      "sha256": "fefa24d4dd28f2d083942da5bd24a26063a5d6bd358cebe76cef91f47b9a2267"
+    },
+    "lun-probe-a1/map/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "c4313ee0232ed91677a7d3991992afb4323407659e3434250664904e59eb2bd1"
+    },
+    "lun-probe-a1/map/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "9b128f42369aae18d24ab97d7bc9af072bbb3278195811feb76c41620f2c9d6f"
+    },
+    "lun-probe-a1/map/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "lun-probe-a1/map/discard-before-cold.txt": {
+      "bytes": 725,
+      "sha256": "23ca14abf2f86587bb9f6981a3dce4d4539088e2f4cf29e5c8698ccb1ad8c8a9"
+    },
+    "lun-probe-a1/map/native-counter-raw.json": {
+      "bytes": 733,
+      "sha256": "d7434a48baa05b339b20345b95084f82f7b7695d2533ab4d6e48311cbc313b56"
+    },
+    "lun-probe-a1/map/nand-window.json": {
+      "bytes": 570,
+      "sha256": "924d82122f6040760d90f5a6914145698db1a4965b648c3d2da483cbd19c6f20"
+    },
+    "lun-probe-a1/map/discard-before-cold.json": {
+      "bytes": 725,
+      "sha256": "adb8205c29ff3a3333b3df14b4d2948df8bee67c83bab30383cf11a227276b43"
+    },
+    "lun-probe-a1/map/trace-start.json": {
+      "bytes": 249,
+      "sha256": "850f00a278039adce0c30ff572dc11f41212b55694914bc3dbd1f5a89e439ddb"
+    },
+    "lun-probe-a1/map/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "lun-probe-a1/map/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "lun-probe-a1/map/trace-stop.json": {
+      "bytes": 253,
+      "sha256": "cc8de630de27701d968dd72c9c88038f8d71f863e40f5065566f3f401f003afe"
+    },
+    "lun-probe-a1/map/trace.csv": {
+      "bytes": 82,
+      "sha256": "7598cdf8682e19bb595fe4748c2aa66f65ef360df8dbf37094dbe7227253e500"
+    },
+    "lun-probe-a1/map/placement.json": {
+      "bytes": 60940,
+      "sha256": "766e55e5e5f4de376ff7e20ad5f9f331e8aa9c644457e9f8073ea8a255b8c86d"
+    },
+    "lun-probe-a1/map/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "lun-probe-a1/map/device-trace.csv": {
+      "bytes": 2305097,
+      "sha256": "88e061008aacc7b2ac6a161f782c182426c15775d950e452e5bc6b357c387888"
+    },
+    "lun-probe-a1/map/queries.csv": {
+      "bytes": 622,
+      "sha256": "1e31035cac73d904c0bf676f763736048bec659c49c0c3f44420f335b95616e3"
+    },
+    "lun-probe-a1/independent/nand-concurrency.json": {
+      "bytes": 1171,
+      "sha256": "a66d50a24e6c3d1e54f91d809b85dd76dfe5d218ec934e3b0ab319973edd0d4a"
+    },
+    "lun-probe-a1/independent/native-counter-raw.txt": {
+      "bytes": 719,
+      "sha256": "65ec0370e7ad329f6efc469ff5b310ff07f90e405a05f519484b82496107ac90"
+    },
+    "lun-probe-a1/independent/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "5910be9f202169a56c8ee5cc5bb38664c223615dc1538d3124ab137648a1dfd7"
+    },
+    "lun-probe-a1/independent/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "8908d597d2ba36f77bee09c46c53388953001e917e6d43894daf5183245824e4"
+    },
+    "lun-probe-a1/independent/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "lun-probe-a1/independent/discard-before-cold.txt": {
+      "bytes": 716,
+      "sha256": "1b407ce3a4a235bd8abcf43aef6d5b61978bc8d6a57ceec11920810788be177c"
+    },
+    "lun-probe-a1/independent/native-counter-raw.json": {
+      "bytes": 721,
+      "sha256": "8c3bb2f208b8db48b97c4216e0ab86219421b37702d89e2ee0a74aedc5649d46"
+    },
+    "lun-probe-a1/independent/nand-window.json": {
+      "bytes": 572,
+      "sha256": "26be55352acaa7af4e72ed6705643745ec4b6e2217604255dd7d24a73cfb36ea"
+    },
+    "lun-probe-a1/independent/discard-before-cold.json": {
+      "bytes": 718,
+      "sha256": "ece221f65c04f98efa9d2837f340d637fc1cfb2a79238b5ff24348fffffebbcb"
+    },
+    "lun-probe-a1/independent/load-concurrency.json": {
+      "bytes": 118,
+      "sha256": "d2cedb234d65f45e2a752a6bac215ad8b0e31dddb3c0eb2d90ac9f437e2e20c1"
+    },
+    "lun-probe-a1/independent/trace-start.json": {
+      "bytes": 249,
+      "sha256": "a651efcb922f303d2bf3dec6372fbd68a3a9ba070a3fa01b8b7314e98b012d8a"
+    },
+    "lun-probe-a1/independent/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "lun-probe-a1/independent/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "lun-probe-a1/independent/trace-stop.json": {
+      "bytes": 251,
+      "sha256": "306e0a60bc52a66648cff1963852dff67c086950168733c5a84aef871ea8122b"
+    },
+    "lun-probe-a1/independent/trace.csv": {
+      "bytes": 684,
+      "sha256": "cdcc03caaa12f79527530957cc6a86fcaeeb86aab26a6b0437e09734d6961860"
+    },
+    "lun-probe-a1/independent/placement.json": {
+      "bytes": 60940,
+      "sha256": "766e55e5e5f4de376ff7e20ad5f9f331e8aa9c644457e9f8073ea8a255b8c86d"
+    },
+    "lun-probe-a1/independent/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "lun-probe-a1/independent/device-trace.csv": {
+      "bytes": 18559,
+      "sha256": "a9af2e328e27f4f36bfe4f96648556cd1fbc93deb935c33ba78133b4fce48617"
+    },
+    "lun-probe-a1/independent/queries.csv": {
+      "bytes": 647,
+      "sha256": "1a3c8b09db3d1bf30e93586ca8e07751f5bac703b47cf80e0d8bc66fda21fb1f"
+    },
+    "lun-probe-a1/same/nand-concurrency.json": {
+      "bytes": 1144,
+      "sha256": "17ba46995c24181021eeab368476e94d5e1c2d888b0c6425b3716a0f5d1aed96"
+    },
+    "lun-probe-a1/same/native-counter-raw.txt": {
+      "bytes": 719,
+      "sha256": "8654a4ca3f8650587d11cfc4e2c75027dc930da695144e466892da583f8f92cf"
+    },
+    "lun-probe-a1/same/counter-zero.json": {
+      "bytes": 716,
+      "sha256": "360263a380ab5a197a2172a6b1a8410a9958ab7290c9ae349ac966eab2165afa"
+    },
+    "lun-probe-a1/same/counter-zero.txt": {
+      "bytes": 714,
+      "sha256": "1d00cb17e1238cf616769d0bddda16c0ac1d72e1e904ce3fea83e14d6b8ab6d6"
+    },
+    "lun-probe-a1/same/normal-timing-control.json": {
+      "bytes": 197,
+      "sha256": "ed429ca4a6555e0dcdd00f3e0caf68aa1e4f76c694ec46aae2c757248c0177bc"
+    },
+    "lun-probe-a1/same/discard-before-cold.txt": {
+      "bytes": 714,
+      "sha256": "13f95a854f9317be9be3ce4b4dc4d449cee9483836f45fc2fd7b1af4dc7f97c9"
+    },
+    "lun-probe-a1/same/native-counter-raw.json": {
+      "bytes": 721,
+      "sha256": "31398157676179985fe1899609c503edd49eccdacc31fa4ebf89e666fdfa613b"
+    },
+    "lun-probe-a1/same/nand-window.json": {
+      "bytes": 565,
+      "sha256": "678b229ce609d1e259528c3cdeaecab4979904a9a39fa73b5900dc5a3ceae281"
+    },
+    "lun-probe-a1/same/discard-before-cold.json": {
+      "bytes": 716,
+      "sha256": "053c89465b4f77dc247fa8b4d95f63b4b8006c4eb9fff8ebcfbce27e03da3643"
+    },
+    "lun-probe-a1/same/load-concurrency.json": {
+      "bytes": 119,
+      "sha256": "b340130b82544fc5e504ed9cf7b249fa7a77e48f320acc57234458b5c4abaf50"
+    },
+    "lun-probe-a1/same/trace-start.json": {
+      "bytes": 249,
+      "sha256": "12f745f0e24fc6e7955efb2911fc48135a2efbcd9071e42422e39a8c020f4a51"
+    },
+    "lun-probe-a1/same/device-configuration.json": {
+      "bytes": 955,
+      "sha256": "6255a2c38a2280b1adab2742854a8945031cde07f79f87923d8d201b0addeac3"
+    },
+    "lun-probe-a1/same/query-cpus-fast.json": {
+      "bytes": 3734,
+      "sha256": "4e55d2be524ac8c15e3fd095dc2e0d5e6d0258fcdf80caec365d2c8a0c7fc108"
+    },
+    "lun-probe-a1/same/trace-stop.json": {
+      "bytes": 251,
+      "sha256": "35b7186f5d2bbc00228875252c0617c26159c7752d8cfea8e1c54c14ed3e14a8"
+    },
+    "lun-probe-a1/same/trace.csv": {
+      "bytes": 690,
+      "sha256": "2f8f85ca6015a54e57c791587ec43a79b1a7af243f8696c51bc311b91c6b2ff3"
+    },
+    "lun-probe-a1/same/placement.json": {
+      "bytes": 60940,
+      "sha256": "8850f62d67ead8596c27846d6b0248447ce744aae9db9db6d6c43d5ebba85ef0"
+    },
+    "lun-probe-a1/same/cold-control.txt": {
+      "bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    "lun-probe-a1/same/device-trace.csv": {
+      "bytes": 18559,
+      "sha256": "24b36033496fc1af832d743f032148eeaa6b7e3f8f94f12bc38b70f2c2bc7ea4"
+    },
+    "lun-probe-a1/same/queries.csv": {
+      "bytes": 648,
+      "sha256": "3b1082a288b89274200b9d9773067a3d08efc1c7e858bfa2c8de5b8489ba2839"
+    }
+  }
+}

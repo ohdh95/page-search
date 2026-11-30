@@ -1,0 +1,12 @@
+{
+  "label": "smoke-W4-ssd-sync-r1-none",
+  "phase": "smoke",
+  "mode": "ssd-sync",
+  "W": 4,
+  "L": 300,
+  "queries": 32,
+  "repetition": 1,
+  "trace_first": 0,
+  "trace_count": 16,
+  "device_trace": true
+}

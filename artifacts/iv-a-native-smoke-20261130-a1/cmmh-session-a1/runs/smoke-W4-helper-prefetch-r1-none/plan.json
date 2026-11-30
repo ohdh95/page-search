@@ -1,0 +1,12 @@
+{
+  "label": "smoke-W4-helper-prefetch-r1-none",
+  "phase": "smoke",
+  "mode": "helper-prefetch",
+  "W": 4,
+  "L": 300,
+  "queries": 32,
+  "repetition": 1,
+  "trace_first": 0,
+  "trace_count": 16,
+  "device_trace": true
+}

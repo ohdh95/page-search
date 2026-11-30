@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 
+MODES=['ssd-sync','ssd-async','sync-load','helper-prefetch','parallel-load','parallel-prefetch','helper-immediate-wait','late-load','late-prepare']
+
 
 def distinct_physical_cores(rows):
     if any(type(r.get(k)) is not int or r[k]<0 for r in rows for k in ['vcpu','host_cpu']):
@@ -22,13 +24,14 @@ def distinct_physical_cores(rows):
         raise ValueError('search/helpers share a vCPU, host CPU, or SMT physical core')
 
 
-def guest(pid,mode,main_cpu,helper_cpus,width):
+def guest(pid,mode,main_cpu,helper_cpus,width,expected_comm='page_search'):
+    if mode not in MODES:raise ValueError('unsupported page mode')
     if not 1<=width<=128:raise ValueError('invalid beam width')
     expected=width if mode in ['parallel-load','parallel-prefetch'] else int(mode in ['helper-prefetch','helper-immediate-wait'])
     if len(helper_cpus)!=expected or len(set([main_cpu,*helper_cpus]))!=expected+1:
         raise ValueError('incorrect/disjoint helper CPU configuration')
     root=Path('/proc')/str(pid)
-    if (root/'comm').read_text().strip()!='page_search':raise ValueError('not the Page Search process')
+    if (root/'comm').read_text().strip()!=expected_comm:raise ValueError('not the expected process')
     if os.sched_getaffinity(pid)!={main_cpu}:raise ValueError('search thread not pinned')
     tasks={int(t.name):(t/'comm').read_text().strip() for t in (root/'task').iterdir()}
     names=[f'ps-read-{i}' for i in range(expected)] if mode.startswith('parallel-') else ['ps-prefetch'] if expected else []
@@ -71,12 +74,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('domain',choices=['guest','host'])
     p.add_argument('--pid',type=int,required=True);p.add_argument('--main-cpu',type=int,required=True)
     p.add_argument('--helper-cpus',default='');p.add_argument('--width',type=int,default=4)
-    p.add_argument('--mode',choices=['sync-load','helper-prefetch','parallel-load','parallel-prefetch','helper-immediate-wait','late-load','late-prepare'])
+    p.add_argument('--mode',choices=MODES)
+    p.add_argument('--expected-comm',default='page_search')
     p.add_argument('--qmp-cpus',type=Path);p.add_argument('--reserved-host-cpus',default='');a=p.parse_args()
     helpers=[int(c) for c in a.helper_cpus.split(',') if c]
     if a.domain=='guest':
         if not a.mode:p.error('guest requires --mode')
-        result=guest(a.pid,a.mode,a.main_cpu,helpers,a.width)
+        result=guest(a.pid,a.mode,a.main_cpu,helpers,a.width,a.expected_comm)
     else:
         if not a.qmp_cpus:p.error('host requires --qmp-cpus')
         cpus=json.loads(a.qmp_cpus.read_text());cpus=cpus.get('return') if isinstance(cpus,dict) else cpus

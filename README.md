@@ -1,8 +1,13 @@
 # IV-A Page Search: sequential / parallel CMM-H preparation and SSD
 
-2026-11-30: W개의 persistent helper를 쓰는 `parallel-load`와 `parallel-prefetch`를 추가했습니다.
-호스트 기능 검증은 완료했으며, **새 두 모드의 실제 장치 재실험은 실행하지 않았습니다.**
-[구현·검증·재현 방법](docs/IV-A_PARALLEL_HELPERS.md) · [W4 12회 실행 설정](configs/iv-a-parallel-w4.example.json).
+2026-11-30: native NAND 계측·retained-session controller·실제 CPU/PFN 검증·LUN probe·보고서 생성을 추가했습니다.
+**Cylon+ 6개 모드와 FEMU SSD 2개 모드의 각 32-query smoke 검증을 완료했습니다.**
+Top-K·검색 작업량·Recall 일치, 병렬 모드 NAND 최대 동시성 4, 동일 LUN 직렬화를 확인했습니다.
+10,000-query × 3회 본 성능 재실험은 아직 실행하지 않았습니다.
+[구현·재현 방법](docs/IV-A_NATIVE_CONTROLLER.md) · [실제 장치 검증 결과](artifacts/iv-a-native-smoke-20261130-a1/RESULT.md) ·
+[CMM-H 15회 계획](configs/iv-a-cmmh-w4.example.json) · [SSD 6회 계획](configs/iv-a-ssd-w4.example.json).
+
+앞선 W-helper 구현 자체의 설명과 호스트 검증 이력은 [parallel helpers](docs/IV-A_PARALLEL_HELPERS.md)에 보존합니다.
 
 <!-- iv-a-device-results -->
 기존 H0/H1 및 SSD의 BIGANN360M BNF 장치 실험 결과는 [result.md](result.md)에 있습니다. 새 W-helper 모드의 결과와 구분해서 보존합니다.

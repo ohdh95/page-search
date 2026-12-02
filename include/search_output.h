@@ -65,6 +65,31 @@ inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t
             << ',' << e.timestamp_ns << ',' << e.page_id << ',' << e.node_id << ',' << e.batch_seq << ',' << e.vcpu << ',' << e.slot << '\n';
   }
 }
+inline void write_graph_access_stats(const std::string &stem, QueryStats *stats, size_t count) {
+  bool enabled=false, ranges=false;
+  for (size_t i=0;i<count;++i) { enabled |= stats[i].graph_access.enabled; ranges |= stats[i].graph_access.trace_ranges; }
+  if (!enabled) return;
+  auto out=output_file(stem+"_graph_access.csv");
+  out << "query_id,round_count_all,extra_rank_pq_count,extra_pages_considered,extra_candidates_eligible,extra_nodes_selected,expanded_unique_nodes,full_exact_unique_nodes,repeated_expansions,vector_read_bytes,degree_read_bytes,neighbors_read_bytes,graph_semantic_bytes,graph_line_refs,graph_unique_lines,unique_line_payload_bytes,no_reuse_line_payload_bytes,prep_touch_count,ssd_read_payload_bytes\n";
+  for (size_t i=0;i<count;++i) {
+    const auto &q=stats[i]; const auto &g=q.graph_access;
+    if (!g.enabled) throw std::logic_error("partial graph accounting is not supported");
+    out<<q.query_id<<','<<q.beam_id<<','<<g.extra_rank_pq_count<<','<<g.extra_pages_considered
+       <<','<<g.extra_candidates_eligible<<','<<g.extra_nodes_selected<<','<<g.expanded_unique
+       <<','<<g.exact_unique<<','<<g.repeated_expansions<<','<<g.vector_bytes<<','<<g.degree_bytes
+       <<','<<g.neighbors_bytes<<','<<g.semantic_bytes()<<','<<g.line_refs<<','<<g.unique_lines
+       <<','<<g.unique_lines*64<<','<<g.line_refs*64<<','<<q.page_touch_count<<','<<g.ssd_read_payload_bytes<<'\n';
+  }
+  if (!ranges) return;
+  auto trace=output_file(stem+"_graph_ranges.csv");
+  trace << "query_id,round_id,phase,role,page_id,node_id,event,graph_offset,bytes,sequence\n";
+  for (size_t i=0;i<count;++i) {
+    uint64_t sequence=0;
+    for (const auto &r:stats[i].graph_access.ranges)
+      trace<<stats[i].query_id<<','<<r.round<<','<<graph_phase_name(r.phase)<<','<<graph_role_name(r.role)
+           <<','<<r.page<<','<<r.node<<','<<graph_field_name(r.field)<<','<<r.offset<<','<<r.bytes<<','<<sequence++<<'\n';
+  }
+}
 struct RunMetadata {
   std::string backend, search_mode, layout, index_prefix, graph, queries, page_mode="legacy";
   uint64_t sector_scratch_bytes=0,last_pages_bytes=0,trace_first=0,trace_count=UINT64_MAX;
@@ -74,16 +99,27 @@ struct RunMetadata {
   int numa_node = -1, main_first_cpu = -1, helper_first_cpu = -1;
   uint64_t ssd_cache_bytes = 0, ssd_cache_metadata_bytes = 0;
   float sigma = 1, recall = 0;
+  bool graph_access_stats=false;
+  unsigned extra_k=0;
+  uint64_t record_bytes=0,nodes_per_page=0,vector_bytes=0;
   std::vector<std::string> helper_affinities;
 };
 inline void write_run_metadata(const std::string &stem, const RunMetadata &m, const QueryStats *stats, size_t count) {
   auto out = output_file(stem + "_metadata.json");
   out << std::boolalpha << "{\n"
-      << "  \"schema_version\": 1,\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
+      << "  \"schema_version\": " << (m.graph_access_stats?2:1) << ",\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
       << ",\n  \"backend\": " << json_string(m.backend) << ",\n  \"search_mode\": " << json_string(m.search_mode)
       << ",\n  \"page_pipeline\": " << m.pipeline << ",\n  \"index_layout\": " << json_string(m.layout)
       << ",\n  \"W\": " << m.width << ",\n  \"H\": " << m.helpers << ",\n  \"T\": " << m.search_threads
       << ",\n  \"L\": " << m.L << ",\n  \"K\": " << m.K << ",\n  \"use_ratio\": " << m.sigma
+      << ",\n  \"graph_access_stats\": " << m.graph_access_stats
+      << ",\n  \"extra_k\": " << m.extra_k
+      << ",\n  \"record_bytes\": " << m.record_bytes
+      << ",\n  \"nodes_per_page\": " << m.nodes_per_page
+      << ",\n  \"vector_bytes\": " << m.vector_bytes
+      << ",\n  \"cache_line_bytes\": 64"
+      << ",\n  \"graph_access_scope\": \"semantic source ranges; unique cold-query/no-reuse estimates, not physical CXL bytes; excludes initialization and host PQ traffic\""
+      << ",\n  \"extra_selection_policy\": \"beam-based, PQ distance then node ID, one budget per first target page; target selection remains node-based\""
       << ",\n  \"query_count\": " << m.query_count << ",\n  \"num_nodes_to_cache\": " << m.node_cache_size
       << ",\n  \"mem_L\": " << m.mem_L << ",\n  \"use_sq\": " << m.sq << ",\n  \"search_io_limit\": " << m.io_limit
       << ",\n  \"numa_node_requested\": " << m.numa_node << ",\n  \"numa_residency_verified\": false"

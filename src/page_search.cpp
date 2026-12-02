@@ -50,6 +50,12 @@ namespace diskann {
       float *distances, const _u64 beam_width, const _u32 io_limit,
       const bool use_reorder_data, const float use_ratio, QueryStats *stats) {
     QueryMeasurement measurement(stats);
+    const bool account = stats && stats->graph_access.enabled;
+    if (account) {
+      validate_graph_access_geometry();
+      if (mem_L || !nhood_cache.empty() || use_reorder_data)
+        throw std::invalid_argument("graph accounting requires no host node cache/mem_L/reorder");
+    }
     ThreadData<T> data = this->thread_data.pop();
     while (data.scratch.coord_scratch == nullptr) {
       this->thread_data.wait_for_push_notify();
@@ -153,7 +159,8 @@ namespace diskann {
                        dists_out);
     };
 
-    auto compute_extact_dists_and_push = [&](const char* node_buf, const unsigned id) -> float {
+    auto compute_extact_dists_and_push = [&](const char* node_buf, const unsigned id, GraphRole role, GraphPhase phase, bool graph=true) -> float {
+      if (graph) account_graph_range(stats,id,role,GraphField::Vector,0,disk_bytes_per_point,phase);
       const T *node_fp_coords = reinterpret_cast<const T *>(node_buf);
       // Native fixed records (e.g. BIGANN128 / 256B) are consumed directly
       // from CMM-H. An unaligned or non-padded vector needs only a vector-sized
@@ -166,13 +173,20 @@ namespace diskann {
       float cur_expanded_dist = dist_cmp->compare(query, node_fp_coords,
                                             (unsigned) aligned_dim);
       if (stats) ++stats->exact_distance_count;
+      if (account && graph) stats->graph_access.exact(id);
       full_retset.push_back(Neighbor(id, cur_expanded_dist, true));
       return cur_expanded_dist;
     };
 
-    auto compute_and_push_nbrs = [&](const char *node_buf, unsigned& nk) {
+    auto compute_and_push_nbrs = [&](const char *node_buf, unsigned& nk, unsigned id, GraphRole role, GraphPhase phase, bool graph=true) {
+      if (graph) account_graph_range(stats,id,role,GraphField::Degree,disk_bytes_per_point,4,phase);
       unsigned *node_nbrs = OFFSET_TO_NODE_NHOOD(node_buf);
       unsigned nnbrs = *(node_nbrs++);
+      if (account && graph) {
+        validate_graph_degree(nnbrs);
+        account_graph_range(stats,id,role,GraphField::Neighbors,disk_bytes_per_point+4,uint64_t(nnbrs)*4,phase);
+        stats->graph_access.expand(id);
+      }
       if (direct_memory && nnbrs > MAX_GRAPH_DEGREE)
         throw std::runtime_error("CMM-H node degree exceeds scratch capacity");
       // Keep the original visited-before-PQ filtering order, but write the
@@ -180,9 +194,11 @@ namespace diskann {
       unsigned *accepted = direct_memory ? filtered_neighbors.data() : node_nbrs;
       unsigned nbors_cand_size = 0;
       for (unsigned m = 0; m < nnbrs; ++m) {
-        if (visited.find(node_nbrs[m]) == visited.end()) {
-          accepted[nbors_cand_size++] = node_nbrs[m];
-          visited.insert(node_nbrs[m]);
+        const unsigned neighbor = node_nbrs[m];
+        if (account && graph && neighbor>=num_points) throw std::runtime_error("neighbor ID outside graph");
+        if (visited.find(neighbor) == visited.end()) {
+          accepted[nbors_cand_size++] = neighbor;
+          visited.insert(neighbor);
         }
       }
       if (nbors_cand_size) {
@@ -288,7 +304,10 @@ namespace diskann {
       auto finish_beam = [&] {
         SearchPhase phase(stats, &QueryStats::wait_us, "wait_start", "wait_end");
         if (direct_memory) reader->wait_beam(ctx, n_ops);
-        else reader->get_events(ctx, n_ops);
+        else {
+          reader->get_events(ctx,n_ops);
+          if (account) for (const auto &req:frontier_read_reqs) stats->graph_access.ssd_read_payload_bytes+=req.len;
+        }
       };
 
       // read nhoods of frontier ids
@@ -356,7 +375,7 @@ namespace diskann {
           const char* node_buf = sector_buf + j * max_node_len;
           if (stats) ++stats->remaining_node_count;
           logical_event(stats, 2, "remaining_exact", pid, id, j);
-          float dist = compute_extact_dists_and_push(node_buf, id);
+          float dist = compute_extact_dists_and_push(node_buf,id,GraphRole::Remaining,GraphPhase::Previous);
           vis_cand.emplace_back(dist, node_buf);
         }
         if (vis_size && vis_size != p_size) {
@@ -369,7 +388,8 @@ namespace diskann {
           logical_event(stats, 3, "extra_expand", pid,
                        gp_layout_[pid][(vis_cand[j].second - sector_buf) / max_node_len],
                        (vis_cand[j].second - sector_buf) / max_node_len);
-          compute_and_push_nbrs(vis_cand[j].second, nk);
+          const unsigned extra_id=gp_layout_[pid][(vis_cand[j].second-sector_buf)/max_node_len];
+          compute_and_push_nbrs(vis_cand[j].second,nk,extra_id,GraphRole::Extra,GraphPhase::Previous);
         }
       }
       last_io_ids.clear();
@@ -390,8 +410,8 @@ namespace diskann {
         memcpy((node_buf + disk_bytes_per_point + sizeof(unsigned)), cnhood, sizeof(unsigned)*nnr);
         if (stats) ++stats->cached_expand_count;
         search_event(stats, "cached_expand", id2page_[id], id);
-        compute_extact_dists_and_push(node_buf, id);
-        compute_and_push_nbrs(node_buf, nk);
+        compute_extact_dists_and_push(node_buf,id,GraphRole::Target,GraphPhase::Seed,false);
+        compute_and_push_nbrs(node_buf,nk,id,GraphRole::Target,GraphPhase::Seed,false);
       }
 
       } // cached-node phase
@@ -417,8 +437,8 @@ namespace diskann {
             const char *node_buf = sector_buf + j * max_node_len;
             if (stats) ++stats->seed_expand_count;
             logical_event(stats, 4, "seed_expand", pid, id, j);
-            compute_extact_dists_and_push(node_buf, id);
-            compute_and_push_nbrs(node_buf, nk);
+            compute_extact_dists_and_push(node_buf,id,GraphRole::Target,GraphPhase::Seed);
+            compute_and_push_nbrs(node_buf,nk,id,GraphRole::Target,GraphPhase::Seed);
           }
         }
       }

@@ -18,7 +18,7 @@ from iv_a_native.evidence import source_snapshot,frontier_loads
 def logical_trace(path):
     with Path(path).open() as f:
         return [(e['query_id'],e['beam_id'],e['event'],e['page_id'],e['node_id'],e['slot']) for e in csv.DictReader(f)
-                if e['event'] in ('frontier_select','remaining_exact','extra_expand','seed_expand','topk')]
+                if e['event'] in ('frontier_select','remaining_exact','extra_expand','seed_expand','topk','selective_extra_expand','beam_candidate_insert')]
 
 
 def ssd_trace(path,stop,expected,read_us):
@@ -49,7 +49,11 @@ def check_metadata(meta,cell,config):
     if config['backend']=='cmmh' and (meta['sector_scratch_bytes'] or meta['last_pages_bytes']):raise ValueError('unexpected CMM-H page buffers')
     if config['backend']=='ssd' and meta['ssd_host_cache_data_bytes']:raise ValueError('SSD host FIFO must be off')
     if meta['recall_percent'] is None:raise ValueError('ground truth missing')
-    if meta['index_layout']!=config.get('index_layout','partition') or meta['use_ratio']!=config.get('use_ratio',1.0):
+    if 'search_mode' in cell:
+        for k,v in [('search_mode',cell['search_mode']),('extra_k',cell['extra_k']),('graph_access_stats',True)]:
+            if meta.get(k)!=v:raise ValueError('selective metadata mismatch: '+k)
+    expected_ratio=cell.get('use_ratio',config.get('use_ratio',1.0))
+    if meta['index_layout']!=config.get('index_layout','partition') or abs(meta['use_ratio']-expected_ratio)>1e-7:
         raise ValueError('layout/sigma differs from session configuration')
 
 
@@ -66,7 +70,7 @@ def execute(config,cells,out,host_factory=ResearchHost):
             'import hashlib,json,struct,os,sys;paths=json.loads(sys.argv[1]);d={};'
             '\nfor k,p in paths.items():\n with open(p,"rb") as f:d[k]={"bytes":os.path.getsize(p),"header":list(struct.unpack("<II",f.read(8)))}'
             '\nprint(json.dumps(d))',json.dumps({k:config[k] for k in ['query_file','ground_truth']})]))
-        if identity['query_file']['header']!=[config.get('query_count',10000),128] or identity['ground_truth']['header'][0]!=config.get('query_count',10000) or identity['ground_truth']['header'][1]<10:
+        if identity['query_file']['header']!=[config.get('query_count',10000),config.get('dimension',128)] or identity['ground_truth']['header'][0]!=config.get('query_count',10000) or identity['ground_truth']['header'][1]<10:
             raise ValueError('query/ground truth dimensions mismatch')
         save(out/'guest-inputs.json',identity)
         binary_hash=host.remote(['sha256sum',config['guest_binary']]).decode().split()[0]
@@ -105,10 +109,19 @@ def execute(config,cells,out,host_factory=ResearchHost):
             state['phase']='saving';status();stream.send('SAVE')
             if stream.expect('SESSION_SAVED',180)['pass']!=label:raise ValueError('SESSION_SAVED label mismatch')
             stem=unit/'run'
-            for suffix in ['metadata.json','queries.csv','idx_uint32.bin','dists_float.bin']+(['trace.csv'] if cell['trace_count'] else []):
+            suffixes=['metadata.json','queries.csv','idx_uint32.bin','dists_float.bin']+(['trace.csv'] if cell['trace_count'] else [])
+            if 'search_mode' in cell:
+                suffixes+=['graph_access.csv']+(['graph_ranges.csv'] if cell['trace_count'] else [])
+            for suffix in suffixes:
                 host.fetch(f'{guest}/run_{label}_{cell["L"]}_{suffix}',Path(str(stem)+'_'+suffix))
             meta,rows=read(stem);check_metadata(meta,cell,config)
             key=(cell['W'],cell['L'],cell['queries'],cell['trace_first'],cell['trace_count'])
+            if 'search_mode' in cell:
+                # k=0 deliberately shares the Beam reference; all other
+                # algorithms/parameters are different work, not regressions.
+                algorithm=cell['search_mode']
+                if algorithm=='selective' and cell['extra_k']==0:algorithm='beam'
+                key+= (algorithm,cell['extra_k'],cell['use_ratio'])
             reference=baselines.get(key);summary=summarize(stem,compare=reference)
             if reference and cell['trace_count'] and logical_trace(str(stem)+'_trace.csv')!=logical_trace(str(reference)+'_trace.csv'):
                 raise ValueError('logical event sequence mismatch')
@@ -116,9 +129,12 @@ def execute(config,cells,out,host_factory=ResearchHost):
                 save(unit/'frontier-load-validation.json',frontier_loads(str(stem)+'_trace.csv',cell['mode'],cell['W']))
             baselines.setdefault(key,stem)
             summary.update(cell,backend=config['backend'],status='PASS',stem=str(stem.resolve()),nand=nand,
-                           layout=config.get('index_layout','partition'),use_ratio=config.get('use_ratio',1.0),
+                           layout=config.get('index_layout','partition'),use_ratio=cell.get('use_ratio',config.get('use_ratio',1.0)),
                            equivalent_reference=str(reference.resolve()) if reference else None,
                            logical_trace_equal_reference=bool(reference and cell['trace_count']))
+            if 'search_mode' in cell:
+                from analyze_selective import graph_summary
+                summary['graph_access']=graph_summary(stem,meta)
             summary['phase_mean_us']['other_us']=summary['latency_us']['mean']-sum(summary['phase_mean_us'][p] for p in PHASES)
             if config['backend']=='ssd':summary['guest_overlap_interpretation']='N/A: application load intervals do not measure SSD device I/O service'
             if cell['device_trace']:

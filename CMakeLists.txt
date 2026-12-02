@@ -219,3 +219,15 @@ if(BUILD_TESTING)
     ${CMAKE_BINARY_DIR} ${CMAKE_BINARY_DIR}/iv-a-session-validation)
   set_tests_properties(iv_a_retained_backing PROPERTIES TIMEOUT 300)
 endif()
+
+# Selective Page Search: dependency-free policy and full host-RAM fixtures.
+if(BUILD_TESTING)
+  add_executable(selective_policy_unit tests/selective_policy_unit.cpp)
+  target_include_directories(selective_policy_unit PRIVATE ${PROJECT_SOURCE_DIR}/include)
+  target_compile_options(selective_policy_unit PRIVATE -UNDEBUG)
+  add_test(NAME selective_policy_unit COMMAND selective_policy_unit)
+  add_test(NAME selective_search_correctness COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/run_selective_tests.py
+           --build ${CMAKE_BINARY_DIR} --output ${CMAKE_BINARY_DIR}/selective-validation)
+  set_tests_properties(selective_search_correctness PROPERTIES TIMEOUT 600 ENVIRONMENT "OMP_DYNAMIC=FALSE;OMP_NUM_THREADS=1;MKL_NUM_THREADS=1")
+  add_test(NAME selective_analysis_unit COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_selective_analysis.py)
+endif()

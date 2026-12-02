@@ -20,6 +20,7 @@
 #include "windows_customizations.h"
 #include "index.h"
 #include "pq_flash_index_utils.h"
+#include "selective_page_state.h"
 
 #define MAX_GRAPH_DEGREE 512
 #define MAX_N_CMPS 16384
@@ -86,6 +87,25 @@ namespace diskann {
 
     // Configure once before concurrent searches. Layout and search mode are independent.
     void set_page_pipeline(bool enabled) { page_pipeline_ = enabled; }
+    // Configure after load; never mutate this during concurrent queries.
+    void validate_graph_access_geometry() const {
+      if (metric != diskann::Metric::L2 || use_sq_ || use_disk_index_pq ||
+          !num_points || num_points > UINT32_MAX || !max_node_len || !nnodes_per_sector ||
+          nnodes_per_sector > SECTOR_LEN/max_node_len ||
+          disk_bytes_per_point != data_dim*sizeof(T) ||
+          disk_bytes_per_point > max_node_len || max_node_len-disk_bytes_per_point < 4 ||
+          max_degree > MAX_GRAPH_DEGREE || max_degree > (max_node_len-disk_bytes_per_point-4)/4)
+        throw std::invalid_argument("selective/graph accounting requires valid L2 raw-vector record geometry");
+    }
+    void set_selective_extra_k(unsigned extra_k) {
+      validate_graph_access_geometry();
+      if (extra_k >= nnodes_per_sector || nnodes_per_sector > MAX_GRAPH_DEGREE)
+        throw std::invalid_argument("extra_k must be in [0, records_per_page-1] and fit PQ scratch");
+      selective_extra_k_ = extra_k;
+    }
+    uint64_t graph_record_bytes() const { return max_node_len; }
+    uint64_t graph_nodes_per_page() const { return nnodes_per_sector; }
+    uint64_t graph_vector_bytes() const { return disk_bytes_per_point; }
     void set_partition_layout(bool enabled) {
       if (load_flag) throw std::logic_error("configure layout before loading the index");
       partition_layout_ = enabled;
@@ -290,6 +310,7 @@ namespace diskann {
     bool partition_layout_ = false;
     bool identity_page_layout_ = false;
     bool page_pipeline_ = true;
+    unsigned selective_extra_k_ = 0;
     std::vector<unsigned> id2page_;
     FlatPageLayout gp_layout_;
 
@@ -302,6 +323,37 @@ namespace diskann {
       auto found = std::find(page.begin(), page.end(), id);
       if (found == page.end()) throw std::runtime_error("node missing from partition page");
       return found - page.begin();
+    }
+
+    // The identity layout does not need a second full page-to-ID map.
+    std::vector<unsigned> selective_page_members(uint64_t pid) const {
+      if (!id2page_.empty()) {
+        const auto page = gp_layout_.at(pid);
+        return std::vector<unsigned>(page.begin(), page.end());
+      }
+      if (!nnodes_per_sector || pid > (num_points-1)/nnodes_per_sector)
+        throw std::out_of_range("selective logical page outside graph");
+      const uint64_t first = pid*nnodes_per_sector;
+      const uint64_t count = std::min<uint64_t>(nnodes_per_sector,num_points-first);
+      std::vector<unsigned> ids;
+      ids.reserve(count);
+      for (uint64_t slot=0; slot<count; ++slot) ids.push_back(static_cast<unsigned>(first+slot));
+      return ids;
+    }
+    void validate_graph_degree(uint64_t nnbrs) const {
+      if (disk_bytes_per_point > max_node_len || max_node_len-disk_bytes_per_point < 4 ||
+          nnbrs > max_degree || nnbrs > MAX_GRAPH_DEGREE ||
+          nnbrs > (max_node_len-disk_bytes_per_point-4)/4)
+        throw std::runtime_error("invalid graph record degree");
+    }
+    void account_graph_range(QueryStats *stats, unsigned id, GraphRole role, GraphField field,
+                             uint64_t begin, uint64_t bytes, GraphPhase phase) const {
+      if (!stats || !stats->graph_access.enabled || !bytes) return;
+      if (id>=num_points || begin>max_node_len || bytes>max_node_len-begin)
+        throw std::out_of_range("semantic read outside record");
+      const uint64_t pid=node_page(id), slot=node_slot(id);
+      stats->graph_access.record(stats->beam_id,pid,id,(pid+1)*SECTOR_LEN+slot*max_node_len+begin,
+                                 bytes,role,field,phase);
     }
 
     bool use_sq_ = false;

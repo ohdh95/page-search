@@ -14,6 +14,9 @@ def helper_count(mode,width):
 
 
 def plan(config,phase):
+    if config.get('schema')=='selective-page-v1':
+        from selective_plan import plan as new_plan
+        return new_plan(config,phase)
     backend=config['backend'];modes=config.get('modes',MODES[backend]);W=config.get('W',4)
     if type(config.get('L',300)) is not int or config.get('L',300)<10:raise ValueError('L must be an integer >= K10')
     cpus=[config['main_cpu'],*config.get('helper_cpus',[])]
@@ -42,10 +45,15 @@ def plan(config,phase):
 
 
 def tsv(cells):
+    if cells and 'search_mode' in cells[0]:
+        return ''.join(f'{c["label"]} {c["mode"]} {c["W"]} {c["L"]} {c["queries"]} {c["trace_first"]} {c["trace_count"]} {c["search_mode"]} {c["extra_k"]} {c["use_ratio"]}\n' for c in cells)
     return ''.join(f'{c["label"]} {c["mode"]} {c["W"]} {c["L"]} {c["queries"]} {c["trace_first"]} {c["trace_count"]}\n' for c in cells)
 
 
 def command(config,cells,guest_dir):
+    if cells and 'search_mode' in cells[0]:
+        from selective_plan import command as new_command
+        return new_command(config,cells,guest_dir)
     first=cells[0];backend=config['backend'];binary=config['guest_binary']
     args=['env','OMP_NUM_THREADS=1','OMP_DYNAMIC=FALSE','OMP_WAIT_POLICY=PASSIVE','MKL_NUM_THREADS=1','MKL_DYNAMIC=FALSE',
           'OPENBLAS_NUM_THREADS=1','KMP_BLOCKTIME=0','numactl','--physcpubind='+','.join(map(str,config['allowed_guest_cpus'])),

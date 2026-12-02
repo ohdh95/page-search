@@ -124,9 +124,12 @@ int PageAccessReader::prepare_beam(const std::vector<MemoryPage> &pages,IOContex
     throw std::logic_error("IV-A one nonempty batch at a time; parallel batch must fit helper pool");
   std::set<uint64_t> distinct;
   for(const auto &p:pages){
-    if(p.offset%4096 || !p.bytes || p.bytes>4096 || p.begin)
-      throw std::invalid_argument("IV-A requires whole-page metadata and page-start touch");
-    memory_address(p.offset,p.bytes);
+    // LateLoad performs bookkeeping only, and may describe an individual
+    // record in a page. Other preparation policies still require page start.
+    if(p.offset%4096 || !p.bytes || p.begin>=4096 || p.bytes>4096-p.begin ||
+       (p.begin && mode_!=PageAccessMode::LateLoad))
+      throw std::invalid_argument("invalid page/record range for access mode");
+    memory_address(p.offset,p.begin+p.bytes);
     if(page_mode_is_parallel(mode_) && !distinct.insert(p.offset).second)
       throw std::invalid_argument("parallel frontier pages must be distinct");
   }

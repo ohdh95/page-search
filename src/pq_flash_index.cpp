@@ -906,6 +906,14 @@ namespace diskann {
       float *distances, const _u64 beam_width, const _u32 io_limit,
       const bool use_reorder_data, QueryStats *stats, const _u32 mem_L) {
     QueryMeasurement measurement(stats);
+    const bool selective = selective_extra_k_ != 0;
+    const bool account = stats && stats->graph_access.enabled;
+    if (selective || account) validate_graph_access_geometry();
+    if (selective && (mem_L || !nhood_cache.empty() || use_reorder_data || io_limit != UINT32_MAX))
+      throw std::invalid_argument("selective search requires mem_L=0, node cache=0, no reorder and unlimited I/O");
+    if (account && (mem_L || !nhood_cache.empty() || use_reorder_data))
+      throw std::invalid_argument("graph accounting requires no host node cache/mem_L/reorder");
+    SelectivePageState selective_state(selective_extra_k_);
     if (reader->supports_direct_loads() && use_reorder_data)
       throw std::invalid_argument("CMM-H beam reorder vectors are not supported");
     ThreadData<T> data = this->thread_data.pop();
@@ -913,6 +921,15 @@ namespace diskann {
       this->thread_data.wait_for_push_notify();
       data = this->thread_data.pop();
     }
+
+    struct ScratchLease {
+      AlignedFileReader &reader; ThreadData<T> &data; ConcurrentQueue<ThreadData<T>> &queue;
+      ~ScratchLease() {
+        reader.drain_pending(data.ctx);
+        try { reader.set_query_stats(data.ctx, nullptr); } catch (...) {}
+        queue.push(data); queue.push_notify_all();
+      }
+    } lease{*reader,data,this->thread_data};
 
     if (beam_width > MAX_N_SECTOR_READS)
       throw ANNException("Beamwidth can not be higher than MAX_N_SECTOR_READS",
@@ -1036,6 +1053,11 @@ namespace diskann {
     cached_nhoods.reserve(2 * beam_width);
 
     std::vector<MemoryPage> beam_pages;
+    // In the new path validate neighbor IDs in ordinary DRAM before PQ lookup.
+    // One semantic neighbor range is counted even when the original code scans
+    // it more than once. Historical runs leave the original load path unchanged.
+    std::vector<unsigned> checked_neighbors;
+    if (selective || account) checked_neighbors.reserve(MAX_GRAPH_DEGREE);
     while (k < cur_list_size && num_ios < io_limit) {
       if (stats) ++stats->beam_id;
       beam_pages.clear();
@@ -1051,7 +1073,7 @@ namespace diskann {
       _u32 num_seen = 0;
       while (marker < cur_list_size && frontier.size() < beam_width &&
              num_seen < beam_width) {
-        if (retset[marker].flag) {
+        if (retset[marker].flag && (!selective || !selective_state.expanded(retset[marker].id))) {
           num_seen++;
           auto iter = nhood_cache.find(retset[marker].id);
           if (iter != nhood_cache.end()) {
@@ -1089,10 +1111,11 @@ namespace diskann {
           stats->n_hops++;
         for (_u64 i = 0; i < frontier.size(); i++) {
           auto                    id = frontier[i];
-          search_event(stats, "frontier_select", node_page(id), id);
+          if (account) logical_event(stats,1,"frontier_select",node_page(id),id,node_slot(id));
+          else search_event(stats, "frontier_select", node_page(id), id);
           std::pair<_u32, char *> fnhood;
           fnhood.first = id;
-          fnhood.second = sector_scratch + sector_scratch_idx * SECTOR_LEN;
+          fnhood.second = direct_memory ? nullptr : sector_scratch + sector_scratch_idx * SECTOR_LEN;
           sector_scratch_idx++;
           frontier_nhoods.push_back(fnhood);
           const uint64_t page_offset = (node_page(id) + 1) * SECTOR_LEN;
@@ -1115,7 +1138,10 @@ namespace diskann {
         {
           SearchPhase phase(stats, &QueryStats::wait_us, "wait_start", "wait_end");
           if (direct_memory) reader->wait_beam(ctx, n_ops);
-          else reader->get_events(ctx, n_ops);
+          else {
+            reader->get_events(ctx, n_ops);
+            if (account) for (const auto &req:frontier_read_reqs) stats->graph_access.ssd_read_payload_bytes += req.len;
+          }
         }
       }
 
@@ -1181,31 +1207,13 @@ namespace diskann {
       } // cached phase
       {
       SearchPhase phase(stats, &QueryStats::seed_expand_us, "seed_start", "seed_end");
-#ifdef USE_BING_INFRA
-      // process each frontier nhood - compute distances to unvisited nodes
-      int completedIndex = -1;
-      // If we issued read requests and if a read is complete or there are reads
-      // in wait state, then enter the while loop.
-      while (frontier_read_reqs.size() > 0 &&
-             getNextCompletedRequest(ctx, frontier_read_reqs.size(),
-                                     completedIndex)) {
-        if (completedIndex == -1) {  // all reads are waiting
-          continue;
-        }
-        auto &frontier_nhood = frontier_nhoods[completedIndex];
-        (*ctx.m_pRequestsStatus)[completedIndex] = IOContext::PROCESS_COMPLETE;
-#else
-      for (auto &frontier_nhood : frontier_nhoods) {
-#endif
-        const auto id = frontier_nhood.first;
-        if (stats) ++stats->seed_expand_count;
-        search_event(stats, "seed_expand", node_page(id), id);
-        const uint64_t record_offset = node_slot(id) * max_node_len;
-        const char *node_disk_buf = direct_memory
-            ? reader->memory_address((node_page(id) + 1) * SECTOR_LEN + record_offset, max_node_len)
-            : frontier_nhood.second + record_offset;
+      auto expand_record = [&](unsigned record_id, const char *node_disk_buf, GraphRole role) {
+        if (selective) selective_state.mark_expanded(record_id);
         unsigned *node_buf = OFFSET_TO_NODE_NHOOD(node_disk_buf);
+        account_graph_range(stats,record_id,role,GraphField::Degree,disk_bytes_per_point,4,GraphPhase::Seed);
         _u64      nnbrs = (_u64)(*node_buf);
+        if (selective || account) validate_graph_degree(nnbrs);
+        account_graph_range(stats,record_id,role,GraphField::Vector,0,disk_bytes_per_point,GraphPhase::Seed);
         T *       node_fp_coords = OFFSET_TO_NODE_COORDS(node_disk_buf);
         //        assert(data_buf_idx < MAX_N_CMPS);
         if (data_buf_idx == MAX_N_CMPS)
@@ -1232,8 +1240,16 @@ namespace diskann {
                 query_float, (_u8 *) node_fp_coords_copy);
         }
         full_retset.push_back(
-            Neighbor(frontier_nhood.first, cur_expanded_dist, true));
-        unsigned *node_nbrs = (node_buf + 1);
+            Neighbor(record_id, cur_expanded_dist, true));
+        if (account) { stats->graph_access.exact(record_id); stats->graph_access.expand(record_id); }
+        account_graph_range(stats,record_id,role,GraphField::Neighbors,disk_bytes_per_point+4,nnbrs*4,GraphPhase::Seed);
+        const unsigned *node_nbrs = (node_buf + 1);
+        if (selective || account) {
+          checked_neighbors.assign(node_nbrs,node_nbrs+nnbrs);
+          for (unsigned neighbor:checked_neighbors)
+            if (neighbor>=num_points) throw std::runtime_error("neighbor ID outside graph");
+          node_nbrs=checked_neighbors.data();
+        }
         // compute node_nbrs <-> query dist in PQ space
         cpu_timer.reset();
         compute_dists(node_nbrs, nnbrs, dist_scratch);
@@ -1258,12 +1274,13 @@ namespace diskann {
             if (dist >= retset[cur_list_size - 1].distance &&
                 (cur_list_size == l_search))
               continue;
-            Neighbor nn(id, dist, true, frontier_nhood.first);
+            Neighbor nn(id, dist, true, record_id);
             auto     r = InsertIntoPool(
                 retset.data(), cur_list_size,
                 nn);  // Return position in sorted list where nn inserted.
             if (cur_list_size < l_search)
               ++cur_list_size;
+            if (account) logical_event(stats,8,"beam_candidate_insert",node_page(id),id,r);
             if (r < nk)
               nk = r;  // nk logs the best position in the retset that was
                        // updated due to neighbors of n.
@@ -1272,6 +1289,68 @@ namespace diskann {
 
         if (stats != nullptr) {
           stats->cpu_us += (double) cpu_timer.elapsed();
+        }
+      };
+#ifdef USE_BING_INFRA
+      // process each frontier nhood - compute distances to unvisited nodes
+      int completedIndex = -1;
+      // If we issued read requests and if a read is complete or there are reads
+      // in wait state, then enter the while loop.
+      while (frontier_read_reqs.size() > 0 &&
+             getNextCompletedRequest(ctx, frontier_read_reqs.size(),
+                                     completedIndex)) {
+        if (completedIndex == -1) {  // all reads are waiting
+          continue;
+        }
+        auto &frontier_nhood = frontier_nhoods[completedIndex];
+        (*ctx.m_pRequestsStatus)[completedIndex] = IOContext::PROCESS_COMPLETE;
+#else
+      for (auto &frontier_nhood : frontier_nhoods) {
+#endif
+        const auto id = frontier_nhood.first;
+        if (stats) ++stats->seed_expand_count;
+        if (account) logical_event(stats,4,"seed_expand",node_page(id),id,node_slot(id));
+        else search_event(stats, "seed_expand", node_page(id), id);
+        const uint64_t record_offset = node_slot(id) * max_node_len;
+        const char *node_disk_buf = direct_memory
+            ? reader->memory_address((node_page(id) + 1) * SECTOR_LEN + record_offset, max_node_len)
+            : frontier_nhood.second + record_offset;
+        expand_record(id,node_disk_buf,GraphRole::Target);
+      }
+      // All original targets in this round are expanded first. The first
+      // target buffer of each page is retained for any SSD extra reads.
+      if (selective) {
+        for (const auto &source:frontier_nhoods) {
+          const uint64_t pid=node_page(source.first);
+          if (!selective_state.begin_page(pid)) continue;
+          const auto members=selective_page_members(pid);
+          auto selected=selective_state.select(members,frontier,
+              [&](const unsigned *ids,size_t n,float *scores) {
+                if (n>MAX_GRAPH_DEGREE) throw std::logic_error("extra rank exceeds PQ scratch");
+                compute_dists(ids,n,scores); // Only compressed vectors in host DRAM.
+                if (stats) stats->graph_access.extra_rank_pq_count+=n;
+              });
+          if (stats) {
+            ++stats->graph_access.extra_pages_considered;
+            stats->graph_access.extra_candidates_eligible+=selected.eligible;
+            stats->graph_access.extra_nodes_selected+=selected.ids.size();
+          }
+          for (unsigned id:selected.ids) {
+            if (selective_state.expanded(id)) throw std::logic_error("duplicate extra node");
+            // retset moves during insertion. Locate by ID instead of storing
+            // a candidate pointer/index across expansions.
+            for (unsigned r=0;r<cur_list_size;++r)
+              if (retset[r].id==id) { retset[r].flag=false; break; }
+            visited.insert(id);
+            if (stats) ++stats->extra_expand_count;
+            if (account) logical_event(stats,9,"selective_extra_expand",pid,id,node_slot(id));
+            else search_event(stats,"selective_extra_expand",pid,id,node_slot(id));
+            const uint64_t off=node_slot(id)*max_node_len;
+            const char *record=direct_memory
+                ? reader->memory_address((pid+1)*SECTOR_LEN+off,max_node_len)
+                : source.second+off;
+            expand_record(id,record,GraphRole::Extra);
+          }
         }
       }
 
@@ -1343,7 +1422,10 @@ namespace diskann {
     }
 
     // copy k_search values
+    if ((selective || account) && full_retset.size()<k_search)
+      throw std::runtime_error("search returned fewer than K exact candidates");
     for (_u64 i = 0; i < k_search; i++) {
+      if (account) logical_event(stats,5,"topk",node_page(full_retset[i].id),full_retset[i].id,i);
       indices[i] = full_retset[i].id;
       if (distances != nullptr) {
         distances[i] = full_retset[i].distance;
@@ -1358,9 +1440,7 @@ namespace diskann {
       }
     }
 
-    reader->set_query_stats(ctx, nullptr);
-    this->thread_data.push(data);
-    this->thread_data.push_notify_all();
+    // ScratchLease drains the reader and returns scratch, including on errors.
 
     // std::cout << num_ios << " " <<stats << std::endl;
 

@@ -44,6 +44,7 @@ class QueryMeasurement {
     // Retain legacy fields with explicit, consistent microsecond units.
     stats_->cpu_us = stats_->search_thread_cpu_us;
     stats_->io_us = stats_->prepare_or_submit_us + stats_->wait_us;
+    if (stats_->graph_access.enabled) stats_->graph_access.finish();
   }
 };
 class SearchPhase {

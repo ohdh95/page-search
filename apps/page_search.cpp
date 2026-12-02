@@ -47,6 +47,8 @@ namespace po = boost::program_options;
 
 struct BackendOptions {
   std::string storage = "cmmh", page_mode = "legacy";
+  bool selective=false, graph_access_stats=false, extra_k_explicit=false, ratio_explicit=false;
+  unsigned extra_k=0;
   uint64_t trace_first = 0, trace_count = UINT64_MAX;
   bool legacy_workers_explicit = false;
   int numa_node = -1, first_cpu = -1;
@@ -208,6 +210,8 @@ int search_disk_index(
     return res;
   }
 
+  if (backend.graph_access_stats) _pFlashIndex->validate_graph_access_geometry();
+  if (backend.selective) _pFlashIndex->set_selective_extra_k(backend.extra_k);
   size_t load_mem = getCurrentRSS();
 
   // load in-memory navigation graph
@@ -349,6 +353,8 @@ int search_disk_index(
     for (size_t i = 0; i < query_num; ++i) {
       stats[i].query_id = i;
       if (active_trace && i >= backend.trace_first && i-backend.trace_first < backend.trace_count) stats[i].trace = std::make_shared<diskann::QueryTrace>();
+      stats[i].graph_access.enabled=backend.graph_access_stats;
+      stats[i].graph_access.trace_ranges=backend.graph_access_stats && bool(stats[i].trace);
     }
 
 
@@ -378,6 +384,11 @@ int search_disk_index(
             query_result_dists[test_id].data() + (i * recall_at),
             optimized_beamwidth, search_io_limit, use_reorder_data, active_ratio, stats + i);
       }
+    } else if (backend.page_mode != "legacy") {
+      for (size_t i=0;i<query_num;++i)
+        _pFlashIndex->cached_beam_search(query+i*query_aligned_dim,recall_at,L,
+            query_result_ids_64.data()+i*recall_at,query_result_dists[test_id].data()+i*recall_at,
+            optimized_beamwidth,search_io_limit,use_reorder_data,stats+i,mem_L);
     } else {
 #pragma omp parallel for schedule(dynamic, 1)
       for (_s64 i = 0; i < (int64_t) query_num; i++) {
@@ -442,10 +453,15 @@ int search_disk_index(
           query_result_ids[test_id].data()+i*recall_at, recall_at, recall_at);
     diskann::write_query_stats(stem, stats, query_num);
     diskann::RunMetadata meta;
-    meta.backend = backend.storage; meta.search_mode = active_page ? "page" : "beam";
+    meta.backend=backend.storage; meta.search_mode=active_page?"page":backend.selective?"selective":"beam";
+    meta.extra_k=backend.selective?backend.extra_k:0;
+    meta.graph_access_stats=backend.graph_access_stats;
+    meta.record_bytes=_pFlashIndex->graph_record_bytes();
+    meta.nodes_per_page=_pFlashIndex->graph_nodes_per_page();
+    meta.vector_bytes=_pFlashIndex->graph_vector_bytes();
     meta.page_mode = backend.page_mode;
     meta.sector_scratch_bytes = reader->needs_sector_scratch() ? num_threads*MAX_N_SECTOR_READS*SECTOR_LEN : 0;
-    meta.last_pages_bytes = reader->supports_direct_loads() ? 0 : num_threads*2*beamwidth*SECTOR_LEN;
+    meta.last_pages_bytes = (reader->supports_direct_loads() || !active_page) ? 0 : num_threads*2*beamwidth*SECTOR_LEN;
     meta.trace_first = backend.trace_first; meta.trace_count = backend.trace_count;
     meta.pipeline = active_page && pass.pipeline;
     meta.layout = backend.partition_layout ? "partition" : "identity";
@@ -467,6 +483,7 @@ int search_disk_index(
     if (auto *memory = dynamic_cast<PageAccessReader *>(reader.get()))
       meta.helper_affinities = memory->helper_affinities();
     diskann::write_run_metadata(stem, meta, stats, query_num);
+    diskann::write_graph_access_stats(stem,stats,query_num);
     delete[] stats;
     diskann::save_bin<_u32>(stem + "_idx_uint32.bin",query_result_ids[test_id].data(),query_num,recall_at);
     diskann::save_bin<float>(stem + "_dists_float.bin",query_result_dists[test_id].data(),query_num,recall_at);
@@ -522,7 +539,7 @@ int main(int argc, char** argv) {
     desc.add_options()("experiment_pass_plan", po::value<std::string>(&backend.experiment_pass_plan),
                        "Experimental T1 retained index: label mode pipeline L query_count trace sigma per line");
     desc.add_options()("iv_a_session_plan", po::value<std::string>(&backend.session_plan),
-                       "IV-A gated session: label page_mode W L query_count trace_first trace_count per line; retain graph only");
+                       "Gated session: label page_mode W L query_count trace_first trace_count [algorithm extra_k sigma]; retain graph only");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
                        "IV-A: sync-load/helper-prefetch/parallel-load/parallel-prefetch/helper-immediate-wait/late-load/late-prepare/ssd-async/ssd-sync");
     desc.add_options()("page_helper_cpu", po::value<int>(&backend.first_cpu), "First IV-A helper CPU; parallel modes use W consecutive CPUs");
@@ -559,7 +576,11 @@ int main(int argc, char** argv) {
                        "Beamwidth for search. Must be greater than 0.");
     desc.add_options()("search_mode",
                        po::value<std::string>(&search_mode)->default_value("page"),
-                       "Search mode <page/beam>. Default: page");
+                       "Search mode <page/beam/selective>. Default: page");
+    desc.add_options()("extra_k", po::value<unsigned>(&backend.extra_k)->default_value(0),
+                       "Selective only: maximum extra nodes on each first-visited target page");
+    desc.add_options()("graph_access_stats", po::bool_switch(&backend.graph_access_stats),
+                       "Record semantic graph ranges and cache-line estimates; use separate diagnostic runs");
     desc.add_options()(
         "num_nodes_to_cache",
         po::value<uint32_t>(&num_nodes_to_cache)->default_value(0),
@@ -596,6 +617,8 @@ int main(int argc, char** argv) {
     }
     po::notify(vm);
     backend.pipeline_explicit = !vm["page_pipeline"].defaulted();
+    backend.extra_k_explicit = !vm["extra_k"].defaulted();
+    backend.ratio_explicit = !vm["use_ratio"].defaulted();
     backend.legacy_workers_explicit = !vm["cmmh_beam_workers"].defaulted();
     if (vm.count("page_helper_cpu")) backend.first_cpu = vm["page_helper_cpu"].as<int>();
     if (vm.count("page_helper_cpus")) {
@@ -616,9 +639,18 @@ int main(int argc, char** argv) {
     return -1;
   }
 
+  backend.selective=(search_mode=="selective");
+  if (backend.selective) backend.graph_access_stats=true;
+  if ((backend.extra_k_explicit && !backend.selective) || (backend.selective && backend.ratio_explicit)) {
+    std::cerr << "extra_k is selective-only; use_ratio is not a selective parameter\n"; return -1;
+  }
+  if ((backend.selective || backend.graph_access_stats) &&
+      (backend.page_mode=="legacy" || backend.ssd_cache_mib || (backend.selective && search_io_limit!=UINT32_MAX))) {
+    std::cerr << "selective/graph accounting requires explicit new access mode, no SSD host cache; selective requires unlimited I/O\n"; return -1;
+  }
   if (backend.page_mode != "legacy") {
     try {
-      if (num_threads!=1 || search_mode!="page" || mem_L || num_nodes_to_cache || use_sq || use_reorder_data ||
+      if (num_threads!=1 || (search_mode!="page" && search_mode!="beam" && search_mode!="selective") || mem_L || num_nodes_to_cache || use_sq || use_reorder_data ||
           !backend.experiment_pass_plan.empty() || backend.legacy_workers_explicit || dist_fn!="l2")
         throw std::invalid_argument("IV-A requires T1, Page Search, L2, mem_L0, node cache0, SQ/reorder off, no legacy worker/pass options");
       const bool ssd = backend.page_mode=="ssd-async" || backend.page_mode=="ssd-sync";
@@ -627,7 +659,11 @@ int main(int argc, char** argv) {
         if (backend.storage!="cmmh") throw std::invalid_argument("CMM-H page_mode requires cmmh backend");
         backend.helpers=page_mode_helper_count(parse_page_mode(backend.page_mode),W);
       }
-      const int pipeline = immediate_page_wait(backend.page_mode)?0:1;
+      if (search_mode!="page" && backend.page_mode!="late-load" && backend.page_mode!="ssd-sync")
+        throw std::invalid_argument("nonlegacy beam/selective requires late-load or ssd-sync");
+      if (backend.graph_access_stats && backend.page_mode!="late-load" && !ssd)
+        throw std::invalid_argument("graph accounting excludes explicit preparation touches; use late-load");
+      const int pipeline = search_mode=="page" && !immediate_page_wait(backend.page_mode)?1:0;
       if (backend.pipeline_explicit && backend.page_pipeline!=pipeline)
         throw std::invalid_argument("page_pipeline contradicts page_mode");
       backend.page_pipeline=pipeline;
@@ -689,10 +725,10 @@ int main(int argc, char** argv) {
   }
   if (search_mode == "page") {
     use_page_search = true;
-  } else if (search_mode == "beam") {
+  } else if (search_mode == "beam" || search_mode == "selective") {
     use_page_search = false;
   } else {
-    std::cout << "search_mode should be either page or beam." << std::endl;
+    std::cout << "search_mode should be page, beam or selective." << std::endl;
     return -1;
   }
 
@@ -755,19 +791,37 @@ int main(int argc, char** argv) {
       if (backend.page_mode=="legacy" || !backend.measurement_wait || !backend.measurement_wait_save ||
           !backend.experiment_pass_plan.empty() || backend.ssd_cache_mib)
         throw std::invalid_argument("IV-A session requires explicit IV-A mode, GO/SAVE, no legacy plan or host cache");
-      struct Cell {std::string label,mode;unsigned W,L;uint64_t count,first,trace;};
+      struct Cell {std::string label,mode;unsigned W,L;uint64_t count,first,trace;
+                   std::string algorithm="page";unsigned extra_k=0;float sigma=1;bool extended=false;};
       std::vector<Cell> cells;std::set<std::string> names;std::ifstream input(backend.session_plan);
       if (!input) throw std::runtime_error("cannot open IV-A session plan");
       std::string line;
       while (std::getline(input,line)) {
         if (line.empty()) continue;
         Cell c{};std::string extra;std::istringstream fields(line);
-        if (!(fields>>c.label>>c.mode>>c.W>>c.L>>c.count>>c.first>>c.trace) || fields>>extra ||
+        if (!(fields>>c.label>>c.mode>>c.W>>c.L>>c.count>>c.first>>c.trace) ||
             c.label.empty() || c.label.size()>80 || !std::all_of(c.label.begin(),c.label.end(),
               [](unsigned char x){return std::isalnum(x)||x=='-'||x=='_';}) || !names.insert(c.label).second ||
             !c.W || c.W>MAX_N_SECTOR_READS || c.L<K || !c.count || c.first>c.count || c.trace>c.count-c.first)
           throw std::invalid_argument("invalid or duplicate IV-A session cell");
+        c.sigma=use_ratio;
+        if (fields>>c.algorithm) {
+          c.extended=true;
+          if (!(fields>>c.extra_k>>c.sigma) || fields>>extra ||
+              (c.algorithm!="beam" && c.algorithm!="page" && c.algorithm!="selective") ||
+              (c.algorithm!="selective" && c.extra_k) ||
+              !std::isfinite(c.sigma) || c.sigma<0 || c.sigma>1 ||
+              (c.algorithm!="page" && c.sigma!=1.f) ||
+              (c.algorithm!="page" && c.mode!="late-load" && c.mode!="ssd-sync") ||
+              !backend.graph_access_stats ||
+              (c.algorithm=="selective" && search_io_limit!=UINT32_MAX))
+            throw std::invalid_argument("invalid selective session cell: algorithm extra_k sigma");
+        } else if (!fields.eof() || backend.selective || backend.graph_access_stats || search_mode!="page") {
+          throw std::invalid_argument("graph-accounted/non-page sessions require extended plan rows");
+        }
         const bool ssd=c.mode=="ssd-async"||c.mode=="ssd-sync";
+        if (c.extended && !ssd && c.mode!="late-load")
+          throw std::invalid_argument("selective session requires demand-only CMM-H");
         if (ssd!=(backend.storage=="ssd")) throw std::invalid_argument("session backend mismatch");
         BackendOptions check=backend;check.page_mode=c.mode;
         select_page_helper_cpus(check,c.W); // Validate every cell before staging.
@@ -784,13 +838,15 @@ int main(int argc, char** argv) {
           backend.retained_backing->stage_file(disk_file_path);
         }
         backend.page_mode=c.mode;backend.helper_cpus=select_page_helper_cpus(backend,c.W);
-        backend.helpers=backend.helper_cpus.size();backend.page_pipeline=immediate_page_wait(c.mode)?0:1;
+        backend.helpers=backend.helper_cpus.size();
+        backend.selective=c.algorithm=="selective";backend.extra_k=c.extra_k;
+        backend.page_pipeline=c.algorithm=="page" && !immediate_page_wait(c.mode)?1:0;
         backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;
         const std::string result=result_path_prefix+"_"+c.label;const std::vector<unsigned> levels{c.L};
         int rc;
-        if (data_type=="uint8") rc=search_disk_index<uint8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,true,use_ratio);
-        else if (data_type=="float") rc=search_disk_index<float>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,true,use_ratio);
-        else if (data_type=="int8") rc=search_disk_index<int8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,true,use_ratio);
+        if (data_type=="uint8") rc=search_disk_index<uint8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma);
+        else if (data_type=="float") rc=search_disk_index<float>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma);
+        else if (data_type=="int8") rc=search_disk_index<int8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma);
         else throw std::invalid_argument("unsupported session data type");
         if (rc) return rc;
         std::cout<<"SESSION_SAVED pass="<<c.label<<std::endl;

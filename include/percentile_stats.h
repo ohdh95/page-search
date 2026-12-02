@@ -17,6 +17,7 @@
 #include "distance.h"
 #include "parameters.h"
 #include "search_trace.h"
+#include "graph_access_stats.h"
 
 namespace diskann {
   struct QueryStats {
@@ -51,6 +52,7 @@ namespace diskann {
     double wait_us = 0, seed_expand_us = 0;
     std::string search_cpu_affinity;
     std::shared_ptr<QueryTrace> trace;
+    GraphAccessStats graph_access;
   };
 
   template<typename T>

@@ -1,0 +1,70 @@
+{
+  "binary_sha256": "46ee3fc13de98eb70a8502b5783c68a3207446bd718e54c5c4feee518d56356c",
+  "kernel": "6.4.6-cylon-dualslot-fix",
+  "device": "nvme1n1",
+  "device_model": "SHPP41-2000GM",
+  "io_scheduler": "[none] mq-deadline",
+  "cpu": 41,
+  "memory_node": 0,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_WAIT_POLICY": "PASSIVE",
+    "MKL_NUM_THREADS": "1",
+    "MKL_DYNAMIC": "FALSE",
+    "OPENBLAS_NUM_THREADS": "1",
+    "KMP_BLOCKTIME": "0"
+  },
+  "source_commit": "b5b0255afc6911fe2023d65d07876abf83015220",
+  "input_files": {
+    "graph": {
+      "path": "bigann360m_disk.index",
+      "bytes": 92160004096,
+      "sha256": "bfe0ce9bd3a1e1431ab5c88cdeceb4fd8973cecd350a037e4fa52e655e1d71ea"
+    },
+    "pq_codes": {
+      "path": "bigann360m_pq_compressed.bin",
+      "bytes": 11520000008,
+      "sha256": "07b383dc21b8f810fbfe20b4c8dfbb5c46a2a737ed0f985117f0f796fd64b546"
+    },
+    "pq_pivots": {
+      "path": "bigann360m_pq_pivots.bin",
+      "bytes": 135836,
+      "sha256": "04bd1e52af7ef14b08eef46c84ebdd87b8ea26d6e186659f83dceb7b5f902841"
+    },
+    "query_file": {
+      "path": "query.public.10K.u8bin",
+      "bytes": 1280008,
+      "sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+    },
+    "ground_truth": {
+      "path": "bigann360m-gt.bin",
+      "bytes": 8000008,
+      "sha256": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de"
+    }
+  },
+  "storage_scope": "host physical NVMe, O_DIRECT graph I/O, filesystem ext4",
+  "levels": [
+    50,
+    100,
+    150,
+    200,
+    300,
+    400
+  ],
+  "sigma_values": [
+    0.3,
+    1.0
+  ],
+  "prior_l300": {
+    "comparison": {
+      "recall_percent": true,
+      "work_mean": true,
+      "topk_id_sha256": true,
+      "topk_distance_sha256": true,
+      "graph_access": true
+    },
+    "previous_mean_latency_ms": 7.332308251100001,
+    "sweep_mean_latency_ms": 7.335698604999999
+  }
+}

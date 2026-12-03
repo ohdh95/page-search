@@ -6,6 +6,9 @@ BIGANN360M의 같은 identity 인덱스로 `ssd-sync`와 `ssd-async`를 `σ=0`, 
 [집계 CSV](results.csv) · [원본 압축](raw-results.tar.gz?raw=1) ·
 [체크섬](checksums.sha256) · [빌드와 입력 출처](provenance.json) · [실행 코드](run.py)
 
+`ssd-async`의 `σ=0.3`과 `σ=1`에 대해 `L=50, 100, 150, 200, 300, 400`을 비교한 페이지
+요청 수, Recall, 지연은 [후속 L 스윕](l-sweep/README.md)에 있습니다.
+
 ## 10,000-query 결과
 
 | σ | 접근 모드 | Recall@10 (%) | 평균 지연 (ms) | P95 (ms) | 앱 페이지 요청/쿼리 | 추가 확장/쿼리 |

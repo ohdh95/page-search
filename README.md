@@ -216,3 +216,6 @@ Selective Page Search를 비교했습니다. 장치 용량은 96 GiB, 캐시는 
 
 같은 BIGANN360M identity 인덱스로 물리 NVMe에서 `σ=0`과 `σ=0.3`을 `ssd-sync`·`ssd-async`로
 후속 측정했습니다. [SSD Original Page Search 결과와 원본](artifacts/iv-a-ssd-page-search-2026-12-03/README.md)
+
+`ssd-async`에서 `σ=0.3`과 `σ=1`의 L 스윕을 추가했습니다.
+[6개 L의 페이지 요청 수와 원본](artifacts/iv-a-ssd-page-search-2026-12-03/l-sweep/README.md)

@@ -1,0 +1,35 @@
+{
+  "common_recall_interval": [
+    81.4609985352,
+    97.5790023804
+  ],
+  "report_thresholds": [
+    90,
+    95
+  ],
+  "repetition_selection_target": 95,
+  "matched_recall_supported": true,
+  "representative_settings": {
+    "beam": {
+      "L": 300,
+      "recall_percent": 96.5469970703
+    },
+    "original-s1": {
+      "L": 300,
+      "recall_percent": 96.5999984741
+    },
+    "k1": {
+      "L": 300,
+      "recall_percent": 96.5709991455
+    },
+    "k8": {
+      "L": 300,
+      "recall_percent": 96.6029968262
+    },
+    "k15": {
+      "L": 300,
+      "recall_percent": 96.6009979248
+    }
+  },
+  "scope": "representative settings selected from Recall@10 in both sessions"
+}

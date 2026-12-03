@@ -1,0 +1,71 @@
+--- a/drivers/cxl/core/mbox.c
++++ b/drivers/cxl/core/mbox.c
+@@ -807,6 +807,13 @@
+  */
+ int cxl_enumerate_cmds(struct cxl_memdev_state *mds)
+ {
++	static const u16 cylon_cel_opcodes[] = {
++		0x0100, 0x0101, 0x0102, 0x0103, 0x0200, 0x0300, 0x0301,
++		0x0400, 0x0401, 0x4000, 0x4100, 0x4102, 0x4103,
++		0x4300, 0x4301, 0x4302,
++	};
++	const u32 canonical_bytes = sizeof(struct cxl_cel_entry) *
++				    ARRAY_SIZE(cylon_cel_opcodes);
+ 	struct cxl_mbox_get_supported_logs *gsl;
+ 	struct device *dev = mds->cxlds.dev;
+ 	struct cxl_mem_command *cmd;
+@@ -820,12 +827,29 @@
+ 	for (i = 0; i < le16_to_cpu(gsl->entries); i++) {
+ 		u32 size = le32_to_cpu(gsl->entry[i].size);
+ 		uuid_t uuid = gsl->entry[i].uuid;
++		bool cylon_repeated_cel = false;
+ 		u8 *log;
+ 
+ 		dev_dbg(dev, "Found LOG type %pU of size %d", &uuid, size);
+ 
+ 		if (!uuid_equal(&uuid, &log_uuid[CEL_UUID]))
+ 			continue;
++
++		/* The pinned CylonFEMU Type-3 model appends its CEL on every
++		 * reset. The guest can read one canonical copy in a mailbox
++		 * transaction even after GET_LOG can no longer return the full
++		 * repeated log. Verify the opcode list before enabling commands.
++		 */
++		if (dev_is_pci(dev) && to_pci_dev(dev)->vendor == 0x8086 &&
++		    to_pci_dev(dev)->device == 0x0d93 &&
++		    to_pci_dev(dev)->class == 0x050210 &&
++		    mds->cxlds.cxl_mbox.payload_size == 2048 &&
++		    size > mds->cxlds.cxl_mbox.payload_size &&
++		    size % canonical_bytes == 0) {
++			dev_info(dev, "IV-A Cylon repeated CEL: %u bytes\n", size);
++			size = canonical_bytes;
++			cylon_repeated_cel = true;
++		}
+ 
+ 		log = kvmalloc(size, GFP_KERNEL);
+ 		if (!log) {
+@@ -837,6 +861,24 @@
+ 		if (rc) {
+ 			kvfree(log);
+ 			goto out;
++		}
++
++		if (cylon_repeated_cel) {
++			const struct cxl_cel_entry *entries = (const void *)log;
++			int j;
++
++			if (size != canonical_bytes) {
++				rc = -EIO;
++				kvfree(log);
++				goto out;
++			}
++			for (j = 0; j < ARRAY_SIZE(cylon_cel_opcodes); j++) {
++				if (le16_to_cpu(entries[j].opcode) != cylon_cel_opcodes[j]) {
++					rc = -EIO;
++					kvfree(log);
++					goto out;
++				}
++			}
+ 		}
+ 
+ 		cxl_walk_cel(mds, size, log);

@@ -1,5 +1,7 @@
 # IV-A Page Search: sequential / parallel CMM-H preparation and SSD
 
+[Selective Page Search 사용법](#selective-page-search) · [IV-A Selective Page Search 실험 결과](#iv-a-selective-page-search-실험-결과)
+
 2026-11-30: **최소 가설 검증 6개 구성 × 10,000쿼리 × 1회**를 새로 실행했습니다.
 SSD Sync→Async 지연 28.10% 감소, CMM-H LatePrepare→SyncLoad 0.10% 증가,
 ParallelLoad→ParallelPrefetch 31.97% 감소를 관측했습니다. 각 비교에서 결과·검색 작업량·NAND 수는 같습니다.
@@ -92,13 +94,47 @@ W=4에서도 helper는 정확히 1개입니다. 새 병렬 모드는 `-W 4 --pag
 SSD는 `--page_mode ssd-async` 또는 `ssd-sync`로
 바꾸고 CMM-H NUMA/helper 옵션을 빼고 SSD graph 경로를 지정합니다.
 `--ssd_cache_mib`는 별도의 SSD FIFO 캐시 실험용이며 기본값 0입니다.
-IV-A CLI는 T=1, L2, Page Search, mem_L=0, node cache=0, SQ/reorder OFF를 강제하고
+IV-A 접근 모드는 T=1, L2, mem_L=0, node cache=0, SQ/reorder OFF를 강제하고
 기존 `--cmmh_beam_workers` 지정은 거부합니다. CPU를 생략하면 허용된 서로 다른 CPU를
 고르지만, 실제 실험에서는 vCPU와 host pCPU 매핑을 명시하고 검증하세요.
 
 호스트 RAM에서도 실행되므로 NUMA 번호만 지정했다고 CMM-H 배치가 증명되지는 않습니다.
 초기 staging은 8개 worker로 수행하며 측정 범위에서 제외합니다. device cache/EPT 상태,
 PFN residency, Next-N=0, host vCPU pinning은 아래 gate에서 외부 controller로 검증합니다.
+
+### Selective Page Search
+
+Selective Page Search는 Beam Search의 현재 라운드에서 target을 먼저 확장합니다.
+각 쿼리에서 target 페이지를 처음 방문했을 때, 같은 페이지의 후보 중 PQ 거리가 가까운
+노드를 최대 `--extra_k`개 더 확장합니다. 현재 라운드의 target과 이미 확장한 노드는
+후보에서 제외하며, PQ 거리가 같으면 노드 ID 순으로 선택합니다.
+
+`--extra_k` 기본값은 `0`이며, 같은 페이지 접근 정책에서는 Beam Search와 검색 순서와
+결과가 같습니다. 상한은 페이지당 레코드 수에서 1을 뺀 값입니다. 예를 들어 한 페이지에
+16개 레코드가 들어가는 BIGANN360M 인덱스는 `0`부터 `15`까지 지원합니다.
+
+아래는 CMM-H에서 identity 레이아웃을 검색하는 예시입니다. BNF/MARGO partition 인덱스는
+`--index_layout partition`과 해당 인덱스 경로를 지정합니다.
+
+```bash
+mkdir -p results
+build/page_search --storage_backend cmmh --page_mode late-load \
+  --search_mode selective --extra_k 8 --cmmh_numa_node 1 --search_first_cpu 0 \
+  --data_type uint8 --dist_fn l2 --index_layout identity \
+  --index_path_prefix /data/bigann360m --disk_file_path /data/bigann360m_disk.index \
+  --query_file /data/query.u8bin --gt_file /data/gt.bin \
+  -T 1 -W 4 -K 10 -L 300 --result_path results/selective-k8
+```
+
+SSD에서는 `--storage_backend ssd --page_mode ssd-sync`를 사용하고 `--cmmh_numa_node`를
+생략합니다. Beam 비교군은 같은 접근 모드와 입력에서 `--search_mode beam --graph_access_stats`를
+사용하며 `--extra_k`를 생략합니다. Original Page Search의 확장 비율은
+`--search_mode page --use_ratio 1.0`처럼 지정합니다.
+
+Selective에서는 그래프 접근 계측이 자동으로 켜집니다. `_graph_access.csv`에는 쿼리별
+그래프 접근량과 캐시라인 추정치를, trace를 켜면 `_graph_ranges.csv`에 표본 쿼리의 접근 범위를
+기록합니다. 계측 실행의 지연에는 계측 비용이 포함되며, 추정 그래프 접근량과 Cylon의 NAND
+읽기 카운터는 별도 지표입니다.
 
 ## 보존한 검색 순서와 메모리
 
@@ -158,3 +194,22 @@ origin이 검증되지 않은 helper/main NAND·re-fetch 값은 null로 남깁�
 [실험 controller 사용법](docs/DEVICE_RUNS.md), [실행 설정 예시](configs/iv-a.example.json),
 [사용자가 제공한 계획](docs/IV-A_IMPLEMENTATION_PLAN.md)을 참고하세요.
 이전 도구/모드의 설명은 [LEGACY.md](docs/LEGACY.md)에 보존했습니다.
+
+## IV-A Selective Page Search 실험 결과
+
+2026-12-03 BIGANN360M identity 인덱스로 Cylon CMM-H에서 Beam Search, Original Page Search,
+Selective Page Search를 비교했습니다. 장치 용량은 96 GiB, 캐시는 4,915 MiB이며,
+10,000개 쿼리를 `T=1`, `W=4`, `K=10`으로 실행했습니다.
+
+- 32-query 스모크 9개와 `L=300` 파일럿 9개 조건을 완료했습니다.
+- `L=50, 100, 150, 200, 300, 400`의 스윕 30개 조건을 집계했습니다. VM 재시작 전 24개와
+  재시작 후 6개는 각 실행의 출처를 기록합니다.
+- 스윕에서 Recall@10 95% 기준으로 고른 대표 조건 5개를 각각 3회 반복했습니다. 조건별
+  Recall@10과 Top-K는 파일럿·스윕과 일치했고, NAND 읽기의 최대 차이는 쿼리당 0.0262회였습니다.
+
+| 자료 | 위치 |
+|---|---|
+| 결과 요약, 집계 CSV, 그래프 | [실험 결과](artifacts/iv-a-selective-2026-12-03/README.md) |
+| 실험 방법과 재현 명령 | [실험 방법](docs/iv-a-selective/experiment-method.md) |
+| 오류 원인, 해결 절차, 재검증 기록 | [오류 해결 기록](docs/iv-a-selective/troubleshooting.md) |
+| 단계별 원본 CSV·Top-K 바이너리·장치 카운터·스모크 trace | [원본 다운로드](https://github.com/ohdh95/page-search/releases/tag/iv-a-selective-2026-12-03) |

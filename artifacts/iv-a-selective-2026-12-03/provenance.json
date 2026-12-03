@@ -1,0 +1,56 @@
+{
+  "source_commit": "68e116ffc5874bf9d59d4c3570fc7e6325d76d78",
+  "application_sha256": "58aef87e20eb6d2753d3b96ec44f389321c977eafef78f7ccb0b4776d8729ae0",
+  "input_files": {
+    "graph": {
+      "path": "bigann360m_disk.index",
+      "bytes": 92160004096,
+      "sha256": "bfe0ce9bd3a1e1431ab5c88cdeceb4fd8973cecd350a037e4fa52e655e1d71ea"
+    },
+    "pq_codes": {
+      "path": "bigann360m_pq_compressed.bin",
+      "bytes": 11520000008,
+      "sha256": "07b383dc21b8f810fbfe20b4c8dfbb5c46a2a737ed0f985117f0f796fd64b546"
+    },
+    "pq_pivots": {
+      "path": "bigann360m_pq_pivots.bin",
+      "bytes": 135836,
+      "sha256": "04bd1e52af7ef14b08eef46c84ebdd87b8ea26d6e186659f83dceb7b5f902841"
+    },
+    "base": {
+      "path": "base.360M.u8bin",
+      "bytes": 46080000008,
+      "sha256": "4865f2bd6c6b2e14a5853ec3e66979bf288a87eb481ec47ac873a9b7732fe42b"
+    },
+    "query_file": {
+      "path": "query.public.10K.u8bin",
+      "bytes": 1280008,
+      "sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+    },
+    "ground_truth": {
+      "path": "bigann360m-gt.bin",
+      "bytes": 8000008,
+      "sha256": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de"
+    }
+  },
+  "device": {
+    "engine": "v2",
+    "snapshot_commit": "53ab65ec815473d75ad79a73192c667186997322",
+    "base_commit": "4f6fbc42e829e19ee18e87f686f6b2e36171a321",
+    "kernel_snapshot_commit": "c7892579bcfe438d583a3b26ec946b82fc248659",
+    "binary_sha256": "b47a0d98f26e086ce6cbe322c8499d00cd8691d9c49dc7b189096d6d91d7d91a",
+    "trace_source_sha256": {
+      "tracked.patch": "f09300c6f778c36bca82accbcefd8060b5aa716ef1573bb841387b06d4daef1c",
+      "CylonFEMU/hw/femu/ispass-trace.h": "1e962c73ca153dc66bf8c2004f58eb2a1f6a0fa8464c6ec4cd6d9318b584f46a",
+      "CylonFEMU/hw/femu/ispass-trace.c": "5f0a12e6646c1008c9b95965f3c735dacf2d7d6e5ab3139c0be4ac8298454772",
+      "CylonFEMU/hw/femu/ispass-trace-buffer.h": "764fded0bf3af73baaef07f923aecfede50abcf97c1b9150d59b9996e6cb058e"
+    },
+    "startup_patch_sha256": "46d6012a52491704a299fc4111a128eb1b32dc7e20ef49614240377d3296d6b5",
+    "host_kernel": "6.4.6-cylon-dualslot-fix"
+  },
+  "portable_controller_patch_sha256": "6ec6bbb5c51089645e885d2d11824f603bd4a9567533100cc50f277891904481",
+  "guest_kernel": {
+    "release": "6.12.7-iva",
+    "binary_sha256": "ef4b1da72a97a3426b901c6ec506ea8ebbc336316a2c780e4af4e636c326bf27"
+  }
+}

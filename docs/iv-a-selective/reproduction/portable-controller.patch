@@ -1,0 +1,2591 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ec95e2e..051608e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -205,9 +205,13 @@ add_executable(page_parallel_probe apps/page_parallel_probe.cpp)
+ target_compile_options(page_parallel_probe PRIVATE -march=native)
+ target_link_libraries(page_parallel_probe PRIVATE starling_page_search_core)
+ 
++add_executable(page_cylon_probe apps/page_cylon_probe.cpp)
++target_link_libraries(page_cylon_probe PRIVATE starling_page_search_core)
++
+ if(BUILD_TESTING)
+   add_test(NAME iv_a_analysis_controller COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/iv_a_tools_test.py)
+   add_test(NAME iv_a_native_controller COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/native_iv_a_test.py)
++  add_test(NAME iv_a_portable_cylon COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_portable_cylon.py)
+   add_test(NAME iv_a_parallel_probe COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/native_probe_test.py $<TARGET_FILE:page_parallel_probe>)
+   set_tests_properties(iv_a_parallel_probe PROPERTIES TIMEOUT 30)
+   add_test(NAME nand_counter_control COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_nand_counters.py)
+diff --git a/apps/page_cylon_probe.cpp b/apps/page_cylon_probe.cpp
+new file mode 100644
+index 0000000..bbfef1c
+--- /dev/null
++++ b/apps/page_cylon_probe.cpp
+@@ -0,0 +1,77 @@
++#include "cmmh_index_backing.h"
++
++#include <array>
++#include <cstdint>
++#include <filesystem>
++#include <fstream>
++#include <iostream>
++#include <stdexcept>
++#include <string>
++
++#include <pthread.h>
++
++namespace {
++constexpr size_t page_bytes = 4096;
++constexpr std::array<unsigned char, 3> sample_values = {0x21, 0x62, 0xc3};
++
++void wait_for(const char *gate) {
++  std::string received;
++  if (!std::getline(std::cin, received) || received != gate)
++    throw std::runtime_error(std::string("expected ") + gate);
++}
++
++void expect_value(const volatile unsigned char *memory, size_t page) {
++  if (memory[page * page_bytes] != sample_values[page])
++    throw std::runtime_error("Cylon read returned unexpected data");
++}
++}  // namespace
++
++int main(int argc, char **argv) {
++  try {
++    if (argc == 2 && std::string(argv[1]) == "--help") {
++      std::cout << "Usage: page_cylon_probe CMMH_NODE GUEST_CPU NEW_INPUT_FILE\n";
++      return 0;
++    }
++    if (argc != 4)
++      throw std::invalid_argument("Usage: page_cylon_probe CMMH_NODE GUEST_CPU NEW_INPUT_FILE");
++    const int node = std::stoi(argv[1]);
++    const int cpu = std::stoi(argv[2]);
++    if (node < 0 || cpu < 0 || cpu >= CPU_SETSIZE || std::filesystem::exists(argv[3]))
++      throw std::invalid_argument("invalid node, CPU, or input path");
++
++    {
++      std::ofstream out(argv[3], std::ios::binary);
++      out.exceptions(std::ios::badbit | std::ios::failbit);
++      std::array<unsigned char, page_bytes> bytes;
++      for (const auto value : sample_values) {
++        bytes.fill(value);
++        out.write(reinterpret_cast<const char *>(bytes.data()), bytes.size());
++      }
++    }
++    diskann::CmmhIndexBacking backing(node, sample_values.size() * page_bytes);
++    backing.stage_file(argv[3]);
++
++    cpu_set_t mask;
++    CPU_ZERO(&mask);
++    CPU_SET(cpu, &mask);
++    if (pthread_setaffinity_np(pthread_self(), sizeof(mask), &mask))
++      throw std::runtime_error("probe CPU pinning failed");
++
++    const auto *memory = reinterpret_cast<const volatile unsigned char *>(backing.data());
++    for (const std::string phase : {"initial", "after-clear"}) {
++      backing.emit_verification_hooks(std::cout, phase);
++      std::cout << "PROBE_READY case=" << phase << std::endl;
++      wait_for("GO");
++      expect_value(memory, 1);
++      if (phase == "initial") {
++        expect_value(memory, 1);
++        expect_value(memory, 2);
++      }
++      std::cout << "PROBE_MEASURED case=" << phase << std::endl;
++      wait_for("SAVE");
++    }
++  } catch (const std::exception &error) {
++    std::cerr << error.what() << '\n';
++    return 1;
++  }
++}
+diff --git a/configs/portable-cmmh-360m.example.json b/configs/portable-cmmh-360m.example.json
+new file mode 100644
+index 0000000..9a32d52
+--- /dev/null
++++ b/configs/portable-cmmh-360m.example.json
+@@ -0,0 +1,32 @@
++{
++  "name": "iv-a-cylon-360m",
++  "qemu": "/absolute/work/build/femu/qemu-system-x86_64",
++  "qemu_img": "/absolute/work/build/femu/qemu-img",
++  "qemu_sha256": "REPLACE_WITH_NEW_DEVICE_BINARY_SHA256",
++  "bios": "/absolute/work/worktrees/cylon-v2/nextn-4f6fbc42/source/CylonFEMU/pc-bios",
++  "base_image": "/absolute/work/vm/ubuntu-cloud.img",
++  "base_image_sha256": "REPLACE_WITH_VERIFIED_IMAGE_SHA256",
++  "cloud_seed": "/absolute/work/vm/seed.iso",
++  "share": "/absolute/work/data/bigann360m",
++  "reservation": "/absolute/work/config/verified-host-reservation.json",
++  "reservation_lock": "/absolute/work/vm/cylon-reservation.lock",
++  "hpa": null,
++  "numa_node": null,
++  "cpu_pools": {
++    "vcpus": [],
++    "ftl": [],
++    "pollers": [],
++    "control": []
++  },
++  "ssh": {
++    "port": 22290,
++    "user": "iva",
++    "key": "/absolute/work/vm/client-ed25519",
++    "known_hosts": "/absolute/work/vm/known_hosts",
++    "known_hosts_sha256": "REPLACE_WITH_VERIFIED_KNOWN_HOSTS_SHA256"
++  },
++  "guest_sudo": true,
++  "guest_input": "/mnt/iva-inputs",
++  "dram_node": 0,
++  "guest_timeout_seconds": 1800
++}
+diff --git a/scripts/iv_a_native/counters.py b/scripts/iv_a_native/counters.py
+index 8956195..5a1574a 100644
+--- a/scripts/iv_a_native/counters.py
++++ b/scripts/iv_a_native/counters.py
+@@ -45,7 +45,7 @@ def normalize(backend, raw, queries, raw_file, configuration_verified):
+ class Adapter:
+     """Transport supplied by authenticated ResearchHost. All operations are gated."""
+     def __init__(self, host):
+-        self.host=host;self.backend=host.backend;self.active=False;self.trace_active=False;self.tag=14000000
++        self.host=host;self.backend=host.backend;self.active=False;self.trace_active=False;self.tag=getattr(host.C,'initial_window_tag',14000000) if host.backend=='cmmh' else 14000000
+ 
+     def read(self, directory, name):
+         if self.backend=='cmmh':
+diff --git a/scripts/iv_a_native/host.py b/scripts/iv_a_native/host.py
+index 8f6a9ff..0cfdea4 100644
+--- a/scripts/iv_a_native/host.py
++++ b/scripts/iv_a_native/host.py
+@@ -156,9 +156,11 @@ class ResearchHost:
+         request=dict(pid=stream.pid,binary=config['guest_binary'],backend=self.backend,graph=config['graph'],backing=backing,
+             cmmh_node=config.get('cmmh_node'),dram_node=config['dram_node'],cmmh_gpa_base=config.get('cmmh_gpa_base'),cmmh_bytes=config.get('cmmh_bytes'),
+             sample_all_pages=config.get('sample_all_pages',False))
+-        memory=json.loads(self.remote(['python3','-c',Path(__file__).with_name('guest_memory.py').read_text(),json.dumps(request)]))
++        memory=self.guest_memory(Path(__file__).with_name('guest_memory.py').read_text(),request)
+         result=dict(status='ok',guest=guest,host=host,ftl_pollers=controls,memory=memory,auxiliary_guest_affinities=aux)
+         save(Path(unit)/'placement.json',result);return result
++    def guest_memory(self,script,request):
++        return json.loads(self.remote(['python3','-c',script,json.dumps(request)]))
+     def upload(self,source,target):
+         script='import sys;f=open(sys.argv[1],"xb");f.write(sys.stdin.buffer.read());f.close()'
+         with Path(source).open('rb') as f:
+diff --git a/scripts/iv_a_native/portable_host.py b/scripts/iv_a_native/portable_host.py
+new file mode 100644
+index 0000000..8bb1989
+--- /dev/null
++++ b/scripts/iv_a_native/portable_host.py
+@@ -0,0 +1,120 @@
++"""Native runner adapter for a locally launched, independently attested Cylon VM."""
++import fcntl
++import json
++import os
++from pathlib import Path
++
++from portable_cylon import process
++from portable_cylon.device_control import DeviceControl
++from portable_cylon.guest import Guest, digest_file
++from portable_cylon.qmp import Qmp
++from .counters import save
++from .host import ResearchHost
++
++
++class PortableHost(ResearchHost):
++    CPU = process
++
++    def __init__(self, config, out):
++        self.config = config
++        self.backend = config['backend']
++        if self.backend != 'cmmh':
++            raise ValueError('the portable host adapter requires CMM-H')
++        self.runtime = Path(config['runtime']).resolve(strict=True)
++        self.out = Path(out)
++        if self.runtime.stat().st_uid != os.getuid() or self.runtime.stat().st_mode & 0o022:
++            raise ValueError('unsafe ownership or permissions on the Cylon runtime')
++        self.launch = json.loads((self.runtime / 'launch.json').read_text())
++        self.pin = json.loads((self.runtime / 'pinning.json').read_text())
++        self.guest_info = json.loads((self.runtime / 'guest.json').read_text())
++        self.expected = self.launch['process']
++        self.pid = self.expected['pid']
++        self.path = '/machine/peripheral/femu-cxlssd'
++        self.q = None
++        self.lock = None
++        try:
++            if (self.launch['schema'] != 'portable-cmmh-v1' or self.launch['runtime'] != str(self.runtime)
++                    or self.pin['pid'] != self.pid or self.pin['owner_uid'] != self.expected['uid']
++                    or self.pin['start_ticks'] != self.expected['start_ticks']):
++                raise ValueError('portable launch and pinning provenance mismatch')
++            fd = os.open(self.runtime / 'control.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
++            self.lock = os.fdopen(fd, 'r+')
++            fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            process.require_process(self.expected)
++            qmp_path = Path(self.launch['qmp'])
++            if qmp_path.parent != self.runtime:
++                raise ValueError('portable QMP endpoint must belong to the recorded runtime')
++            self.q = Qmp(qmp_path, self.expected,
++                         allow_initial_root=self.launch.get('initial_root', False))
++            self.validate()
++            self.guest = Guest(self.launch['ssh'])
++            self.verify_guest_devices()
++            for key in ('cmmh_gpa_base', 'cmmh_bytes', 'cmmh_node', 'dram_node'):
++                if self.guest_info[key] != config[key]:
++                    raise ValueError(f'guest {key} differs from the session configuration')
++            provenance = json.loads(Path(config['device_provenance']).read_text())
++            actual = digest_file(self.expected['exe'])
++            if actual != self.launch['binary_sha256'] or actual != provenance['binary_sha256']:
++                raise ValueError('QEMU executable differs from the verified device build')
++            self.C = DeviceControl(self, self.guest_info, config['expected_device'],
++                                   config.get('fast_staging', False))
++            for name, record in (('runtime-launch', self.launch), ('runtime-pinning', self.pin),
++                                 ('runtime-guest', self.guest_info), ('device-provenance', provenance)):
++                save(self.out / f'{name}.json', record)
++        except BaseException:
++            self.close()
++            raise
++
++    def validate(self):
++        process.require_process(self.expected)
++        if self.q.command('query-name')['name'] != self.launch['name']:
++            raise ValueError('QMP reported the wrong VM name')
++        if self.q.command('query-status')['status'] != 'running':
++            raise ValueError('Cylon VM is not running')
++        if int(Path('/proc/sys/kernel/tainted').read_text()) != self.config['expected_host_taint']:
++            raise ValueError('host kernel taint changed')
++        for tid, mask in self.pin['affinities'].items():
++            task = Path(f'/proc/{self.pid}/task/{tid}')
++            if (process.proc_stat(task / 'stat')['start_ticks'] != self.pin['thread_start_ticks'][tid]
++                    or os.sched_getaffinity(int(tid)) != set(mask)):
++                raise ValueError(f'Cylon TID {tid} identity or CPU affinity changed')
++
++    def verify_guest_devices(self):
++        observed = self.guest.discover(self.guest_info)
++        if any(self.guest_info.get(key) != value for key, value in observed.items()):
++            raise ValueError('CXL region or guest boot identity differs from launch evidence')
++
++    def guest_privileged(self, args):
++        if self.launch['guest_sudo']:
++            return ['sudo', '-n', '--', *args]
++        return args
++
++    def guest_memory(self, script, request):
++        return json.loads(self.remote(self.guest_privileged(['/usr/bin/python3', '/usr/local/libexec/iva-guest-memory.py', json.dumps(request)])))
++
++    def verify_configuration(self, unit):
++        evidence = super().verify_configuration(unit)
++        additional = {'pgs_per_blk': 256, 'blks_per_pl': 1536, 'pls_per_lun': 1,
++                      'pg_wr_lat': 200000, 'blk_er_lat': 2000000,
++                      'multipoller_enabled': 1, 'cxl-stats-map-digest': False,
++                      'bdev_offset': self.launch['hpa'], 'hpa_base': self.launch['hpa']}
++        actual = {name: self.q.command('qom-get', self.property(name)) for name in additional}
++        if actual != additional:
++            raise ValueError(f'additional Cylon geometry does not match: {actual!r}')
++        save(Path(unit) / 'additional-device-properties.json', actual)
++        return evidence
++
++    def remote(self, args, timeout=120):
++        return self.guest.remote(args, timeout=timeout)
++
++    def upload(self, source, target):
++        return self.guest.upload(source, target)
++
++    def fetch(self, source, target):
++        return self.guest.fetch(source, target)
++
++    def stream(self, args, binary, directory):
++        return self.guest.stream(args, binary, directory)
++
++    def cpu(self):
++        return process.snapshot(self.pid)
+diff --git a/scripts/portable_cylon/__init__.py b/scripts/portable_cylon/__init__.py
+new file mode 100644
+index 0000000..e18761a
+--- /dev/null
++++ b/scripts/portable_cylon/__init__.py
+@@ -0,0 +1 @@
++"""Portable Cylon V2 host controls for the IV-A retained session."""
+diff --git a/scripts/portable_cylon/check_host.sh b/scripts/portable_cylon/check_host.sh
+new file mode 100755
+index 0000000..14ef58e
+--- /dev/null
++++ b/scripts/portable_cylon/check_host.sh
+@@ -0,0 +1,17 @@
++#!/usr/bin/env bash
++# Run as the experiment user. This check never opens either character device.
++set -euo pipefail
++uname -r
++printf 'boot_id: '
++cat /proc/sys/kernel/random/boot_id
++tr ' ' '\n' < /proc/cmdline | grep -E '^memmap=' || true
++ls -l /dev/kvm /dev/mem
++for device in /dev/kvm /dev/mem; do
++    if [[ -r "$device" && -w "$device" ]]; then
++        printf '%s: read/write permissions present\n' "$device"
++    else
++        printf '%s: current account lacks read/write permissions\n' "$device"
++    fi
++done
++printf 'memlock soft limit (KiB): '
++ulimit -l
+diff --git a/scripts/portable_cylon/config.py b/scripts/portable_cylon/config.py
+new file mode 100644
+index 0000000..dbacbbd
+--- /dev/null
++++ b/scripts/portable_cylon/config.py
+@@ -0,0 +1,106 @@
++"""Assemble a native IV-A config from validated launch and input records."""
++import argparse
++import json
++from pathlib import Path, PurePosixPath
++import re
++
++from iv_a_native.counters import save
++from .guest import Guest, require_guest_path
++from .launch import DEVICE_BYTES, EXPECTED_DEVICE, verify_input_mount
++
++
++def prepared(runtime, device_path, input_path, guest_binary, guest_probe, output, main_cpu, gate_timeout):
++    launch, pin, guest_info = (json.loads((runtime / name).read_text())
++                               for name in ('launch.json', 'pinning.json', 'guest.json'))
++    device, inputs = (json.loads(path.read_text()) for path in (device_path, input_path))
++    if (launch['schema'] != 'portable-cmmh-v1' or launch['runtime'] != str(runtime)
++            or pin['pid'] != launch['process']['pid'] or pin['start_ticks'] != launch['process']['start_ticks']
++            or launch['device'] != EXPECTED_DEVICE or launch['binary_sha256'] != device['binary_sha256']):
++        raise ValueError('runtime, pinning and device evidence do not correspond to the 96 GiB Cylon VM')
++    dimensions = {'schema': 'bigann-identity-input-v1', 'rows': 360_000_000, 'query_count': 10_000,
++                  'dimension': 128, 'pq_chunks': 32, 'layout': 'identity', 'data_type': 'uint8'}
++    if any(inputs[key] != value for key, value in dimensions.items()):
++        raise ValueError('native experiment requires the validated BIGANN360M identity/PQ32 input')
++    if guest_info['cmmh_bytes'] != DEVICE_BYTES or guest_info['cmmh_node'] == guest_info['dram_node']:
++        raise ValueError('invalid guest CMM-H range or NUMA nodes')
++    gpa = guest_info['cmmh_gpa_base']
++    if type(gpa) is not int or gpa <= 0 or gpa % 4096 or gpa + DEVICE_BYTES > 2**64:
++        raise ValueError('invalid observed guest physical address')
++    observed_cpus = sorted(map(int, pin['vcpu_tids']))
++    if observed_cpus != list(range(16)) or main_cpu not in observed_cpus or gate_timeout <= 0:
++        raise ValueError('invalid guest CPU or measurement gate timeout')
++    for path in (guest_binary, guest_probe, output):
++        require_guest_path(path)
++    ssh = Guest(launch['ssh'])
++    verify_input_mount(ssh, guest_info['input_mount'])
++    mount = PurePosixPath(guest_info['input_mount'])
++    if any(PurePosixPath(path).is_relative_to(mount) for path in (guest_binary, guest_probe, output)):
++        raise ValueError('guest executables and results must reside on ordinary guest storage')
++    try:
++        ssh.remote(['test', '!', '-e', output])
++    except RuntimeError:
++        raise ValueError('guest experiment output is unavailable or already exists') from None
++    files = {}
++    for name in ('graph', 'pq_codes', 'pq_pivots', 'query_file', 'ground_truth', 'medoids', 'centroids'):
++        info = inputs['files'].get(name)
++        if info is None:
++            if name in ('medoids', 'centroids'):
++                continue
++            raise ValueError(f'missing input provenance for {name}')
++        dest = str(mount / Path(info['path']).name)
++        size = int(ssh.remote(['stat', '--format=%s', '--', dest]))
++        digest = ssh.remote(['sha256sum', '--', dest], timeout=900).decode().split()[0]
++        if size != info['bytes'] or digest != info['sha256']:
++            raise ValueError(f'guest input {name} checksum or byte count mismatch')
++        files[name] = dest
++    graph = files['graph']
++    if not graph.endswith('_disk.index'):
++        raise ValueError('unsupported guest graph filename')
++    prefix = graph[:-len('_disk.index')]
++    if files['pq_codes'] != prefix + '_pq_compressed.bin' or files['pq_pivots'] != prefix + '_pq_pivots.bin':
++        raise ValueError('guest index and PQ filenames must share the same DiskANN prefix')
++    application = {}
++    library_dir = "/opt/iva-cylon/lib"
++    environment = ["env", "LD_LIBRARY_PATH=" + library_dir]
++    for key, binary in (('page_search', guest_binary), ('page_cylon_probe', guest_probe)):
++        digest = ssh.remote(['sha256sum', '--', binary]).decode().split()[0]
++        libs = ssh.remote([*environment, 'ldd', binary]).decode()
++        ssh.remote([*environment, binary, '--help'])
++        if not re.fullmatch(r'[0-9a-f]{64}', digest) or 'not found' in libs:
++            raise ValueError(f'incomplete guest {key} ABI or checksum evidence')
++        application[key] = {'path': binary, 'sha256': digest, 'ldd': libs}
++    return {
++        'backend': 'cmmh', 'host_adapter': 'portable-cmmh-v1', 'runtime': str(runtime),
++        'device_provenance': str(device_path), 'input_provenance': str(input_path),
++        'application_binary_sha256': application['page_search']['sha256'],
++        'probe_binary_sha256': application['page_cylon_probe']['sha256'],
++        'application_provenance': application, 'guest_library_dir': library_dir, 'guest_binary': guest_binary,
++        'guest_probe_binary': guest_probe, 'guest_output': output, 'index_prefix': prefix,
++        'graph': graph, 'query_file': files['query_file'], 'ground_truth': files['ground_truth'],
++        'index_layout': 'identity', 'main_cpu': main_cpu,
++        'allowed_guest_cpus': observed_cpus, 'auxiliary_guest_cpus': [cpu for cpu in observed_cpus if cpu != main_cpu],
++        'helper_cpus': [], 'dram_node': guest_info['dram_node'], 'cmmh_node': guest_info['cmmh_node'],
++        'cmmh_bytes': DEVICE_BYTES, 'cmmh_gpa_base': gpa, 'expected_host_taint': launch['host_taint'],
++        'query_count': 10000, 'smoke_queries': 32, 'repetitions': 1,
++        'trace_capacity': 2000000, 'gate_timeout_seconds': gate_timeout,
++        'W': 4, 'L': 300, 'K': 10, 'T': 1, 'next_n': 0, 'expected_device': EXPECTED_DEVICE,
++    }
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    for name in ('runtime', 'device', 'input', 'output'):
++        p.add_argument('--' + name, required=True, type=Path)
++    for name in ('guest-binary', 'guest-probe', 'guest-output'):
++        p.add_argument('--' + name, required=True)
++    p.add_argument('--main-cpu', required=True, type=int)
++    p.add_argument('--gate-timeout', required=True, type=int)
++    a = p.parse_args()
++    config = prepared(a.runtime.resolve(strict=True), a.device.resolve(strict=True),
++                      a.input.resolve(strict=True), a.guest_binary, a.guest_probe,
++                      a.guest_output, a.main_cpu, a.gate_timeout)
++    save(a.output, config)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/portable_cylon/device_control.py b/scripts/portable_cylon/device_control.py
+new file mode 100644
+index 0000000..53dc4de
+--- /dev/null
++++ b/scripts/portable_cylon/device_control.py
+@@ -0,0 +1,215 @@
++"""Quiesced Cylon V2 control through its guest CXL mailbox and QOM."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import stat
++
++from iv_a_native.counters import save
++
++DEVICE_PATH = '/machine/peripheral/femu-cxlssd'
++HEADER = re.compile(r'NAND size: (\d+) MB, Buffer size: (\d+) MB, eviction: ([A-Za-z0-9_-]+), '
++                    r'prefetch: (\d+), way: (\d+), == (\d+) ==')
++FIELD_SETS = (
++    ('CXL path: ', 'path', 'mmio_read_callbacks skip_ftl_bypasses mapped_nand_reads '
++                           'unmapped_read_alloc_writes modeled_nand_wait_ns'),
++    ('CXL pending fill: ', 'pending', 'demand_joins completions inflight_peak pending'),
++    ('CXL Next-N async: ', 'prefetch', 'scheduled completed nand_reads modeled_nand_wait_ns demand_joins'),
++    ('CXL Next-N skips: ', 'skips', 'resident inflight invalid unmapped inflight_cap slot_reservation'),
++    ('CXL TLB batch: ', 'tlb_accounting', 'pages flushes windows'),
++)
++MAX_LOG_DELTA = 2 * 1024 * 1024
++
++
++def parse_window(text, tag, expected):
++    lines = text.splitlines()
++    if not text.endswith('\n') or len(lines) != 12:
++        raise ValueError('expected exactly one complete Cylon counter window')
++    header = HEADER.fullmatch(lines[0])
++    if header is None:
++        raise ValueError('invalid Cylon counter header')
++    nand, cache, policy, degree, ways, actual_tag = header.groups()
++    geometry = {'device_mib': int(nand), 'cache_mib': int(cache), 'cache_policy': policy,
++                'next_n': int(degree), 'cache_ways': int(ways)}
++    if int(actual_tag) != tag or any(expected[key] != value for key, value in geometry.items()):
++        raise ValueError('Cylon counter tag or geometry mismatch')
++    entries = re.fullmatch(r'Entry cnt: (\d+)/(\d+)', lines[1])
++    if entries is None:
++        raise ValueError('invalid resident page counts')
++    resident, capacity = map(int, entries.groups())
++    if resident > capacity or capacity != int(cache) * (1 << 20) // expected['page_bytes']:
++        raise ValueError('Cylon resident page capacity differs from its configured cache')
++    patterns = (r'Buffer read: (\d+) hit/ (\d+) miss',
++                r'Buffer write: (\d+) hit/ (\d+) miss',
++                r'Buffer ops: (\d+) insert/ (\d+) evict')
++    totals = {}
++    for offset, (name, pattern) in enumerate(zip(('read', 'write', 'ops'), patterns), 2):
++        result = re.fullmatch(pattern, lines[offset])
++        if result is None:
++            raise ValueError(f'invalid Cylon buffer {name} counts')
++        totals[name] = list(map(int, result.groups()))
++    victims = re.fullmatch(r'Victim LPNs \((\d+) captured, (\d+) dropped\):((?: \d+)*)', lines[5])
++    if victims is None:
++        raise ValueError('invalid Cylon victim list')
++    victim_lpns = list(map(int, victims[3].split()))
++    if len(victim_lpns) != int(victims[1]):
++        raise ValueError('Cylon victim list length mismatch')
++    result = {'tag': tag, 'degree': int(degree), 'resident_pages': resident,
++              'capacity_pages': capacity, 'geometry': geometry, 'buffer_totals': totals,
++              'victim_lpns': victim_lpns, 'victim_dropped': int(victims[2])}
++    for offset, (prefix, key, fields) in enumerate(FIELD_SETS, 6):
++        names = fields.split()
++        pattern = re.escape(prefix) + ' '.join(re.escape(name) + r'=(\d+)' for name in names)
++        match = re.fullmatch(pattern, lines[offset])
++        if match is None:
++            raise ValueError(f'invalid or missing Cylon {key} counters')
++        result[key] = dict(zip(names, map(int, match.groups())))
++    if lines[11] != 'FTL mapping digest: disabled (no mapping scan)':
++        raise ValueError('Cylon counter digest must be disabled for this experiment')
++    result['total_nand_reads'] = result['path']['mapped_nand_reads'] + result['prefetch']['nand_reads']
++    return result
++
++
++class DeviceControl:
++    def __init__(self, host, guest, expected, staging_fast=False):
++        self.host = host
++        self.guest = guest
++        self.expected = expected
++        self.staging_fast = staging_fast
++        self.log = host.runtime / 'cxlssd_buffer.txt'
++        self.initial_window_tag = self._last_tag()
++        if not re.fullmatch(r'mem\d+', guest['memdev']) or not re.fullmatch(r'/dev/nvme\d+', guest['nvme']):
++            raise ValueError('invalid guest CXL/NVMe device identifiers')
++        if type(guest['lsa_bytes']) is not int or guest['lsa_bytes'] < 0:
++            raise ValueError('invalid guest label storage size')
++        self.label_limit = min(guest['lsa_bytes'], 2**32)
++        self.label_bound = 'guest_identify'
++        if (self.label_limit == 0 and expected['engine'] == 'v2'
++                and expected['device_mib'] == 98304 and guest['cmmh_bytes'] == 96 << 30):
++            # FEMU reports the CXL backing capacity in IDENTIFY's 32-bit
++            # LSA field, truncating 96 GiB to zero. GET_LSA bounds against the
++            # full backing, but the experiment only needs a small tag range.
++            self.label_limit = 4096
++            self.label_bound = 'cylon_v2_96gib_identify_truncation'
++        if self.label_limit < 2:
++            raise ValueError('invalid guest label storage size')
++
++    def _open_log(self):
++        fd = os.open(self.log, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++        stream = os.fdopen(fd, 'rb')
++        mode = os.fstat(fd)
++        if not stat.S_ISREG(mode.st_mode) or mode.st_uid != os.getuid():
++            stream.close()
++            raise ValueError('Cylon counter log must be a regular file owned by the controller user')
++        return stream
++
++    def _last_tag(self):
++        try:
++            with self._open_log() as stream:
++                return max((int(entry[6]) for row in stream
++                            if (entry := HEADER.fullmatch(row.decode().rstrip('\n')))), default=0)
++        except FileNotFoundError:
++            return 0
++
++    def _require_quiesced(self, quiesced):
++        if quiesced is not True:
++            raise ValueError('Cylon controls require a parked workload')
++        self.host.validate()
++
++    def _labels(self, size, tag):
++        if not 0 <= tag <= self.label_limit - size:
++            raise ValueError('Cylon label offset exceeds the guest device bounds')
++        cmd = self.host.guest_privileged(['/usr/bin/cxl', 'read-labels', self.guest['memdev'],
++                                         f'--size={size}', f'--offset={tag}'])
++        response = self.host.remote(cmd)
++        if len(response) != size:
++            raise ValueError('Cylon label read returned an unexpected byte count')
++        return {'command': cmd, 'response_bytes': size, 'response_sha256': hashlib.sha256(response).hexdigest(),
++                'label_bound': self.label_bound, 'label_limit_bytes': self.label_limit}
++
++    def window_stats(self, q, runtime, engine, tag, output_prefix, *, quiesced=False):
++        self._require_quiesced(quiesced)
++        if q is not self.host.q or Path(runtime) != self.host.runtime or engine != 'v2':
++            raise ValueError('Cylon counter request does not match the validated runtime')
++        if tag <= self.initial_window_tag:
++            raise ValueError('Cylon counter tag must be unique within the runtime')
++        try:
++            log = self._open_log()
++        except FileNotFoundError:
++            log = None
++        try:
++            if log is not None:
++                log.seek(0, os.SEEK_END)
++                before = os.fstat(log.fileno())
++            receipt = self._labels(1, tag)
++            with self._open_log() as current:
++                if log is not None:
++                    after = os.fstat(current.fileno())
++                    if (after.st_dev, after.st_ino) != (before.st_dev, before.st_ino):
++                        raise ValueError('Cylon counter log changed identity')
++                    current.seek(before.st_size)
++                data = current.read(MAX_LOG_DELTA + 1)
++        finally:
++            if log is not None:
++                log.close()
++        if len(data) > MAX_LOG_DELTA:
++            raise ValueError('unexpectedly large Cylon counter window')
++        raw_path = Path(str(output_prefix) + '.txt')
++        with raw_path.open('xb') as stream:
++            stream.write(data)
++        raw = parse_window(data.decode(), tag, self.expected)
++        self.initial_window_tag = tag
++        save(Path(str(output_prefix) + '.json'), {'raw': raw, 'receipt': receipt})
++        return {'raw': raw}
++
++    def clear(self, *, quiesced=False):
++        self._require_quiesced(quiesced)
++        receipt = self._labels(2, 0)
++        return (json.dumps(receipt, indent=2) + '\n').encode()
++
++    def delay(self, fast, *, quiesced=False):
++        self._require_quiesced(quiesced)
++        if fast and not self.staging_fast:
++            return {'timing': 'unchanged', 'detail': 'staging at normal timing'}
++        self.host.verify_guest_devices()
++        command = self.host.guest_privileged(['/usr/sbin/nvme', 'admin-passthru', self.guest['nvme'],
++                                             '--opcode=0xef', f'--cdw10={4 if fast else 3}'])
++        output = self.host.remote(command)
++        return {'command': command, 'timing': 'disabled' if fast else 'normal',
++                'stdout': output.decode(errors='replace')}
++
++    def trace(self, q, action, path=None, capacity=2_000_000, *, quiesced=False):
++        self._require_quiesced(quiesced)
++        if q is not self.host.q or action not in ('start', 'stop'):
++            raise ValueError('invalid Cylon trace request')
++        properties = {'path': DEVICE_PATH, 'property': 'ispass-trace'}
++        def status():
++            result = json.loads(q.command('qom-get', properties))
++            if (result['schema'] != 'ispass-trace-control-v1'
++                    or result['clock_domain'] != 'host' or result['clock'] != 'CLOCK_MONOTONIC_RAW'
++                    or type(result['enabled']) is not bool):
++                raise ValueError('unexpected Cylon trace control schema')
++            for key in ('epoch', 'capacity', 'attempted', 'dropped', 'clock_errors'):
++                if type(result[key]) is not int or result[key] < 0:
++                    raise ValueError(f'invalid Cylon trace {key}')
++            return result
++        before = status()
++        if action == 'start':
++            path = Path(path).resolve()
++            if not path.is_relative_to(self.host.out.resolve()) or path.exists():
++                raise ValueError('Cylon trace must write a fresh cohort output')
++            if before['enabled'] or type(capacity) is not int or not 1 <= capacity <= 10_000_000:
++                raise ValueError('invalid start for Cylon trace')
++            value = f'start:{capacity}:{path}'
++        else:
++            if not before['enabled']:
++                raise ValueError('Cylon trace is not active')
++            value = 'stop'
++        q.command('qom-set', {**properties, 'value': value})
++        result = status()
++        if (result['enabled'] != (action == 'start') or result['dropped'] or result['clock_errors']
++                or (action == 'start' and (result['epoch'] <= before['epoch'] or result['capacity'] != capacity))
++                or (action == 'stop' and result['epoch'] != before['epoch'])):
++            raise ValueError('Cylon trace control transition or counters are invalid')
++        return result
+diff --git a/scripts/portable_cylon/guest.py b/scripts/portable_cylon/guest.py
+new file mode 100644
+index 0000000..5f652de
+--- /dev/null
++++ b/scripts/portable_cylon/guest.py
+@@ -0,0 +1,278 @@
++"""SSH transport and the line-oriented retained-session gate subprocess."""
++import hashlib
++import json
++import os
++from pathlib import Path, PurePosixPath
++import queue
++import re
++import shlex
++import subprocess
++import threading
++
++from iv_a_native.host import Protocol
++
++LAUNCH_APP = """
++import os, sys
++binary = sys.argv[1]
++argv = sys.argv[2:]
++if not os.path.isabs(binary) or os.path.realpath(binary) != binary or argv.count(binary) != 1:
++    raise ValueError('unexpected guest executable')
++start = open('/proc/self/stat').read().rsplit(')', 1)[1].split()[19]
++print(f'PAPER06_GUEST_PID pid={os.getpid()} start_ticks={start}', flush=True)
++os.execvp(argv[0], argv)
++"""
++STOP_APP = """
++import os, select, signal, sys
++pid, started, binary = int(sys.argv[1]), sys.argv[2], sys.argv[3]
++try:
++    fd = os.pidfd_open(pid)
++except ProcessLookupError:
++    sys.exit(0)
++try:
++    proc = f'/proc/{pid}'
++    current = open(proc + '/stat').read().rsplit(')', 1)[1].split()[19]
++    if current != started or os.readlink(proc + '/exe') != binary or os.stat(proc).st_uid != os.getuid():
++        raise ValueError('guest cleanup target identity mismatch')
++    signal.pidfd_send_signal(fd, signal.SIGTERM)
++    poll = select.poll()
++    poll.register(fd, select.POLLIN)
++    if not poll.poll(5000):
++        signal.pidfd_send_signal(fd, signal.SIGKILL)
++        if not poll.poll(3000):
++            raise TimeoutError('authenticated guest process did not exit')
++except (FileNotFoundError, ProcessLookupError):
++    pass
++finally:
++    os.close(fd)
++"""
++UPLOAD = """
++import hashlib, os, pathlib, sys, tempfile
++dest, expected = pathlib.Path(sys.argv[1]), sys.argv[2]
++fd, tmp = tempfile.mkstemp(prefix='.upload-', dir=dest.parent)
++try:
++    sha = hashlib.sha256()
++    with os.fdopen(fd, 'wb') as out:
++        while data := sys.stdin.buffer.read(1024 * 1024):
++            sha.update(data)
++            out.write(data)
++    if sha.hexdigest() != expected:
++        raise ValueError('upload SHA256 mismatch')
++    os.link(tmp, dest)
++    print(sha.hexdigest())
++finally:
++    os.unlink(tmp)
++"""
++DISCOVER = r"""
++import json, re, subprocess, sys
++from pathlib import Path
++region, memdev, dax, nvme = sys.argv[1:]
++for name, pattern in [(region, r'region\d+'), (memdev, r'mem\d+'), (dax, r'dax\d+\.\d+'), (nvme, r'/dev/nvme\d+')]:
++    if not re.fullmatch(pattern, name):
++        raise ValueError('invalid guest device identity')
++cxl = Path('/sys/bus/cxl/devices')
++region_path = (cxl / region).resolve(strict=True)
++mem_path = (cxl / memdev).resolve(strict=True)
++interleave = int((region_path / 'interleave_ways').read_text(), 0)
++if interleave != 1:
++    raise ValueError('the portable VM requires one CXL Type-3 target')
++def listed(*arguments):
++    output = json.loads(subprocess.check_output(['cxl', 'list', *arguments], text=True))
++    return [output] if isinstance(output, dict) else output
++regions = listed('--regions', '--region=' + region, '--targets')
++if len(regions) != 1 or regions[0]['region'] != region:
++    raise ValueError('could not uniquely identify the CXL region')
++mappings = regions[0]['mappings']
++if len(mappings) != 1 or mappings[0]['position'] != 0:
++    raise ValueError('CXL region has an unexpected mapping')
++mapping = mappings[0]
++target = (region_path / 'target0').read_text().strip()
++if target != mapping['decoder']:
++    raise ValueError('CXL region decoder differs from the kernel target')
++if 'memdev' in mapping:
++    if mapping['memdev'] != memdev:
++        raise ValueError('unexpected CXL memdev for region')
++else:
++    endpoints = listed('--endpoints', '--memdev=' + memdev)
++    if len(endpoints) != 1 or endpoints[0]['host'] != memdev or endpoints[0]['endpoint'].removeprefix('endpoint') != target.removeprefix('decoder').split('.')[0]:
++        raise ValueError('CXL endpoint does not match the memdev')
++dax_path = (Path('/sys/bus/dax/devices') / dax).resolve(strict=True)
++if region_path not in dax_path.parents or (dax_path / 'driver').resolve(strict=True).name != 'kmem':
++    raise ValueError('the region dax device must be bound to system RAM')
++cmmh_node = int((dax_path / 'target_node').read_text())
++cmmh = Path('/sys/devices/system/node') / f'node{cmmh_node}'
++if (cmmh / 'cpulist').read_text().strip() or not list(cmmh.glob('memory[0-9]*')):
++    raise ValueError('expected a CPU-less CMM-H memory node')
++online = [(m / 'state').read_text().strip() for m in cmmh.glob('memory[0-9]*')]
++if not any(state == 'online' for state in online):
++    raise ValueError('CMM-H memory blocks are offline')
++controllers = []
++for controller in Path('/sys/class/nvme').glob('nvme[0-9]*'):
++    if (controller / 'model').read_text().strip() == 'FEMU CXL-SSD Controller':
++        controllers.append('/dev/' + controller.name)
++if controllers != [nvme]:
++    raise ValueError('expected exactly one named FEMU CXL-SSD Controller')
++print(json.dumps(dict(region=region, memdev=memdev, dax=dax, nvme=nvme,
++    guest_boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
++    cmmh_gpa_base=int((region_path / 'resource').read_text(),0),
++    cmmh_bytes=int((region_path / 'size').read_text(),0),
++    cmmh_node=cmmh_node, lsa_bytes=int((mem_path / 'label_storage_size').read_text(),0),
++    online_blocks=online.count('online'))))
++"""
++
++
++def digest_file(path):
++    with Path(path).open('rb') as stream:
++        return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++
++def require_guest_path(path):
++    if not isinstance(path, str) or not path.startswith('/') or '..' in PurePosixPath(path).parts:
++        raise ValueError('guest path must be absolute and normalized')
++    if path != str(PurePosixPath(path)) or path.startswith('//'):
++        raise ValueError('guest path must be absolute and normalized')
++    return path
++
++
++class Guest:
++    def __init__(self, ssh):
++        port = ssh['port']
++        user = ssh['user']
++        key, known_hosts = Path(ssh['key']), Path(ssh['known_hosts'])
++        if not re.fullmatch(r'[a-z_][a-z0-9_-]*', user) or not 1024 <= port <= 65535:
++            raise ValueError('invalid guest SSH local port or user')
++        if not key.is_absolute() or not key.is_file() or not known_hosts.is_absolute() or not known_hosts.is_file():
++            raise ValueError('guest SSH key and pinned known_hosts file are required')
++        if digest_file(known_hosts) != ssh['known_hosts_sha256']:
++            raise ValueError('guest SSH host-key file changed')
++        self.prefix = [
++            'ssh', '-F', '/dev/null', '-T', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
++            '-o', 'GlobalKnownHostsFile=/dev/null', '-o', 'UpdateHostKeys=no',
++            '-o', 'IdentitiesOnly=yes', '-o', 'ConnectTimeout=8', '-o', 'ConnectionAttempts=1',
++            '-o', 'ServerAliveInterval=10', '-o', 'ServerAliveCountMax=3', '-p', str(port),
++            '-i', str(key), '-o', f'UserKnownHostsFile={shlex.quote(str(known_hosts))}', f'{user}@127.0.0.1',
++        ]
++
++    def command(self, args):
++        return [*self.prefix, shlex.join(args)]
++
++    def remote(self, args, timeout=120):
++        command = self.command(args)
++        result = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
++        if result.returncode:
++            error = result.stderr.decode(errors='replace').strip()[-2000:]
++            raise RuntimeError(f'guest command {args[0]} exited {result.returncode}: {error}')
++        return result.stdout
++
++    def upload(self, source, target):
++        require_guest_path(target)
++        expected = digest_file(source)
++        command = self.command(['python3', '-c', UPLOAD, target, expected])
++        with Path(source).open('rb') as stream:
++            result = subprocess.run(command, stdin=stream, capture_output=True, check=True, timeout=600)
++        if result.stdout.decode().strip() != expected:
++            raise ValueError('unexpected guest upload SHA256 receipt')
++
++    def fetch(self, source, target):
++        require_guest_path(source)
++        expected = self.remote(['sha256sum', '--', source]).decode().split()[0]
++        target = Path(target)
++        with target.open('xb') as stream:
++            subprocess.run(self.command(['cat', '--', source]), stdin=subprocess.DEVNULL,
++                           stdout=stream, stderr=subprocess.PIPE, check=True, timeout=600)
++        if digest_file(target) != expected:
++            raise ValueError('guest fetch SHA256 mismatch')
++
++    def stream(self, args, binary, directory):
++        require_guest_path(binary)
++        return Protocol(Stream(self, args, binary, directory))
++
++    def discover(self, expected):
++        cmd = ['python3', '-c', DISCOVER, *(expected[k] for k in ('region', 'memdev', 'dax', 'nvme'))]
++        return json.loads(self.remote(cmd))
++
++
++class Stream:
++    def __init__(self, guest, args, binary, directory):
++        self.queue = queue.Queue()
++        self.lines = []
++        self.pid = None
++        self.started = None
++        self.guest = guest
++        self.binary = binary
++        self.closed = False
++        self.reader_error = None
++        directory = Path(directory)
++        self.log = (directory / 'guest-stdout.log').open('x')
++        try:
++            with (directory / 'guest-stderr.log').open('xb') as error_log:
++                command = guest.command(['python3', '-u', '-c', LAUNCH_APP, binary, *args])
++                self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
++                                                stderr=error_log, text=True, encoding='utf-8')
++        except BaseException:
++            self.log.close()
++            raise
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++
++    def _read(self):
++        try:
++            for line in self.process.stdout:
++                self.log.write(line)
++                self.log.flush()
++                text = line.rstrip('\r\n')
++                if text.startswith('PAPER06_GUEST_PID'):
++                    match = re.fullmatch(r'PAPER06_GUEST_PID pid=([1-9]\d*) start_ticks=([1-9]\d*)', text)
++                    if match is None or self.started is not None:
++                        raise ValueError('unexpected guest PID announcement')
++                    self.pid, self.started = int(match[1]), match[2]
++                elif self.started is None:
++                    raise ValueError('guest process did not announce its identity first')
++                self.queue.put(text)
++        except (OSError, UnicodeError, ValueError) as error:
++            self.reader_error = error
++        finally:
++            self.queue.put(None)
++            self.log.close()
++
++    def send(self, value):
++        if self.closed or value not in {'LOAD', 'GO', 'SAVE'}:
++            raise ValueError('unexpected guest gate command')
++        self.process.stdin.write(value + '\n')
++        self.process.stdin.flush()
++
++    def close(self, failed):
++        if self.closed:
++            return
++        self.closed = True
++        error = None
++        try:
++            if failed and self.started is not None:
++                try:
++                    self.guest.remote(['python3', '-c', STOP_APP, str(self.pid), self.started, self.binary], timeout=15)
++                except (RuntimeError, subprocess.TimeoutExpired) as exc:
++                    error = exc
++            try:
++                self.process.stdin.close()
++            except BrokenPipeError:
++                pass
++            try:
++                status = self.process.wait(timeout=10 if failed else 30)
++            except subprocess.TimeoutExpired:
++                self.process.terminate()
++                try:
++                    self.process.wait(timeout=3)
++                except subprocess.TimeoutExpired:
++                    self.process.kill()
++                    self.process.wait()
++                if not failed:
++                    raise
++            else:
++                if not failed and status:
++                    raise RuntimeError(f'guest search exited with status {status}')
++            if not failed and self.reader_error:
++                raise self.reader_error
++        finally:
++            self.reader.join(timeout=3)
++            self.process.stdout.close()
++        if error:
++            raise RuntimeError(f'guest search cleanup failed: {error}') from error
+diff --git a/scripts/portable_cylon/guest_bootstrap.sh b/scripts/portable_cylon/guest_bootstrap.sh
+new file mode 100644
+index 0000000..1cf1822
+--- /dev/null
++++ b/scripts/portable_cylon/guest_bootstrap.sh
+@@ -0,0 +1,147 @@
++#!/usr/bin/env bash
++# Run inside the new dedicated guest, via cloud-init.
++set -euo pipefail
++export LC_ALL=C
++
++mkdir -p /mnt/iva-inputs /var/lib/iva-cylon /opt/iva-cylon/lib /home/iva/cmmh-iv-a/bin /home/iva/cmmh-iv-a/results
++if ! mountpoint -q /mnt/iva-inputs; then
++    mount -t 9p -o ro,trans=virtio,version=9p2000.L,msize=1048576 iva_inputs /mnt/iva-inputs
++fi
++test "$(findmnt -rn -o SOURCE,FSTYPE --mountpoint /mnt/iva-inputs)" = 'iva_inputs 9p'
++findmnt -rn -o OPTIONS --mountpoint /mnt/iva-inputs | tr ',' '\n' | grep -Fxq ro
++for name in page_search page_cylon_probe; do
++    install -m 0755 -o iva -g iva "/mnt/iva-inputs/apps/$name" "/home/iva/cmmh-iv-a/bin/$name"
++done
++cp -L /mnt/iva-inputs/lib/*.so* /opt/iva-cylon/lib/
++printf '%s\n' /opt/iva-cylon/lib > /etc/ld.so.conf.d/90-iva-cylon.conf
++ldconfig
++chown -R iva:iva /home/iva/cmmh-iv-a
++
++if [[ "${1:-}" == software-only ]]; then
++    exit 0
++fi
++if [[ $(uname -r) != 6.12.7-iva ]]; then
++    # Cloud images can boot a generic kernel with only the minimal modules installed.
++    if ! modinfo -k "$(uname -r)" cxl_acpi >/dev/null 2>&1; then
++        DEBIAN_FRONTEND=noninteractive apt-get install -y "linux-modules-extra-$(uname -r)"
++    fi
++    for module in cxl_acpi cxl_pci cxl_mem dax_cxl kmem; do
++        modprobe "$module"
++    done
++fi
++udevadm settle
++shopt -s nullglob
++memdevs=(/sys/bus/cxl/devices/mem[0-9]*)
++if [[ ${#memdevs[@]} == 0 ]]; then
++    # Retry a missed PCI probe after enumeration of the emulated bridge.
++    python3 - <<'IVA_PCI_REPROBE'
++from pathlib import Path
++
++pci = Path('/sys/bus/pci')
++devices = []
++for dev in (pci / 'devices').iterdir():
++    ids = [(dev / name).read_text().strip() for name in ('vendor', 'device', 'class')]
++    if ids == ['0x8086', '0x0d93', '0x050210']:
++        devices.append(dev)
++assert len(devices) == 1, [dev.name for dev in devices]
++dev, = devices
++assert not (dev / 'driver').exists()
++assert not list(Path('/sys/bus/cxl/devices').glob('region[0-9]*'))
++print(f'Retrying CXL PCI driver for {dev.name}', flush=True)
++(pci / 'drivers/cxl_pci/bind').write_text(dev.name + '\n')
++IVA_PCI_REPROBE
++    udevadm settle
++    memdevs=(/sys/bus/cxl/devices/mem[0-9]*)
++fi
++[[ ${#memdevs[@]} == 1 ]]
++memdev=${memdevs[0]##*/}
++regions=(/sys/bus/cxl/devices/region[0-9]*)
++if [[ ${#regions[@]} == 0 ]]; then
++    roots=()
++    for decoder in /sys/bus/cxl/devices/decoder*; do
++        if [[ -w "$decoder/create_ram_region" && $(<"$decoder/size") == 0x1800000000 ]]; then
++            roots+=("$decoder")
++        fi
++    done
++    [[ ${#roots[@]} == 1 ]]
++    if [[ ! -L "/sys/bus/cxl/devices/$memdev/driver" ]]; then
++        # Some QEMU guest resets leave MEM_ENABLE set before HDM is configured.
++        # Repair only the unattached FEMU Type-3 endpoint in this dedicated VM.
++        python3 - "$memdev" <<'IVA_CXL_RESET'
++import re
++import struct
++import sys
++from pathlib import Path
++
++bus = Path('/sys/bus/cxl')
++mem = bus / 'devices' / sys.argv[1]
++assert re.fullmatch(r'mem[0-9]+', mem.name) and mem.is_symlink()
++assert not (mem / 'driver').exists() and not list((bus / 'devices').glob('region[0-9]*'))
++pci = mem.resolve(strict=True).parent
++ids = [(pci / name).read_text().strip() for name in ('vendor', 'device', 'class')]
++assert ids == ['0x8086', '0x0d93', '0x050210'], ids
++with (pci / 'config').open('r+b', buffering=0) as config:
++    regs = config.read(4096)
++    cap = 0x100
++    seen = set()
++    while cap:
++        assert cap not in seen and 0x100 <= cap <= len(regs) - 14 and cap % 4 == 0
++        seen.add(cap)
++        header = struct.unpack_from('<I', regs, cap)[0]
++        vendor = struct.unpack_from('<H', regs, cap + 4)[0]
++        dvsec = struct.unpack_from('<H', regs, cap + 8)[0]
++        if header & 0xffff == 0x23 and vendor == 0x1e98 and dvsec == 0:
++            control = cap + 0xc
++            old = struct.unpack_from('<H', regs, control)[0]
++            assert old & 4, f'expected stale DVSEC MEM_ENABLE, read {old:#x}'
++            config.seek(control)
++            assert config.write(struct.pack('<H', old & ~4)) == 2
++            config.seek(control)
++            assert struct.unpack('<H', config.read(2))[0] == old & ~4
++            print(f'Cleared stale guest CXL MEM_ENABLE on {pci.name}')
++            break
++        cap = (header >> 20) & 0xfff
++    else:
++        raise RuntimeError('FEMU CXL Device DVSEC missing')
++(bus / 'drivers_probe').write_text(mem.name + '\n')
++IVA_CXL_RESET
++        udevadm settle
++        [[ -L "/sys/bus/cxl/devices/$memdev/driver" ]]
++    fi
++    cxl create-region --memdevs --granularity=4096 --decoder="${roots[0]##*/}" --type=ram --ways=1 "$memdev"
++    udevadm settle
++    regions=(/sys/bus/cxl/devices/region[0-9]*)
++fi
++[[ ${#regions[@]} == 1 ]]
++region=${regions[0]##*/}
++region_path=$(realpath "${regions[0]}")
++dax_targets=()
++for dax in /sys/bus/dax/devices/dax[0-9]*.[0-9]*; do
++    if [[ $(realpath "$dax") == "$region_path/"* ]]; then
++        dax_targets+=("$dax")
++    fi
++done
++[[ ${#dax_targets[@]} == 1 ]]
++dax=${dax_targets[0]##*/}
++if [[ $(basename "$(realpath -m "${dax_targets[0]}/driver")") != kmem ]]; then
++    printf '%s\n' offline > /sys/devices/system/memory/auto_online_blocks
++    daxctl reconfigure-device --mode=system-ram --no-online "$dax"
++fi
++daxctl online-memory "$dax"
++
++controllers=()
++for cn in /sys/class/nvme/nvme[0-9]*; do
++    if [[ $(<"$cn/model") == 'FEMU CXL-SSD Controller'* ]]; then
++        controllers+=("/dev/${cn##*/}")
++    fi
++done
++[[ ${#controllers[@]} == 1 ]]
++printf '{"region":"%s","memdev":"%s","dax":"%s","nvme":"%s"}\n' \
++    "$region" "$memdev" "$dax" "${controllers[0]}" > /var/lib/iva-cylon/device-names.json
++cat > /etc/sudoers.d/iva-cylon <<EOF
++iva ALL=(root) NOPASSWD: /usr/bin/cxl ^read-labels $memdev --size=1 --offset=[0-9]+$, /usr/bin/cxl read-labels $memdev --size=2 --offset=0
++iva ALL=(root) NOPASSWD: /usr/sbin/nvme admin-passthru ${controllers[0]} --opcode=0xef --cdw10=3, /usr/sbin/nvme admin-passthru ${controllers[0]} --opcode=0xef --cdw10=4
++iva ALL=(root) NOPASSWD: /usr/bin/python3 /usr/local/libexec/iva-guest-memory.py *
++EOF
++chmod 0440 /etc/sudoers.d/iva-cylon
++visudo -cf /etc/sudoers.d/iva-cylon
+diff --git a/scripts/portable_cylon/launch.py b/scripts/portable_cylon/launch.py
+new file mode 100644
+index 0000000..e38be1f
+--- /dev/null
++++ b/scripts/portable_cylon/launch.py
+@@ -0,0 +1,352 @@
++"""Launch an isolated Cylon V2 VM using an operator-verified host reservation."""
++import argparse
++import fcntl
++import json
++import os
++from pathlib import Path
++import re
++import resource
++import socket
++import stat
++import subprocess
++import time
++
++from iv_a_native.counters import save
++from .guest import Guest, digest_file, require_guest_path
++from .process import boot_id, identity, proc_stat, require_process
++from .qmp import Qmp
++
++DEVICE_BYTES = 96 << 30
++EXPECTED_DEVICE = {'engine': 'v2', 'device_mib': 98304, 'page_bytes': 4096, 'channels': 8,
++                   'luns_per_channel': 8, 'nand_read_us': 40, 'next_n': 0, 'cache_mib': 4915,
++                   'cache_ways': 16, 'cache_policy': 'FIFO'}
++DEVICE = {
++    'id': 'femu-cxlssd', 'backend_dev': '/dev/mem', 'devsz_mb': 98304, 'namespaces': 1,
++    'femu_mode': 6, 'secsz': 512, 'secs_per_pg': 8, 'pgs_per_blk': 256, 'blks_per_pl': 1536,
++    'pls_per_lun': 1, 'luns_per_ch': 8, 'nchs': 8, 'pg_rd_lat': 40000, 'pg_wr_lat': 200000,
++    'blk_er_lat': 2000000, 'ch_xfer_lat': 0, 'gc_thres_pcent': 75, 'gc_thres_pcent_high': 95,
++    'bufsz_mb': 4915, 'replacement': 2, 'prefetch_degree': 0, 'buffer_way': 4,
++    'cxl_skip_ftl': 0, 'multipoller_enabled': 1, 'cxl-stats-map-digest': 'off',
++}
++
++
++def path_arg(value):
++    path = Path(value)
++    if not path.is_absolute() or any(char in str(path) for char in ',\n\r'):
++        raise ValueError('QEMU paths must be absolute and must not contain commas or newlines')
++    return path
++
++
++def device_argv(config):
++    hpa = config['hpa']
++    if type(hpa) is not int or hpa <= 0 or hpa % 4096 or hpa + DEVICE_BYTES > 2**64:
++        raise ValueError('a valid, explicit aligned Cylon host physical address is required')
++    options = {**DEVICE, 'bdev_offset': hpa, 'hpa_base': hpa}
++    return 'femu,' + ','.join(f'{key}={value}' for key, value in options.items())
++
++
++def argv(config, runtime):
++    port = config['ssh']['port']
++    numa = config['numa_node']
++    name = config['name']
++    if type(port) is not int or not 1024 <= port <= 65535 or type(numa) is not int or numa < 0:
++        raise ValueError('invalid loopback SSH port or host NUMA node')
++    if not re.fullmatch(r'[a-zA-Z0-9_-]{1,32}', name):
++        raise ValueError('invalid QEMU VM name')
++    qmp = path_arg(runtime / 'qmp.sock')
++    if len(os.fsencode(qmp)) > 100:
++        raise ValueError('QMP UNIX path is too long')
++    qemu = str(path_arg(config['qemu']))
++    bios = str(path_arg(config['bios']))
++    overlay = path_arg(runtime / 'root.qcow2')
++    serial = path_arg(runtime / 'guest-serial.log')
++    share = str(path_arg(config['share']))
++    command = [
++        qemu, '-L', bios, '-name', f'{name},debug-threads=on',
++        '-no-user-config', '-nodefaults', '-display', 'none', '-monitor', 'none',
++        '-serial', f'file:{serial}',
++        '-machine', 'q35,accel=kvm,nvdimm=on,cxl=on,cxl-fmw.0.targets.0=cxl.1,cxl-fmw.0.size=98304M',
++        '-cpu', 'host', '-smp', '16', '-m', '96G,maxmem=128G,slots=8',
++        '-object', f'memory-backend-ram,size=96G,policy=bind,host-nodes={numa},id=ram-node0',
++        '-numa', 'node,nodeid=0,cpus=0-15,memdev=ram-node0',
++        '-drive', f'file={overlay},if=none,format=qcow2,id=osdisk',
++        '-device', 'virtio-blk-pci,drive=osdisk,bootindex=1',
++        '-qmp', f'unix:{qmp},server=on,wait=off',
++        '-netdev', f'user,id=guestnet,hostfwd=tcp:127.0.0.1:{port}-:22',
++        '-device', 'virtio-net-pci,netdev=guestnet',
++        '-fsdev', f'local,id=inputs,path={share},security_model=none,readonly=on',
++        '-device', 'virtio-9p-pci,fsdev=inputs,mount_tag=iva_inputs',
++        '-device', device_argv(config),
++        '-device', 'pxb-cxl,bus_nr=12,bus=pcie.0,id=cxl.1',
++        '-device', 'cxl-rp,port=0,bus=cxl.1,id=root_port13,chassis=0,slot=2',
++        '-device', 'cxl-type3,bus=root_port13,femu=femu-cxlssd,id=cxl-ssd0',
++    ]
++    if config.get('cloud_seed'):
++        seed = path_arg(config['cloud_seed'])
++        command += ['-drive', f'file={seed},if=none,format=raw,readonly=on,id=cloudseed',
++                    '-device', 'virtio-blk-pci,drive=cloudseed,bus=pcie.0']
++    return command
++
++
++def core(cpu):
++    topology = Path(f'/sys/devices/system/cpu/cpu{cpu}/topology')
++    return (int((topology / 'physical_package_id').read_text()), int((topology / 'core_id').read_text()))
++
++
++def check_cpu_pools(config):
++    pools = config['cpu_pools']
++    available = os.sched_getaffinity(0)
++    lengths = {'vcpus': 16, 'ftl': 1, 'pollers': 8, 'control': 1}
++    cores = set()
++    for name, count in lengths.items():
++        cpus = pools[name]
++        if len(cpus) != count or any(type(cpu) is not int or cpu not in available for cpu in cpus):
++            raise ValueError(f'invalid host {name} CPU pool')
++        for cpu in cpus:
++            physical = core(cpu)
++            if physical in cores:
++                raise ValueError('vCPU, FTL, poller and control pools must use distinct physical cores')
++            cores.add(physical)
++    return pools
++
++
++def verify_reservation(config, *, require_device_access=True):
++    spec = json.loads(path_arg(config['reservation']).read_text())
++    start = config['hpa']
++    end = start + DEVICE_BYTES - 1
++    if spec['boot_id'] != boot_id() or spec['kernel'] != os.uname().release:
++        raise ValueError('physical reservation evidence is stale')
++    memory_arg = f'96G${start:#x}'
++    if not any(word.lower() == ('memmap=' + memory_arg).lower()
++               for word in Path('/proc/cmdline').read_text().split()):
++        raise ValueError('boot command line lacks the selected 96 GiB physical reservation')
++    observed = False
++    for line in spec['iomem'].splitlines():
++        parts = re.fullmatch(r'\s*([0-9a-fA-F]+)-([0-9a-fA-F]+)\s*:\s*(.+?)\s*', line)
++        if parts is None:
++            continue
++        lo, hi = int(parts[1], 16), int(parts[2], 16)
++        if parts[3].lower() == 'system ram' and lo <= end and start <= hi:
++            raise ValueError('Cylon reservation overlaps allocatable System RAM')
++        if (lo, hi, parts[3].lower()) == (start, end, 'reserved'):
++            observed = True
++    if not observed:
++        raise ValueError('physical reservation is missing from the supplied privileged iomem evidence')
++    if require_device_access and not os.access('/dev/kvm', os.R_OK | os.W_OK):
++        raise PermissionError('current launcher context lacks /dev/kvm read/write access')
++    if require_device_access and not os.access('/dev/mem', os.R_OK | os.W_OK):
++        raise PermissionError('current launcher context lacks approved /dev/mem read/write access')
++    if resource.getrlimit(resource.RLIMIT_MEMLOCK)[0] not in (-1,) and resource.getrlimit(resource.RLIMIT_MEMLOCK)[0] < DEVICE_BYTES:
++        raise PermissionError('current launcher context cannot lock the 96 GiB Cylon mapping')
++    meminfo = Path(f'/sys/devices/system/node/node{config["numa_node"]}/meminfo').read_text()
++    free = re.search(r'\bMemFree:\s+(\d+)\s+kB', meminfo)
++    if free is None or int(free[1]) * 1024 < DEVICE_BYTES:
++        raise ValueError('selected NUMA node lacks space for 96 GiB of ordinary guest RAM')
++    return spec
++
++
++def pin_threads(q, proc, pools, runtime):
++    threads = q.command('query-cpus-fast')
++    vcpus = {entry['cpu-index']: entry['thread-id'] for entry in threads}
++    if len(threads) != 16 or set(vcpus) != set(range(16)):
++        raise ValueError('expected 16 real guest vCPU threads')
++    tasks = Path(f'/proc/{proc["pid"]}/task')
++    ftl = [int(task.name) for task in tasks.iterdir()
++           if (task / 'comm').read_text().strip() == 'FEMU-FTL-Thread']
++    pollers = sorted(set(map(int, re.findall(r'FEMU-NVMe-Poller-TID:\s*(\d+)',
++                                            (runtime / 'qemu.log').read_text(errors='replace')))))
++    if len(ftl) != 1 or len(pollers) != 8:
++        raise ValueError('expected one FTL and eight logged FEMU pollers')
++    selected = {**dict(zip(vcpus.values(), (pools['vcpus'][idx] for idx in vcpus))),
++                ftl[0]: pools['ftl'][0], **dict(zip(pollers, pools['pollers'])),
++                proc['pid']: pools['control'][0]}
++    if len(selected) != 26:
++        raise ValueError('vCPU/device/control threads are not distinct')
++    require_process(proc)
++    start_ticks = {}
++    for tid, cpu in selected.items():
++        task = tasks / str(tid) / 'stat'
++        started = proc_stat(task)['start_ticks']
++        os.sched_setaffinity(tid, {cpu})
++        if os.sched_getaffinity(tid) != {cpu} or started != proc_stat(task)['start_ticks']:
++            raise ValueError(f'Cylon thread {tid} changed during CPU pinning')
++        start_ticks[tid] = started
++    return {'pid': proc['pid'], 'owner_uid': proc['uid'], 'start_ticks': proc['start_ticks'],
++            'affinities': {tid: [cpu] for tid, cpu in selected.items()},
++            'thread_start_ticks': start_ticks,
++            'physical_cores': {tid: core(cpu) for tid, cpu in selected.items()},
++            'host_numa_nodes': {tid: int(next(Path(f'/sys/devices/system/cpu/cpu{cpu}').glob('node[0-9]*')).name[4:])
++                                for tid, cpu in selected.items()},
++            'vcpu_tids': vcpus, 'ftl_tid': ftl[0], 'poller_tids': pollers}
++
++
++def verify_input_mount(guest, mount):
++    mount = require_guest_path(mount)
++    observed = guest.remote(['findmnt', '-rn', '-o', 'SOURCE,FSTYPE,OPTIONS', '--mountpoint', mount]).decode().split()
++    if len(observed) != 3 or observed[:2] != ['iva_inputs', '9p'] or 'ro' not in observed[2].split(','):
++        raise ValueError('guest inputs are not mounted on the expected read-only 9p share')
++
++
++def wait_for(condition, seconds, proc):
++    deadline = time.monotonic() + seconds
++    while time.monotonic() < deadline:
++        if proc.poll() is not None:
++            raise RuntimeError(f'QEMU exited with status {proc.returncode}')
++        result = condition()
++        if result:
++            return result
++        time.sleep(0.4)
++    raise TimeoutError('Cylon runtime setup timed out')
++
++
++def ensure_exclusive_reservation():
++    for entry in Path('/proc').glob('[0-9]*/cmdline'):
++        try:
++            args = entry.read_bytes().split(b'\0')
++        except (FileNotFoundError, ProcessLookupError, PermissionError):
++            continue
++        if any(arg.startswith(b'femu,') and b'backend_dev=/dev/mem,' in arg for arg in args):
++            raise RuntimeError('an existing Cylon /dev/mem device is already running on this host')
++
++
++def validate_assets(config):
++    image = path_arg(config['base_image']).resolve(strict=True)
++    if image.stat().st_mode & 0o222 or digest_file(image) != config['base_image_sha256']:
++        raise ValueError('base image must be read-only and match the verified SHA256')
++    qemu, image_tool = (path_arg(config[key]).resolve(strict=True) for key in ('qemu', 'qemu_img'))
++    if digest_file(qemu) != config['qemu_sha256']:
++        raise ValueError('QEMU executable checksum mismatch')
++    for key in ('bios', 'share'):
++        if not path_arg(config[key]).is_dir():
++            raise ValueError(f'{key} path is not a directory')
++    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
++        listener.bind(('127.0.0.1', config['ssh']['port']))
++    guest = Guest(config['ssh'])
++    return image, qemu, image_tool, guest
++
++
++def configure_running_vm(config, runtime, actual, pools, guest, proc, *, initial_root=False):
++    qmp_path = runtime / 'qmp.sock'
++    with Qmp(qmp_path, actual, allow_initial_root=initial_root) as qmp:
++        if qmp.command('query-name')['name'] != config['name']:
++            raise ValueError('QMP returned an unexpected VM name')
++        def pin_ready():
++            try:
++                return pin_threads(qmp, actual, pools, runtime)
++            except ValueError as error:
++                if str(error) == 'expected one FTL and eight logged FEMU pollers':
++                    return None
++                raise
++
++        if initial_root and qmp.command('query-status')['status'] == 'prelaunch':
++            qmp.command('cont')
++        pin = wait_for(pin_ready, 120, proc)
++
++        def guest_ready():
++            try:
++                names = config.get('guest_devices')
++                if names is None:
++                    names = json.loads(guest.remote(['cat', '/var/lib/iva-cylon/device-names.json']))
++                return guest.discover(names)
++            except RuntimeError as error:
++                (runtime / 'guest-last-error.txt').write_text(str(error) + '\n')
++                return None
++
++        discovered = wait_for(guest_ready, config.get('guest_timeout_seconds', 900), proc)
++        if discovered['cmmh_bytes'] != DEVICE_BYTES or discovered['cmmh_node'] == config['dram_node']:
++            raise ValueError('guest CXL region has unexpected capacity or NUMA placement')
++        verify_input_mount(guest, config['guest_input'])
++        save(runtime / 'guest.json', {**discovered, 'dram_node': config['dram_node'],
++                                     'input_mount': config['guest_input']})
++        metadata = {'schema': 'portable-cmmh-v1', 'runtime': str(runtime), 'name': config['name'],
++                    'qmp': str(qmp_path), 'process': actual, 'hpa': config['hpa'], 'initial_root': initial_root,
++                    'host_taint': int(Path('/proc/sys/kernel/tainted').read_text()),
++                    'ssh': config['ssh'], 'guest_sudo': config['guest_sudo'],
++                    'binary_sha256': config['qemu_sha256'], 'device': EXPECTED_DEVICE}
++        save(runtime / 'pinning.json', pin)
++        save(runtime / 'launch.json', metadata)
++
++
++def execute(config, runtime, command):
++    if os.getuid() == 0:
++        raise PermissionError('run Cylon as the ordinary experiment account')
++    pools = check_cpu_pools(config)
++    evidence = verify_reservation(config)
++    image, qemu, image_tool, guest = validate_assets(config)
++    lock_path = path_arg(config['reservation_lock'])
++    fd = os.open(lock_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
++    with os.fdopen(fd, 'r+') as reservation_lock:
++        attrs = os.fstat(fd)
++        if not stat.S_ISREG(attrs.st_mode) or attrs.st_uid != os.getuid() or attrs.st_mode & 0o077:
++            raise ValueError('invalid Cylon reservation lock ownership or mode')
++        fcntl.flock(reservation_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        ensure_exclusive_reservation()
++        runtime.mkdir(mode=0o700, parents=False, exist_ok=False)
++        save(runtime / 'reservation.json', evidence)
++        save(runtime / 'configured-command.json', command)
++        overlay = runtime / 'root.qcow2'
++        subprocess.run([str(image_tool), 'create', '-f', 'qcow2', '-F', 'qcow2', '-b', str(image),
++                        str(overlay), '12G'], check=True, cwd=runtime)
++        log = (runtime / 'qemu.log').open('xb')
++        proc = None
++        try:
++            with log:
++                proc = subprocess.Popen(command, cwd=runtime, stdin=subprocess.DEVNULL,
++                                        stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
++                                        pass_fds=(fd,))
++            qmp_path = runtime / 'qmp.sock'
++            wait_for(qmp_path.exists, 30, proc)
++            actual = identity(proc.pid)
++            if actual['exe'] != str(qemu) or actual['argv'] != command:
++                raise ValueError('new QEMU executable or argument vector differs from the launch command')
++            configure_running_vm(config, runtime, actual, pools, guest, proc)
++        except BaseException:
++            if proc is not None and proc.poll() is None:
++                proc.terminate()
++                try:
++                    proc.wait(timeout=10)
++                except subprocess.TimeoutExpired:
++                    proc.kill()
++                    proc.wait()
++            raise
++
++
++def shutdown(runtime):
++    config = json.loads((runtime / 'launch.json').read_text())
++    expected = config['process']
++    require_process(expected)
++    fd = os.open(runtime / 'control.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
++    with os.fdopen(fd, 'r+') as control:
++        fcntl.flock(control, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        with Qmp(config['qmp'], expected, allow_initial_root=config.get('initial_root', False)) as qmp:
++            if qmp.command('query-name')['name'] != config['name']:
++                raise ValueError('refusing to stop a different VM')
++            qmp.command('quit')
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--config', type=Path)
++    p.add_argument('--runtime', type=Path, required=True)
++    action = p.add_mutually_exclusive_group()
++    action.add_argument('--dry-run', action='store_true')
++    action.add_argument('--execute', action='store_true')
++    action.add_argument('--shutdown', action='store_true')
++    a = p.parse_args()
++    runtime = a.runtime.resolve()
++    if a.shutdown:
++        shutdown(runtime)
++        return
++    if not a.config:
++        p.error('launch requires --config')
++    config = json.loads(a.config.read_text())
++    command = argv(config, runtime)
++    if a.execute:
++        execute(config, runtime, command)
++    else:
++        print(json.dumps({'status': 'PLANNED', 'runtime': str(runtime), 'argv': command,
++                          'device': EXPECTED_DEVICE}, indent=2))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/portable_cylon/prepare_guest.py b/scripts/portable_cylon/prepare_guest.py
+new file mode 100644
+index 0000000..9f3a786
+--- /dev/null
++++ b/scripts/portable_cylon/prepare_guest.py
+@@ -0,0 +1,69 @@
++"""Generate a private NoCloud seed with a pinned host key for a dedicated guest."""
++import argparse
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import uuid
++
++from iv_a_native.counters import save
++from .guest import digest_file
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--output', type=Path, required=True)
++    p.add_argument('--genisoimage', required=True)
++    p.add_argument('--port', type=int, required=True)
++    p.add_argument('--software-only', action='store_true')
++    a = p.parse_args()
++    if not 1024 <= a.port <= 65535:
++        p.error('invalid loopback forwarded port')
++    directory = a.output.resolve()
++    directory.mkdir(mode=0o700, parents=False, exist_ok=False)
++    client = directory / 'client-ed25519'
++    host = directory / 'guest-host-ed25519'
++    for key in (client, host):
++        subprocess.run(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-f', str(key)], check=True)
++    public = Path(str(host) + '.pub').read_text().strip().split()
++    known_hosts = directory / 'known_hosts'
++    known_hosts.write_text(f'[127.0.0.1]:{a.port} {public[0]} {public[1]}\n')
++    source = Path(__file__).resolve().parent
++    bootstrap = ['/usr/local/libexec/iva-guest-bootstrap']
++    packages = ['numactl', 'libboost-program-options1.83.0', 'libaio1t64', 'libnuma1',
++                'libgoogle-perftools4t64', 'libomp5', 'libgomp1']
++    if a.software_only:
++        bootstrap.append('software-only')
++    else:
++        packages += ['cxl', 'daxctl', 'nvme-cli']
++    data = {
++        'ssh_pwauth': False, 'disable_root': True, 'ssh_deletekeys': True,
++        'ssh_keys': {'ed25519_private': host.read_text(),
++                     'ed25519_public': Path(str(host) + '.pub').read_text().strip()},
++        'users': [{'name': 'iva', 'uid': os.getuid(), 'lock_passwd': True, 'shell': '/bin/bash',
++                   'ssh_authorized_keys': [Path(str(client) + '.pub').read_text().strip()]}],
++        'packages': packages,
++        'write_files': [
++            {'path': '/usr/local/libexec/iva-guest-bootstrap', 'permissions': '0755',
++             'content': (source / 'guest_bootstrap.sh').read_text()},
++            {'path': '/usr/local/libexec/iva-guest-memory.py', 'permissions': '0644',
++             'content': (source.parent / 'iv_a_native' / 'guest_memory.py').read_text()},
++        ],
++        'runcmd': [bootstrap],
++    }
++    (directory / 'user-data').write_text('#cloud-config\n' + json.dumps(data, indent=2) + '\n')
++    save(directory / 'meta-data', {'instance-id': 'iva-' + uuid.uuid4().hex, 'local-hostname': 'iva-cylon'})
++    iso = directory / 'seed.iso'
++    tool = shutil.which(a.genisoimage)
++    if tool is None:
++        raise FileNotFoundError(a.genisoimage)
++    subprocess.run([tool, '-quiet', '-output', str(iso), '-volid', 'cidata',
++                    '-joliet', '-rock', 'user-data', 'meta-data'], check=True, cwd=directory)
++    iso.chmod(0o400)
++    save(directory / 'ssh.json', {'port': a.port, 'user': 'iva', 'key': str(client),
++                                 'known_hosts': str(known_hosts), 'known_hosts_sha256': digest_file(known_hosts)})
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/portable_cylon/probe.py b/scripts/portable_cylon/probe.py
+new file mode 100644
+index 0000000..e457905
+--- /dev/null
++++ b/scripts/portable_cylon/probe.py
+@@ -0,0 +1,97 @@
++"""Run the small demand-only Cylon consistency, cold reset and NAND trace probe."""
++import argparse
++import json
++from pathlib import Path
++
++from analyze_nand_overlap import analyze
++from iv_a_native.counters import Adapter, save
++from iv_a_native.evidence import source_snapshot
++from iv_a_native.portable_host import PortableHost
++
++
++def run(config, out):
++    guest_root = config['guest_output']
++    config['guest_binary'] = config['guest_probe_binary']
++    config['graph'] = guest_root + '/probe-input.bin'
++    config['sample_all_pages'] = True
++    state = {'status': 'RUNNING', 'completed': []}
++    host = stream = adapter = None
++    try:
++        host = PortableHost(config, out)
++        adapter = Adapter(host)
++        host.remote(['mkdir', '-m', '700', guest_root])
++        app = config['guest_binary']
++        checksum = host.remote(['sha256sum', '--', app]).decode().split()[0]
++        if checksum != config['probe_binary_sha256']:
++            raise ValueError('Cylon probe binary checksum mismatch')
++        save(out / 'staging-timing.json', host.C.delay(True, quiesced=True))
++        argv = ['env', 'OMP_NUM_THREADS=1', 'OMP_DYNAMIC=FALSE', 'MKL_NUM_THREADS=1',
++                'numactl', '--physcpubind=' + ','.join(map(str, config['allowed_guest_cpus'])),
++                '--membind=' + str(config['dram_node']), app, str(config['cmmh_node']),
++                str(config['main_cpu']), config['graph']]
++        if config.get('guest_library_dir'):
++            argv.insert(1, 'LD_LIBRARY_PATH=' + config['guest_library_dir'])
++        save(out / 'command.json', argv)
++        stream = host.stream(argv, app, out)
++        verified = None
++        for name, pages in (('initial', {1, 2}), ('after-clear', {1})):
++            unit = out / name
++            unit.mkdir()
++            if stream.expect('PROBE_READY', 120)['case'] != name:
++                raise ValueError('probe entered the wrong READY gate')
++            host.verify_configuration(unit)
++            placement = host.placement(stream, {'mode': 'late-load', 'W': 1}, unit)
++            memory = placement['memory']
++            samples = {item['file_page']: item['lpn'] for item in memory['pfn_samples']}
++            backing = memory['backing']
++            current = (backing['address'], backing['generation'], backing['active_bytes'], samples)
++            if verified is not None and verified != current:
++                raise ValueError('probe backing changed between windows')
++            verified = current
++            adapter.begin(unit)
++            adapter.start_trace(unit, 10000)
++            stream.send('GO')
++            if stream.expect('PROBE_MEASURED', 120)['case'] != name:
++                raise ValueError('probe entered the wrong MEASURED gate')
++            nand = adapter.end(unit, 1)
++            stats, reads = analyze(unit / 'device-trace.csv', nand['nand_reads_total'], 40)
++            if len(reads) != len(pages) or {int(row['page_id']) for row in reads} != {samples[page] for page in pages}:
++                raise ValueError('probe NAND reads did not match the cold demand pages')
++            save(unit / 'nand-concurrency.json', stats)
++            stream.send('SAVE')
++            state['completed'].append(name)
++        stream.close(False)
++        stream = None
++        state['status'] = 'PASS'
++    except BaseException as error:
++        state.update(status='FAIL', error=repr(error))
++        raise
++    finally:
++        try:
++            if stream is not None:
++                stream.close(True)
++            if adapter is not None and adapter.trace_active:
++                host.C.trace(host.q, 'stop', quiesced=True)
++        finally:
++            if host is not None:
++                host.close()
++            save(out / 'status.json', state)
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--config', type=Path, required=True)
++    p.add_argument('--output', type=Path, required=True)
++    p.add_argument('--execute', action='store_true')
++    a = p.parse_args()
++    config = json.loads(a.config.read_text())
++    a.output.mkdir(parents=True, exist_ok=False)
++    save(a.output / 'probe-plan.json', {'status': 'PLANNED', 'config': config,
++                                     'initial_cold_reads': 2, 'reads_after_clear': 1})
++    if a.execute:
++        source_snapshot(a.output, Path(__file__).resolve().parents[2])
++        run(config, a.output.resolve())
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/portable_cylon/process.py b/scripts/portable_cylon/process.py
+new file mode 100644
+index 0000000..5cbad8c
+--- /dev/null
++++ b/scripts/portable_cylon/process.py
+@@ -0,0 +1,85 @@
++"""Linux process identity and CPU accounting."""
++import os
++from pathlib import Path
++
++
++def proc_stat(path):
++    text = path.read_text()
++    fields = text.rsplit(')', 1)[1].split()
++    return {
++        'name': text[text.index('(') + 1:text.rindex(')')],
++        'user_ticks': int(fields[11]),
++        'system_ticks': int(fields[12]),
++        'start_ticks': int(fields[19]),
++    }
++
++
++def boot_id():
++    return Path('/proc/sys/kernel/random/boot_id').read_text().strip()
++
++
++def identity(pid):
++    proc = Path('/proc') / str(pid)
++    started = proc_stat(proc / 'stat')['start_ticks']
++    result = {
++        'pid': pid,
++        'start_ticks': started,
++        'uid': proc.stat().st_uid,
++        'exe': os.readlink(proc / 'exe'),
++        'argv': [os.fsdecode(arg) for arg in (proc / 'cmdline').read_bytes().split(b'\0')[:-1]],
++        'boot_id': boot_id(),
++    }
++    if proc_stat(proc / 'stat')['start_ticks'] != started:
++        raise ValueError('process changed during identity inspection')
++    return result
++
++
++def require_process(expected):
++    if expected['uid'] != os.getuid() or os.getuid() == 0:
++        raise ValueError('Cylon QEMU must be owned by the current ordinary user')
++    if identity(expected['pid']) != expected:
++        raise ValueError('QEMU process identity changed')
++
++
++def snapshot(pid):
++    root = Path('/proc') / str(pid)
++    start_ticks = proc_stat(root / 'stat')['start_ticks']
++    threads = {}
++    for task in sorted((root / 'task').iterdir(), key=lambda path: int(path.name)):
++        try:
++            stat = proc_stat(task / 'stat')
++            schedstat = (task / 'schedstat').read_text().split()
++            stat.update(runtime_ns=int(schedstat[0]), runqueue_ns=int(schedstat[1]))
++            if proc_stat(task / 'stat')['start_ticks'] == stat['start_ticks']:
++                threads[task.name] = stat
++        except FileNotFoundError:
++            continue
++    if proc_stat(root / 'stat')['start_ticks'] != start_ticks:
++        raise ValueError('process changed during CPU snapshot')
++    return {'pid': pid, 'start_ticks': start_ticks, 'boot_id': boot_id(),
++            'clock_ticks_per_second': os.sysconf('SC_CLK_TCK'), 'threads': threads}
++
++
++def compare(before, after):
++    keys = ('pid', 'start_ticks', 'boot_id', 'clock_ticks_per_second')
++    if any(before[key] != after[key] for key in keys):
++        raise ValueError('CPU snapshots refer to different processes')
++    old_threads = before['threads']
++    new_threads = after['threads']
++    elapsed = {}
++    reused = []
++    for tid in sorted(old_threads.keys() & new_threads.keys(), key=int):
++        old, new = old_threads[tid], new_threads[tid]
++        if old['start_ticks'] != new['start_ticks']:
++            reused.append(tid)
++            continue
++        counters = ('user_ticks', 'system_ticks', 'runtime_ns', 'runqueue_ns')
++        delta = {key: new[key] - old[key] for key in counters}
++        if any(value < 0 for value in delta.values()):
++            raise ValueError(f'CPU counter decreased for TID {tid}')
++        hz = before['clock_ticks_per_second']
++        elapsed[tid] = {**delta, 'name': new['name'],
++                        'user_seconds': delta['user_ticks'] / hz,
++                        'system_seconds': delta['system_ticks'] / hz}
++    return {'threads': elapsed, 'exited_tids': sorted(old_threads.keys() - new_threads.keys(), key=int),
++            'new_tids': sorted(new_threads.keys() - old_threads.keys(), key=int), 'reused_tids': reused}
+diff --git a/scripts/portable_cylon/qmp.py b/scripts/portable_cylon/qmp.py
+new file mode 100644
+index 0000000..997a780
+--- /dev/null
++++ b/scripts/portable_cylon/qmp.py
+@@ -0,0 +1,91 @@
++"""Bounded JSON QMP requests over a process-authenticated UNIX socket."""
++import json
++import socket
++import stat
++import struct
++import time
++from pathlib import Path
++
++from .process import require_process
++
++
++class Qmp:
++    def __init__(self, path, expected, timeout=10, *, allow_initial_root=False):
++        self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
++        self.timeout = timeout
++        self.pending = bytearray()
++        self.sequence = 0
++        try:
++            path = Path(path)
++            if not stat.S_ISSOCK(path.lstat().st_mode):
++                raise ValueError('QMP endpoint must be a UNIX socket')
++            self.sock.settimeout(timeout)
++            self.sock.connect(str(path))
++            peer = self.sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize('3i'))
++            pid, uid, _ = struct.unpack('3i', peer)
++            valid_uid = uid == expected['uid'] or (
++                uid == 0 and allow_initial_root and '-runas' in expected['argv']
++            )
++            if pid != expected['pid'] or not valid_uid:
++                raise ValueError('QMP peer PID/UID differs from recorded QEMU')
++            require_process(expected)
++            hello = self._receive(time.monotonic() + timeout)
++            if not isinstance(hello.get('QMP'), dict):
++                raise ValueError('invalid QMP greeting')
++            self.command('qmp_capabilities')
++        except BaseException:
++            self.close()
++            raise
++
++    def _receive(self, deadline):
++        while b'\n' not in self.pending:
++            remaining = deadline - time.monotonic()
++            if remaining <= 0:
++                raise TimeoutError('QMP response timeout')
++            self.sock.settimeout(remaining)
++            data = self.sock.recv(65536)
++            if not data:
++                raise EOFError('QMP disconnected')
++            self.pending.extend(data)
++            if len(self.pending) > 4 * 1024 * 1024:
++                raise ValueError('QMP frame too large')
++        line, _, rest = self.pending.partition(b'\n')
++        self.pending = rest
++        message = json.loads(line)
++        if not isinstance(message, dict):
++            raise ValueError('QMP frame is not an object')
++        return message
++
++    def command(self, name, arguments=None):
++        self.sequence += 1
++        request = {'execute': name, 'id': self.sequence}
++        if arguments is not None:
++            request['arguments'] = arguments
++        deadline = time.monotonic() + self.timeout
++        try:
++            self.sock.settimeout(self.timeout)
++            self.sock.sendall(json.dumps(request).encode() + b'\r\n')
++            while time.monotonic() < deadline:
++                reply = self._receive(deadline)
++                if 'event' in reply:
++                    continue
++                if reply.get('id') != self.sequence:
++                    raise ValueError('unexpected QMP reply ID')
++                if 'error' in reply:
++                    raise RuntimeError(f'QMP {name}: {reply["error"]}')
++                if 'return' not in reply:
++                    raise ValueError('QMP response missing return')
++                return reply['return']
++            raise TimeoutError('QMP response timeout')
++        except (OSError, EOFError, ValueError):
++            self.close()
++            raise
++
++    def close(self):
++        self.sock.close()
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *_):
++        self.close()
+diff --git a/scripts/portable_cylon/runas.py b/scripts/portable_cylon/runas.py
+new file mode 100644
+index 0000000..eeadbe9
+--- /dev/null
++++ b/scripts/portable_cylon/runas.py
+@@ -0,0 +1,192 @@
++"""Prepare and attach a Cylon launch that drops root via QEMU's -runas."""
++import argparse
++import json
++import os
++from pathlib import Path
++import pwd
++import re
++import shlex
++import subprocess
++import time
++
++from iv_a_native.counters import save
++from .guest import Guest, digest_file
++from .launch import (DEVICE_BYTES, argv, check_cpu_pools, configure_running_vm,
++                     validate_assets, verify_reservation)
++from .process import identity, require_process
++
++
++RANGE_CHECK = r"""
++import pathlib, re, sys
++low, high = (int(arg) for arg in sys.argv[1:])
++reserved = False
++for line in pathlib.Path('/proc/iomem').read_text().splitlines():
++    match = re.fullmatch(r'\s*([0-9a-f]+)-([0-9a-f]+)\s*:\s*(.*?)\s*', line, re.I)
++    if not match:
++        continue
++    lo, hi, kind = int(match[1], 16), int(match[2], 16), match[3].lower()
++    if kind == 'system ram' and lo <= high and low <= hi:
++        sys.exit('refusing to map a range overlapping System RAM')
++    reserved |= (lo, hi, kind) == (low, high, 'reserved')
++if not reserved:
++    sys.exit('exact Cylon physical reservation missing from /proc/iomem')
++for path in pathlib.Path('/proc').glob('[0-9]*/cmdline'):
++    try:
++        arguments = path.read_bytes().split(b'\0')
++    except (FileNotFoundError, ProcessLookupError, PermissionError):
++        continue
++    if any(arg.startswith(b'femu,') and b'backend_dev=/dev/mem,' in arg for arg in arguments):
++        sys.exit('another Cylon /dev/mem instance is active')
++"""
++
++
++def runas_command(config, runtime):
++    user = pwd.getpwuid(os.getuid()).pw_name
++    return [*argv(config, runtime), '-runas', user, '-S',
++            '-pidfile', str(runtime / 'qemu.pid')]
++
++
++def prepare(config, runtime, command):
++    if os.getuid() == 0:
++        raise PermissionError('prepare Cylon under the ordinary experiment account')
++    check_cpu_pools(config)
++    evidence = verify_reservation(config, require_device_access=False)
++    image, qemu, image_tool, _ = validate_assets(config)
++    runtime.mkdir(mode=0o700, parents=False, exist_ok=False)
++    save(runtime / 'configured-command.json', command)
++    save(runtime / 'reservation.json', evidence)
++    subprocess.run([str(image_tool), 'create', '-f', 'qcow2', '-F', 'qcow2', '-b',
++                    str(image), str(runtime / 'root.qcow2'), '12G'], check=True, cwd=runtime)
++    for name in ('qemu.log', 'guest-serial.log'):
++        (runtime / name).touch(mode=0o600, exist_ok=False)
++    hpa = config['hpa']
++    memory_arg = shlex.quote('memmap=96G$' + hex(hpa))
++    files = {qemu: config['qemu_sha256'], image: config['base_image_sha256'],
++             Path(config['cloud_seed']): digest_file(config['cloud_seed'])}
++    sums = '\n'.join(f'{digest}  {path}' for path, digest in files.items())
++    script = f"""#!/usr/bin/bash
++set -euo pipefail
++export PATH=/usr/sbin:/usr/bin:/sbin:/bin
++export LC_ALL=C
++[[ $# == 0 && $(id -u) == 0 ]]
++[[ $(uname -r) == {shlex.quote(evidence['kernel'])} ]]
++[[ $(cat /proc/sys/kernel/random/boot_id) == {shlex.quote(evidence['boot_id'])} ]]
++grep -Fxq {memory_arg} < <(tr ' ' '\\n' </proc/cmdline)
++[[ -c /dev/kvm && -c /dev/mem ]]
++cd -- {shlex.quote(str(runtime))}
++[[ $(stat -c '%u:%a' .) == {os.getuid()}:700 ]]
++[[ -f root.qcow2 && ! -L root.qcow2 && -f qemu.log && ! -L qemu.log ]]
++[[ ! -e qemu.pid && ! -e qmp.sock ]]
++sha256sum -c <<'IVA_SHA256'
++{sums}
++IVA_SHA256
++lockdir=/run/iva-cylon-probe
++install -d -m 0700 -o root -g root "$lockdir"
++[[ ! -L "$lockdir" && $(stat -c '%u:%g:%a' "$lockdir") == 0:0:700 ]]
++exec 9>"$lockdir/96g.lock"
++flock -n 9
++/usr/bin/python3 -I - {hpa} {hpa + DEVICE_BYTES - 1} <<'IVA_PREFLIGHT'
++{RANGE_CHECK}
++IVA_PREFLIGHT
++ulimit -c 0
++printf '%s\\n' 'Cylon is starting. The controller will verify QEMU and resume the guest.'
++# The private runtime directory limits access to its QMP socket.
++umask 000
++exec /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C CYLON_INSPECT_AFTER_RUNAS=1 \\
++    /usr/bin/stdbuf -oL -eL {shlex.join(command)} </dev/null >>qemu.log 2>&1
++"""
++    path = runtime / 'start-cylon.sh'
++    path.write_text(script)
++    path.chmod(0o700)
++    subprocess.run(['/usr/bin/bash', '-n', str(path)], check=True)
++    print(path)
++
++
++class AttachedProcess:
++    def __init__(self, expected):
++        self.expected = expected
++        self.returncode = None
++
++    def poll(self):
++        try:
++            require_process(self.expected)
++        except (FileNotFoundError, ProcessLookupError):
++            self.returncode = 'exited'
++        return self.returncode
++
++
++def qemu_pid(runtime, command):
++    try:
++        return int((runtime / 'qemu.pid').read_text().strip())
++    except PermissionError:
++        # QEMU creates the PID file as root with mode 0600 before -runas.
++        expected_argv = [os.fsencode(arg) for arg in command]
++        found = []
++        for path in Path('/proc').glob('[0-9]*/cmdline'):
++            try:
++                if path.read_bytes().rstrip(b'\0').split(b'\0') == expected_argv:
++                    found.append(int(path.parent.name))
++            except (FileNotFoundError, PermissionError, ProcessLookupError):
++                continue
++        if len(found) > 1:
++            raise ValueError('multiple QEMUs match this runtime command')
++        if not found:
++            raise FileNotFoundError('prepared QEMU process')
++        return found[0]
++
++
++def attach(config, runtime, command, startup_timeout):
++    if json.loads((runtime / 'configured-command.json').read_text()) != command:
++        raise ValueError('QEMU command has changed since administrator review')
++    if digest_file(config['qemu']) != config['qemu_sha256']:
++        raise ValueError('QEMU checksum changed since administrator review')
++    pools = check_cpu_pools(config)
++    guest = Guest(config['ssh'])
++    deadline = time.monotonic() + startup_timeout
++    while time.monotonic() < deadline:
++        try:
++            pid = qemu_pid(runtime, command)
++            if not (runtime / 'qmp.sock').exists():
++                raise FileNotFoundError('QMP socket')
++            actual = identity(pid)
++        except (FileNotFoundError, PermissionError, ProcessLookupError):
++            time.sleep(1)
++            continue
++        if actual['uid'] == 0:
++            time.sleep(1)
++            continue
++        if actual['exe'] != str(Path(config['qemu']).resolve()) or actual['argv'] != command:
++            raise ValueError('administrator launched a different QEMU command')
++        status = Path(f'/proc/{pid}/status').read_text()
++        if not re.search(r'^CapEff:\s+0+$', status, re.MULTILINE):
++            raise ValueError('QEMU still has effective capabilities')
++        for fd in Path(f'/proc/{pid}/fd').iterdir():
++            try:
++                if os.readlink(fd) == '/dev/mem':
++                    raise ValueError('QEMU still has an open /dev/mem descriptor')
++            except FileNotFoundError:
++                continue
++        configure_running_vm(config, runtime, actual, pools, guest, AttachedProcess(actual),
++                             initial_root=True)
++        return
++    raise TimeoutError('waiting for administrator to start the prepared Cylon VM')
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('action', choices=('prepare', 'attach'))
++    parser.add_argument('--config', type=Path, required=True)
++    parser.add_argument('--runtime', type=Path, required=True)
++    parser.add_argument('--startup-timeout', type=int, default=600)
++    args = parser.parse_args()
++    runtime = args.runtime.resolve()
++    config = json.loads(args.config.read_text())
++    command = runas_command(config, runtime)
++    if args.action == 'prepare':
++        prepare(config, runtime, command)
++    else:
++        attach(config, runtime, command, args.startup_timeout)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/prepare_bigann360m.py b/scripts/prepare_bigann360m.py
+new file mode 100644
+index 0000000..8f5b5d2
+--- /dev/null
++++ b/scripts/prepare_bigann360m.py
+@@ -0,0 +1,91 @@
++#!/usr/bin/env python3
++"""Prepare a streaming BIGANN prefix and a fixed-order public query matrix."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import struct
++import tempfile
++
++from validate_selective_inputs import DIM, header, require
++
++
++def convert(source, destination, count, *, exact_count=False):
++    is_bvecs = source.suffix == '.bvecs'
++    require(is_bvecs or source.suffix == '.u8bin', f'unknown vector format: {source}')
++    require(not destination.exists(), f'{destination} already exists')
++    with source.open('rb') as inp:
++        source_bytes = source.stat().st_size
++        sha = hashlib.sha256()
++        row_width = DIM + 4 if is_bvecs else DIM
++        if is_bvecs:
++            require(source_bytes % row_width == 0, f'{source}: incomplete bvecs record')
++            rows = source_bytes // row_width
++        else:
++            encoded = inp.read(8)
++            require(len(encoded) == 8, f'{source}: truncated u8bin header')
++            rows, dim = struct.unpack('<II', encoded)
++            require(dim == DIM and source_bytes == 8 + rows * DIM, f'{source}: invalid u8bin shape')
++            sha.update(encoded)
++        require(0 < count <= min(rows, 2**32 - 1) and (not exact_count or count == rows),
++                f'{source}: source and requested row counts differ')
++        fd, name = tempfile.mkstemp(prefix='.vectors-', dir=destination.parent)
++        tmp = Path(name)
++        out_sha = hashlib.sha256()
++        try:
++            with os.fdopen(fd, 'wb') as out:
++                encoded = struct.pack('<II', count, DIM)
++                out.write(encoded)
++                out_sha.update(encoded)
++                for start in range(0, rows, 32768):
++                    n = min(32768, rows - start)
++                    data = inp.read(n * row_width)
++                    require(len(data) == n * row_width, f'{source} changed during conversion')
++                    sha.update(data)
++                    keep = max(0, min(n, count - start))
++                    if is_bvecs:
++                        dimensions = (value for value, in struct.iter_unpack('<I', b''.join(
++                            data[i:i+4] for i in range(0, len(data), row_width))))
++                        require(all(value == DIM for value in dimensions), f'{source}: bvecs dimension mismatch')
++                        payload = b''.join(data[i+4:i+row_width] for i in range(0, keep*row_width, row_width))
++                    else:
++                        payload = data[:keep * DIM]
++                    out.write(payload)
++                    out_sha.update(payload)
++                require(not inp.read(1), f'{source} grew during conversion')
++            with tmp.open('rb') as result:
++                require(header(result) == (count, DIM) and tmp.stat().st_size == 8 + count * DIM,
++                        'converted vector file shape mismatch')
++            os.link(tmp, destination)
++        finally:
++            tmp.unlink()
++    return {'source': str(source.resolve()), 'source_sha256': sha.hexdigest(), 'source_bytes': source_bytes,
++            'output': str(destination.resolve()), 'sha256': out_sha.hexdigest(), 'rows': count}
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--base', type=Path, required=True)
++    p.add_argument('--query', type=Path, required=True)
++    p.add_argument('--output', type=Path, required=True)
++    p.add_argument('--base-url')
++    p.add_argument('--query-url')
++    p.add_argument('--rows', type=int, default=360_000_000)
++    p.add_argument('--queries', type=int, default=10_000)
++    a = p.parse_args()
++    a.output.mkdir(parents=True, exist_ok=False)
++    result = {'subset_rule': f'first {a.rows} source rows in source order',
++              'original_id_mapping': 'index row equals zero-based source row',
++              'query_order': 'all source query rows in source order',
++              'base': convert(a.base, a.output / 'base.u8bin', a.rows),
++              'query': convert(a.query, a.output / 'query.u8bin', a.queries, exact_count=True)}
++    result['base']['source_url'] = a.base_url
++    result['query']['source_url'] = a.query_url
++    with (a.output / 'conversion.json').open('x') as stream:
++        json.dump(result, stream, indent=2)
++        stream.write('\n')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/scripts/run_native_iv_a.py b/scripts/run_native_iv_a.py
+index 35aba77..d420f80 100644
+--- a/scripts/run_native_iv_a.py
++++ b/scripts/run_native_iv_a.py
+@@ -146,23 +146,41 @@ def execute(config,cells,out,host_factory=ResearchHost):
+     except BaseException as error:
+         state.update(status='FAILED_OR_INTERRUPTED',error=repr(error));status();raise
+     finally:
+-        if stream:stream.close(True)
+-        # Failed-window counters are never promoted to a completed cell. Stop a
+-        # trace only after terminating the exact guest executable via Stream.
+-        if adapter and adapter.trace_active:
++        quiesced = True
++        if stream:
++            try:
++                stream.close(True)
++            except Exception as error:
++                quiesced = False
++                state['cleanup_error'] = repr(error)
++                status()
++        # Failed-window counters are never promoted to a completed cell.
++        if quiesced and adapter and adapter.trace_active:
+             try:
+                 if config['backend']=='cmmh':host.C.trace(host.q,'stop',quiesced=True)
+                 else:host.q.command('qom-set',dict(host.property('page-femu'),value='stop'))
+-            except Exception:pass
++            except Exception as error:
++                state['trace_cleanup_error'] = repr(error)
++                status()
+         if host:host.close()
+     return state
+ 
+ 
++def host_factory(config):
++    adapter = config.get('host_adapter', 'legacy')
++    if adapter == 'legacy':
++        return ResearchHost
++    if adapter == 'portable-cmmh-v1' and config['backend'] == 'cmmh':
++        from iv_a_native.portable_host import PortableHost
++        return PortableHost
++    raise ValueError(f'unsupported native host adapter: {adapter}')
++
++
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--config',type=Path,required=True)
+     parser.add_argument('--phase',choices=['performance','guest-trace','smoke'],default='performance')
+     parser.add_argument('--output',type=Path,required=True);parser.add_argument('--execute',action='store_true');a=parser.parse_args()
+-    config=json.loads(a.config.read_text());cells=plan(config,a.phase);a.output.mkdir(parents=True,exist_ok=False)
++    config=json.loads(a.config.read_text());factory=host_factory(config);cells=plan(config,a.phase);a.output.mkdir(parents=True,exist_ok=False)
+     (a.output/'plan.tsv').write_text(tsv(cells))
+     manifest=dict(status='PLANNED',config=config,cells=cells,command=command(config,cells,config['guest_output']),
+         source_commit=subprocess.check_output(['git','-C',str(Path(__file__).resolve().parents[1]),'rev-parse','HEAD'],text=True).strip(),
+@@ -171,6 +189,6 @@ def main():
+     if a.execute:
+         source_snapshot(a.output,Path(__file__).resolve().parents[1])
+         save(a.output/'input-provenance.json',json.loads(Path(config['input_provenance']).read_text()))
+-        execute(config,cells,a.output.resolve())
++        execute(config,cells,a.output.resolve(),host_factory=factory)
+     else:print(a.output/'manifest.json')
+ if __name__=='__main__':main()
+diff --git a/scripts/selective_plan.py b/scripts/selective_plan.py
+index 2f74b66..2af9a7f 100644
+--- a/scripts/selective_plan.py
++++ b/scripts/selective_plan.py
+@@ -82,6 +82,8 @@ def command(config,cells,guest_dir):
+           '--num_nodes_to_cache','0','--mem_L','0','--use_sq','0','-T','1','-W',str(first['W']),'-K','10','-L',str(first['L']),
+           '--measurement_wait_for_go','--measurement_wait_for_save','--iv_a_session_plan',guest_dir+'/plan.tsv',
+           '--result_path',guest_dir+'/run']
++    if config.get('guest_library_dir'):
++        args.insert(1, 'LD_LIBRARY_PATH=' + config['guest_library_dir'])
+     if first['search_mode']=='selective':args+=['--extra_k',str(first['extra_k'])]
+     if first['search_mode']=='page':args+=['--use_ratio',str(first['use_ratio'])]
+     if backend=='cmmh':args+=['--cmmh_numa_node',str(config['cmmh_node'])]
+diff --git a/scripts/validate_selective_inputs.py b/scripts/validate_selective_inputs.py
+new file mode 100644
+index 0000000..243c908
+--- /dev/null
++++ b/scripts/validate_selective_inputs.py
+@@ -0,0 +1,177 @@
++#!/usr/bin/env python3
++"""Validate BIGANN identity inputs and record a content-addressed manifest."""
++import argparse
++import json
++import math
++from pathlib import Path
++import random
++import struct
++
++from portable_cylon.guest import digest_file
++
++DIM = 128
++PAGE_BYTES = 4096
++RECORD_BYTES = 256
++NODES_PER_PAGE = PAGE_BYTES // RECORD_BYTES
++MAX_DEGREE = 31
++
++
++def require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def header(stream, fmt='<II'):
++    data = stream.read(struct.calcsize(fmt))
++    require(len(data) == struct.calcsize(fmt), 'short binary header')
++    return struct.unpack(fmt, data)
++
++
++def matrix(path, rows, cols, width):
++    with path.open('rb') as inp:
++        require(header(inp) == (rows, cols), f'{path}: unexpected matrix header')
++    require(path.stat().st_size == 8 + rows * cols * width, f'{path}: matrix byte count mismatch')
++
++
++def index_paths(prefix):
++    return {key: Path(str(prefix) + suffix) for key, suffix in (
++        ('graph', '_disk.index'), ('pq_codes', '_pq_compressed.bin'), ('pq_pivots', '_pq_pivots.bin'))}
++
++
++def pivots(path, chunks):
++    with path.open('rb') as inp:
++        count, dimensions = header(inp)
++        require(count in (4, 5) and dimensions == 1, 'invalid PQ offset table')
++        offsets = header(inp, f'<{count}Q')
++        require(offsets[0] >= inp.tell() and offsets[-1] == path.stat().st_size
++                and all(a < b for a, b in zip(offsets, offsets[1:])), 'invalid PQ pivot blocks')
++        shapes = [(256, DIM), (DIM, 1)]
++        if count == 5:
++            shapes.append((DIM, 1))
++        shapes.append((chunks + 1, 1))
++        for idx, (begin, end, expected) in enumerate(zip(offsets, offsets[1:], shapes)):
++            inp.seek(begin)
++            require(header(inp) == expected and end - begin == 8 + math.prod(expected) * 4,
++                    'incompatible PQ pivot block')
++            if idx < 2:
++                require(all(math.isfinite(x) for x in header(inp, f'<{math.prod(expected)}f')),
++                        'nonfinite PQ centroid components')
++            elif count == 5 and idx == 2:
++                require(sorted(header(inp, f'<{DIM}I')) == list(range(DIM)), 'invalid PQ permutation')
++            else:
++                bounds = header(inp, f'<{chunks+1}I')
++                require(bounds[0] == 0 and bounds[-1] == DIM and all(a < b for a, b in zip(bounds, bounds[1:])),
++                        'invalid PQ chunk boundaries')
++
++
++def validate_graph(graph, base, rows, samples):
++    graph_bytes = PAGE_BYTES * (1 + (rows + NODES_PER_PAGE - 1) // NODES_PER_PAGE)
++    with graph.open('rb') as inp, base.open('rb') as vectors:
++        require(header(inp) == (9, 1), 'unsupported DiskANN graph header')
++        nodes, dims, medoid, record, per_page, frozen, _, reorder, file_size = header(inp, '<9Q')
++        require((nodes, dims, record, per_page, frozen, reorder, file_size)
++                == (rows, DIM, RECORD_BYTES, NODES_PER_PAGE, 0, 0, graph_bytes)
++                and medoid < rows and graph.stat().st_size == graph_bytes,
++                'unexpected DiskANN graph geometry')
++        edges = {0, 1, NODES_PER_PAGE-1, NODES_PER_PAGE, rows-1, rows-2, medoid}
++        ids = {node for node in edges if 0 <= node < rows}
++        ids.update(random.Random(0).sample(range(rows), min(samples, rows)))
++        for node in sorted(ids):
++            page, slot = divmod(node, NODES_PER_PAGE)
++            inp.seek((1 + page) * PAGE_BYTES + slot * RECORD_BYTES)
++            vectors.seek(8 + node * DIM)
++            require(inp.read(DIM) == vectors.read(DIM), f'identity layout vector mismatch at node {node}')
++            degree, = header(inp, '<I')
++            require(degree <= MAX_DEGREE, f'invalid degree at node {node}')
++            require(all(neighbor < rows for neighbor in header(inp, f'<{degree}I')),
++                    f'invalid neighbor at node {node}')
++    return {'medoid': medoid, 'checked_node_ids': sorted(ids)}
++
++
++def validate_gt(path, base, query, rows, queries):
++    with path.open('rb') as id_stream, path.open('rb') as distance_stream:
++        count, depth = header(id_stream)
++        require(count == queries and 10 <= depth <= rows and path.stat().st_size == 8 + 8 * queries * depth,
++                'incompatible exact ground-truth layout')
++        distance_stream.seek(8 + 4 * queries * depth)
++        selected_queries = {0, queries - 1, queries // 2}
++        with base.open('rb') as vectors, query.open('rb') as q_vectors:
++            for row in range(queries):
++                ids = header(id_stream, f'<{depth}I')
++                distances = header(distance_stream, f'<{depth}f')
++                require(len(set(ids)) == depth and max(ids) < rows, f'invalid GT ID at query {row}')
++                require(all(math.isfinite(d) and 0 <= d <= DIM * 255**2 for d in distances)
++                        and all(a <= b for a, b in zip(distances, distances[1:])),
++                        f'invalid L2 distances at query {row}')
++                if row in selected_queries:
++                    q_vectors.seek(8 + row * DIM)
++                    q_vector = q_vectors.read(DIM)
++                    for node, recorded in zip(ids[:10], distances[:10]):
++                        vectors.seek(8 + node * DIM)
++                        exact = sum((a-b)**2 for a, b in zip(vectors.read(DIM), q_vector))
++                        require(exact == recorded, f'GT query/base distance mismatch at query {row}, node {node}')
++    return {'depth': depth, 'exact_distance_sample_queries': sorted(selected_queries)}
++
++
++def validate(base, query, prefix, gt, rows, queries, chunks, samples):
++    require(0 < rows < 2**32 and queries > 0 and 0 < chunks <= DIM and samples >= 0,
++            'invalid expected input dimensions')
++    matrix(base, rows, DIM, 1)
++    matrix(query, queries, DIM, 1)
++    paths = index_paths(prefix)
++    graph = paths['graph']
++    require(not Path(str(graph) + '_pq_pivots.bin').exists(), 'disk-PQ index does not store full vectors')
++    matrix(paths['pq_codes'], rows, chunks, 1)
++    pivots(paths['pq_pivots'], chunks)
++    records = validate_graph(graph, base, rows, samples)
++    records.update(validate_gt(gt, base, query, rows, queries))
++    medoids = Path(str(graph) + '_medoids.bin')
++    centroids = Path(str(graph) + '_centroids.bin')
++    if medoids.exists():
++        with medoids.open('rb') as stream:
++            count, columns = header(stream)
++            require(columns == 1 and 0 < count <= rows and medoids.stat().st_size == 8 + count * 4,
++                    'incompatible medoid sidecar')
++            require(all(header(stream, '<I')[0] < rows for _ in range(count)), 'invalid medoid ID')
++        paths['medoids'] = medoids
++        if centroids.exists():
++            matrix(centroids, count, DIM, 4)
++            paths['centroids'] = centroids
++    else:
++        require(not centroids.exists(), 'centroid sidecar has no medoid sidecar')
++    files = {**paths, 'base': base, 'query_file': query, 'ground_truth': gt}
++    return records, files
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    for key in ('base', 'query', 'prefix', 'gt', 'output', 'provenance'):
++        p.add_argument('--' + key, type=Path, required=True)
++    p.add_argument('--rows', type=int, default=360_000_000)
++    p.add_argument('--queries', type=int, default=10_000)
++    p.add_argument('--pq-chunks', type=int, default=32)
++    p.add_argument('--samples', type=int, default=1024)
++    a = p.parse_args()
++    records, inputs = validate(a.base, a.query, a.prefix, a.gt, a.rows, a.queries, a.pq_chunks, a.samples)
++    origin = json.loads(a.provenance.read_text())
++    for field in ('subset_rule', 'query_order', 'graph_builder', 'gt_builder'):
++        require(bool(origin.get(field)), f'missing input provenance: {field}')
++    files = {}
++    for key, file in inputs.items():
++        before = file.stat()
++        sha = digest_file(file)
++        after = file.stat()
++        require((before.st_size, before.st_mtime_ns, before.st_ino)
++                == (after.st_size, after.st_mtime_ns, after.st_ino), f'{file} changed while hashing')
++        files[key] = {'path': str(file.resolve()), 'bytes': before.st_size, 'sha256': sha}
++    report = {'schema': 'bigann-identity-input-v1', 'data_type': 'uint8', 'rows': a.rows,
++              'query_count': a.queries, 'dimension': DIM, 'pq_chunks': a.pq_chunks,
++              'layout': 'identity', 'R_limit': MAX_DEGREE, 'record_bytes': RECORD_BYTES,
++              'validation': records, 'files': files, 'provenance': origin}
++    with a.output.open('x') as stream:
++        json.dump(report, stream, indent=2)
++        stream.write('\n')
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/tests/test_portable_cylon.py b/tests/test_portable_cylon.py
+new file mode 100644
+index 0000000..7effb8e
+--- /dev/null
++++ b/tests/test_portable_cylon.py
+@@ -0,0 +1,215 @@
++import json
++import os
++from pathlib import Path
++import queue
++import socket
++import struct
++import sys
++import tempfile
++import threading
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'scripts'))
++
++from iv_a_native.counters import Adapter
++from iv_a_native.host import Protocol, ResearchHost
++from portable_cylon.device_control import DeviceControl, parse_window
++from portable_cylon.guest import Stream, require_guest_path
++from portable_cylon.launch import EXPECTED_DEVICE, argv, device_argv, verify_reservation
++from portable_cylon.process import compare, identity
++from portable_cylon.qmp import Qmp
++from prepare_bigann360m import convert
++from run_native_iv_a import host_factory
++from validate_selective_inputs import validate_gt
++
++COUNTERS = (ROOT / 'artifacts' / 'iv-a-native-smoke-20261130-a1' / 'cmmh-session-a1'
++            / 'runs' / 'smoke-W4-late-prepare-r1-none')
++
++
++class PortableCylonTests(unittest.TestCase):
++    def test_historical_counter_windows_and_rejections(self):
++        zero = (COUNTERS / 'counter-zero.txt').read_text()
++        raw = parse_window(zero, 14000002, EXPECTED_DEVICE)
++        self.assertEqual((raw['resident_pages'], raw['total_nand_reads']), (0, 0))
++        nonzero = (COUNTERS / 'native-counter-raw.txt').read_text()
++        tag = int(nonzero.splitlines()[0].split('==')[1])
++        raw = parse_window(nonzero, tag, EXPECTED_DEVICE)
++        self.assertGreater(raw['total_nand_reads'], 0)
++        self.assertEqual(raw['path']['mapped_nand_reads'], raw['total_nand_reads'])
++        for bad in (zero + zero, zero[:-1], zero.replace(' pending=0', ''),
++                    zero.replace('mapped_nand_reads=0', 'mapped_nand_reads=-1'),
++                    zero.replace('4915 MB', '4916 MB')):
++            with self.subTest(bad=bad[:80]), self.assertRaises(ValueError):
++                parse_window(bad, 14000002, EXPECTED_DEVICE)
++        with self.assertRaises(ValueError):
++            parse_window(zero, 7, EXPECTED_DEVICE)
++
++    def test_device_adapter_reads_only_appended_unique_windows(self):
++        zero = (COUNTERS / 'counter-zero.txt').read_text()
++        calls = []
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            log = root / 'cxlssd_buffer.txt'
++            log.write_text(zero.replace('14000002', '3'))
++            def remote(args):
++                size = int(args[-2].split('=')[1])
++                tag = int(args[-1].split('=')[1])
++                calls.append((size, tag))
++                if size == 1:
++                    entry = zero.replace('14000002', str(tag))
++                    if tag in (4, 6):
++                        entry = entry.replace(' mapped_nand_reads=0', ' mapped_nand_reads=7' if tag == 6 else ' mapped_nand_reads=9')
++                    with log.open('a') as stream:
++                        stream.write(entry)
++                return b'x' * size
++
++            host = SimpleNamespace(runtime=root, out=root, q=object(), backend='cmmh',
++                                   validate=lambda: None, guest_privileged=lambda args: args,
++                                   remote=remote)
++            host.C = DeviceControl(host, {'memdev': 'mem0', 'nvme': '/dev/nvme0', 'lsa_bytes': 1024},
++                                   EXPECTED_DEVICE)
++            adapter = Adapter(host)
++            adapter.begin(root)
++            self.assertEqual(adapter.end(root, 1)['nand_reads_total'], 7)
++            self.assertEqual(calls, [(1, 4), (2, 0), (1, 5), (1, 6)])
++            with self.assertRaises(ValueError):
++                host.C.clear()
++            with self.assertRaises(ValueError):
++                host.C.window_stats(host.q, root, 'v2', 6, root / 'duplicate', quiesced=True)
++
++    def test_qmp_uses_peer_identity_event_and_matching_id(self):
++        expected = identity(os.getpid())
++        for mode in ('ok', 'wrong-uid', 'wrong-id', 'error', 'timeout'):
++            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
++                path = Path(tmp) / 'control.sock'
++                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
++                    server.bind(str(path))
++                    server.listen()
++                    def serve():
++                        conn, _ = server.accept()
++                        with conn, conn.makefile('rwb') as wire:
++                            if mode == 'wrong-uid':
++                                return
++                            try:
++                                wire.write(b'{"QMP":{"version":{}}}\n')
++                                wire.flush()
++                                first = json.loads(wire.readline())
++                                wire.write(json.dumps({'return': {}, 'id': first['id']}).encode() + b'\n')
++                                wire.flush()
++                                request = json.loads(wire.readline())
++                                if mode == 'timeout':
++                                    conn.recv(1)
++                                    return
++                                wire.write(b'{"event":"STATUS"}\n')
++                                response = {'id': request['id']}
++                                if mode == 'wrong-id':
++                                    response['id'] += 1
++                                if mode == 'error':
++                                    response['error'] = {'class': 'GenericError', 'desc': 'test error'}
++                                else:
++                                    response['return'] = {'name': 'fixture'}
++                                wire.write(json.dumps(response).encode() + b'\n')
++                                wire.flush()
++                            except (BrokenPipeError, ConnectionResetError, ValueError):
++                                pass
++                    thread = threading.Thread(target=serve)
++                    thread.start()
++                    if mode == 'wrong-uid':
++                        with self.assertRaisesRegex(ValueError, 'peer PID/UID'):
++                            Qmp(path, {**expected, 'uid': expected['uid'] + 1}, timeout=0.5)
++                    else:
++                        with Qmp(path, expected, timeout=0.5) as qmp:
++                            if mode == 'ok':
++                                self.assertEqual(qmp.command('query-name'), {'name': 'fixture'})
++                            else:
++                                error = {'wrong-id': ValueError, 'error': RuntimeError, 'timeout': TimeoutError}[mode]
++                                with self.assertRaises(error):
++                                    qmp.command('query-name')
++                    thread.join(timeout=2)
++                    self.assertFalse(thread.is_alive())
++
++    def test_real_local_subprocess_exercises_guest_gate_transport(self):
++        guest = SimpleNamespace(command=lambda cmd: cmd)
++        binary = str(Path(sys.executable).resolve())
++        with tempfile.TemporaryDirectory() as tmp:
++            program = ('print("SESSION_NEXT pass=beam", flush=True);'
++                       'assert input() == "LOAD";print("CMMH_READY L=300", flush=True)')
++            stream = Protocol(Stream(guest, [binary, '-u', '-c', program], binary, tmp))
++            self.assertEqual(stream.expect('SESSION_NEXT', 5)['pass'], 'beam')
++            self.assertGreater(stream.pid, 0)
++            stream.send('LOAD')
++            self.assertEqual(stream.expect('CMMH_READY', 5)['L'], '300')
++            stream.close(False)
++        queue_fixture = SimpleNamespace(queue=queue.Queue(), lines=[], pid=None)
++        protocol = Protocol(queue_fixture)
++        queue_fixture.queue.put('SEARCH_MEASURED L=300')
++        with self.assertRaisesRegex(ValueError, 'out-of-order'):
++            protocol.expect('CMMH_READY', 1)
++
++    def test_cpu_identity_deltas(self):
++        before = {'pid': 1, 'start_ticks': 2, 'boot_id': 'boot', 'clock_ticks_per_second': 100,
++                  'threads': {'7': {'name': 'ftl', 'start_ticks': 3, 'user_ticks': 1, 'system_ticks': 2,
++                                    'runtime_ns': 4, 'runqueue_ns': 5}}}
++        after = {**before, 'threads': {'7': {**before['threads']['7'], 'user_ticks': 21}}}
++        self.assertEqual(compare(before, after)['threads']['7']['user_seconds'], 0.2)
++        with self.assertRaises(ValueError):
++            compare(before, {**after, 'start_ticks': 9})
++
++    def test_launch_geometry_host_dispatch_and_paths(self):
++        cfg = json.loads((ROOT / 'configs' / 'portable-cmmh-360m.example.json').read_text())
++        with self.assertRaises(ValueError):
++            device_argv(cfg)
++        cfg['hpa'], cfg['numa_node'] = 96 << 30, 0
++        command = argv(cfg, Path('/tmp/cylon-test'))
++        device = next(word for word in command if word.startswith('femu,'))
++        for setting in ('devsz_mb=98304', 'bufsz_mb=4915', 'buffer_way=4', 'prefetch_degree=0',
++                        'cxl_skip_ftl=0', 'pg_rd_lat=40000', 'replacement=2'):
++            self.assertIn(setting, device.split(','))
++        self.assertIn('user,id=guestnet,hostfwd=tcp:127.0.0.1:22290-:22', command)
++        self.assertIn('virtio-blk-pci,drive=cloudseed,bus=pcie.0', command)
++        self.assertTrue(any('security_model=none,readonly=on' in item for item in command))
++        self.assertIs(host_factory({'backend': 'cmmh'}), ResearchHost)
++        self.assertEqual(host_factory({'backend': 'cmmh', 'host_adapter': 'portable-cmmh-v1'}).__name__, 'PortableHost')
++        with self.assertRaises(ValueError):
++            host_factory({'backend': 'ssd', 'host_adapter': 'portable-cmmh-v1'})
++        with self.assertRaises(ValueError):
++            require_guest_path('/tmp/../etc/passwd')
++
++    def test_reservation_refuses_overlapping_system_ram(self):
++        with tempfile.TemporaryDirectory() as temp:
++            evidence = Path(temp) / 'reservation.json'
++            hpa = 0xa000000000
++            evidence.write_text(json.dumps({'boot_id': 'boot', 'kernel': os.uname().release,
++                                            'iomem': 'a000000000-b7ffffffff : Reserved\n'
++                                                     'a000000000-a000000fff : System RAM\n'}))
++            original = Path.read_text
++            def read(path, **kwargs):
++                if path == Path('/proc/cmdline'):
++                    return 'memmap=96G$0xa000000000 '
++                return original(path, **kwargs)
++            with patch('portable_cylon.launch.boot_id', return_value='boot'), patch.object(Path, 'read_text', read):
++                with self.assertRaisesRegex(ValueError, 'overlaps'):
++                    verify_reservation({'reservation': str(evidence), 'hpa': hpa})
++
++    def test_input_conversion_and_exact_gt_sample(self):
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            data = root / 'source.bvecs'
++            data.write_bytes(b''.join(struct.pack('<I', 128) + bytes([i]) * 128 for i in range(15)))
++            base, query, truth = (root / name for name in ('base.u8bin', 'query.u8bin', 'gt.bin'))
++            convert(data, base, 12)
++            convert(data, query, 1)
++            truth.write_bytes(struct.pack('<II10I10f', 1, 10, *range(10), *(128*i*i for i in range(10))))
++            self.assertEqual(validate_gt(truth, base, query, 12, 1)['depth'], 10)
++            bad = data.read_bytes()
++            data.write_bytes(bad[:-132] + struct.pack('<I', 127) + bad[-128:])
++            with self.assertRaisesRegex(ValueError, 'dimension'):
++                convert(data, root / 'invalid.u8bin', 1)
++            self.assertFalse((root / 'invalid.u8bin').exists())
++
++
++if __name__ == '__main__':
++    unittest.main()

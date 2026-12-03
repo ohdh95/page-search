@@ -1,0 +1,29 @@
+--- a/hw/femu/backend/dram.c
++++ b/hw/femu/backend/dram.c
+@@ -58,6 +58,9 @@
+         femu_err("DRAM backend [%s],mmap [%s] failed", __func__, devname);
+         abort();
+     }
++
++    /* The shared mapping remains valid after closing the device. */
++    close(devfd);
+ 
+     if (mlock(ptr, size) != 0) {
+         perror("mlock");
+--- a/os-posix.c
++++ b/os-posix.c
+@@ -220,6 +220,14 @@
+             error_report("Dropping privileges failed");
+             exit(1);
+         }
++#ifdef PR_SET_DUMPABLE
++        /* Allow the experiment account to attest the unprivileged VM via /proc. */
++        if (getenv("CYLON_INSPECT_AFTER_RUNAS") &&
++            prctl(PR_SET_DUMPABLE, 1, 0, 0, 0) < 0) {
++            error_report("Could not enable process inspection: %s", strerror(errno));
++            exit(1);
++        }
++#endif
+     }
+ }
+ 

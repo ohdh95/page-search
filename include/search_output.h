@@ -65,12 +65,16 @@ inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t
             << ',' << e.timestamp_ns << ',' << e.page_id << ',' << e.node_id << ',' << e.batch_seq << ',' << e.vcpu << ',' << e.slot << '\n';
   }
 }
-inline void write_graph_access_stats(const std::string &stem, QueryStats *stats, size_t count) {
+inline void write_graph_access_stats(const std::string &stem, QueryStats *stats, size_t count, bool deferred) {
   bool enabled=false, ranges=false;
   for (size_t i=0;i<count;++i) { enabled |= stats[i].graph_access.enabled; ranges |= stats[i].graph_access.trace_ranges; }
   if (!enabled) return;
   auto out=output_file(stem+"_graph_access.csv");
-  out << "query_id,round_count_all,extra_rank_pq_count,extra_pages_considered,extra_candidates_eligible,extra_nodes_selected,expanded_unique_nodes,full_exact_unique_nodes,repeated_expansions,vector_read_bytes,degree_read_bytes,neighbors_read_bytes,graph_semantic_bytes,graph_line_refs,graph_unique_lines,unique_line_payload_bytes,no_reuse_line_payload_bytes,prep_touch_count,ssd_read_payload_bytes\n";
+  out << "query_id,round_count_all,extra_rank_pq_count,extra_pages_considered,extra_candidates_eligible,extra_nodes_selected,expanded_unique_nodes,full_exact_unique_nodes,repeated_expansions,vector_read_bytes,degree_read_bytes,neighbors_read_bytes,graph_semantic_bytes,graph_line_refs,graph_unique_lines,unique_line_payload_bytes,no_reuse_line_payload_bytes,prep_touch_count,ssd_read_payload_bytes";
+  if (deferred)
+    out << ",deferred_pages_considered,deferred_candidates_ranked,deferred_attempted,deferred_rejected_by_distance"
+        << ",deferred_inserted_count,deferred_expanded_count,deferred_not_expanded_count";
+  out << '\n';
   for (size_t i=0;i<count;++i) {
     const auto &q=stats[i]; const auto &g=q.graph_access;
     if (!g.enabled) throw std::logic_error("partial graph accounting is not supported");
@@ -78,7 +82,14 @@ inline void write_graph_access_stats(const std::string &stem, QueryStats *stats,
        <<','<<g.extra_candidates_eligible<<','<<g.extra_nodes_selected<<','<<g.expanded_unique
        <<','<<g.exact_unique<<','<<g.repeated_expansions<<','<<g.vector_bytes<<','<<g.degree_bytes
        <<','<<g.neighbors_bytes<<','<<g.semantic_bytes()<<','<<g.line_refs<<','<<g.unique_lines
-       <<','<<g.unique_lines*64<<','<<g.line_refs*64<<','<<q.page_touch_count<<','<<g.ssd_read_payload_bytes<<'\n';
+       <<','<<g.unique_lines*64<<','<<g.line_refs*64<<','<<q.page_touch_count<<','<<g.ssd_read_payload_bytes;
+    if (deferred) {
+      out << ',' << g.deferred_pages_considered << ',' << g.deferred_candidates_ranked
+          << ',' << g.deferred_attempted << ',' << g.deferred_rejected_by_distance
+          << ',' << g.deferred_inserted_count << ',' << g.deferred_expanded_count
+          << ',' << (g.deferred_inserted_count - g.deferred_expanded_count);
+    }
+    out << '\n';
   }
   if (!ranges) return;
   auto trace=output_file(stem+"_graph_ranges.csv");
@@ -107,7 +118,7 @@ struct RunMetadata {
 inline void write_run_metadata(const std::string &stem, const RunMetadata &m, const QueryStats *stats, size_t count) {
   auto out = output_file(stem + "_metadata.json");
   out << std::boolalpha << "{\n"
-      << "  \"schema_version\": " << (m.graph_access_stats?2:1) << ",\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
+      << "  \"schema_version\": " << (m.search_mode == "deferred" ? 3 : m.graph_access_stats ? 2 : 1) << ",\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
       << ",\n  \"backend\": " << json_string(m.backend) << ",\n  \"search_mode\": " << json_string(m.search_mode)
       << ",\n  \"page_pipeline\": " << m.pipeline << ",\n  \"index_layout\": " << json_string(m.layout)
       << ",\n  \"W\": " << m.width << ",\n  \"H\": " << m.helpers << ",\n  \"T\": " << m.search_threads

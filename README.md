@@ -1,6 +1,6 @@
 # IV-A Page Search: sequential / parallel CMM-H preparation and SSD
 
-[Selective Page Search 사용법](#selective-page-search) · [IV-A Selective Page Search 실험 결과](#iv-a-selective-page-search-실험-결과)
+[Selective Page Search 사용법](#selective-page-search) · [Deferred Page Search](#deferred-page-search) · [IV-A Selective Page Search 실험 결과](#iv-a-selective-page-search-실험-결과)
 
 2026-11-30: **최소 가설 검증 6개 구성 × 10,000쿼리 × 1회**를 새로 실행했습니다.
 SSD Sync→Async 지연 28.10% 감소, CMM-H LatePrepare→SyncLoad 0.10% 증가,
@@ -135,6 +135,26 @@ Selective에서는 그래프 접근 계측이 자동으로 켜집니다. `_graph
 그래프 접근량과 캐시라인 추정치를, trace를 켜면 `_graph_ranges.csv`에 표본 쿼리의 접근 범위를
 기록합니다. 계측 실행의 지연에는 계측 비용이 포함되며, 추정 그래프 접근량과 Cylon의 NAND
 읽기 카운터는 별도 지표입니다.
+
+### Deferred Page Search
+
+`--search_mode deferred --extra_k 8`은 Beam이 현재 라운드의 target을 모두 확장한 뒤,
+처음 만난 페이지마다 미발견 노드를 호스트 PQ 거리와 노드 ID 순서로 정렬합니다.
+최대 `extra_k`개의 삽입을 시도하며, 후보 목록이 가득 차면 최악 거리보다 가까운
+후보만 받습니다. 삽입한 후보의 벡터와 이웃은 나중에 정규 Beam target으로 선택될 때
+읽습니다. `extra_k=0`의 검색 순서와 결과는 Beam과 같습니다.
+
+위 Selective CMM-H 예시에서 검색 모드만 `deferred`로 지정하면 됩니다. SSD에서는
+`--storage_backend ssd --page_mode ssd-sync --ssd_cache_mib 0`을 사용합니다.
+두 경로에서 L2, raw vector, T=1, H=0, 노드 캐시 0, `mem_L=0`, 무제한 I/O가 필요합니다.
+`extra_k` 상한은 페이지당 레코드 수에서 1을 뺀 값입니다. `--use_ratio`는 Original Page Search의 옵션입니다.
+
+Deferred의 메타데이터는 schema version 3이고 `_graph_access.csv`에 페이지 고려,
+PQ 순위 계산, 삽입 시도, 거리 거절, 삽입, 확장, 미확장 카운터를 기록합니다.
+후속 확장은 일반 target으로 집계합니다. `--search_trace`는 후보 삽입, 거절, 후속
+확장 이벤트를 기록하고 `scripts/analyze_selective.py`는 그래프 범위와 함께 검증합니다.
+`scripts/make_selective_config.py --deferred-k 0 1 8 15`는 기존 비교군에 Deferred
+조건을 추가하며, retained controller와 리포터는 기존 v1과 새 v2 계획을 읽습니다.
 
 ## 보존한 검색 순서와 메모리
 

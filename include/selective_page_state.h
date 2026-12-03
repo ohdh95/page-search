@@ -8,6 +8,8 @@
 #include <vector>
 
 namespace diskann {
+enum class PageExtraPolicy { None, Immediate, Deferred };
+
 // Per-query state. Discovery (the existing Beam Search visited set) is not
 // expansion. This class deliberately knows nothing about graph-record memory.
 class SelectivePageState {
@@ -29,30 +31,47 @@ public:
   bool begin_page(uint64_t page) {
     return enabled() && pages_.insert(page).second;
   }
-  // `members` is a host-only list of IDs, not a graph-record buffer.
-  // Rank fills a vector of PQ scores in member order using the host PQ LUT.
-  template<class Rank>
-  Selection select(const std::vector<unsigned>& members,
-                   const std::vector<unsigned>& current_targets, Rank rank) const {
-    Selection out;
+  struct RankedSelection {
+    size_t eligible = 0;
+    std::vector<std::pair<float, unsigned>> candidates;
+  };
+
+  // The member IDs and the PQ lookup are both in host memory.
+  template<class Discovered, class Rank>
+  RankedSelection rank_members(const std::vector<unsigned>& members,
+                               const std::vector<unsigned>& current_targets,
+                               Discovered discovered, Rank rank) const {
+    RankedSelection out;
     if (!enabled()) return out;
     std::vector<unsigned> eligible;
     eligible.reserve(members.size());
     for (unsigned id : members) {
-      if (expanded(id) || std::find(current_targets.begin(), current_targets.end(), id) != current_targets.end()) continue;
+      if (expanded(id) || discovered(id) ||
+          std::find(current_targets.begin(), current_targets.end(), id) != current_targets.end())
+        continue;
       eligible.push_back(id);
     }
     out.eligible = eligible.size();
     if (eligible.empty()) return out;
     std::vector<float> scores(eligible.size());
     rank(eligible.data(), eligible.size(), scores.data());
-    std::vector<std::pair<float, unsigned>> ranked;
-    ranked.reserve(eligible.size());
-    for (size_t i = 0; i < eligible.size(); ++i) ranked.emplace_back(scores[i], eligible[i]);
-    std::sort(ranked.begin(), ranked.end()); // deterministic PQ score, then ID
-    const size_t n = std::min<size_t>(budget_, ranked.size());
-    out.ids.reserve(n);
-    for (size_t i = 0; i < n; ++i) out.ids.push_back(ranked[i].second);
+    out.candidates.reserve(eligible.size());
+    for (size_t i = 0; i < eligible.size(); ++i)
+      out.candidates.emplace_back(scores[i], eligible[i]);
+    std::sort(out.candidates.begin(), out.candidates.end()); // PQ score, then ID
+    out.candidates.resize(std::min<size_t>(budget_, out.candidates.size()));
+    return out;
+  }
+
+  template<class Rank>
+  Selection select(const std::vector<unsigned>& members,
+                   const std::vector<unsigned>& current_targets, Rank rank) const {
+    const auto ranked = rank_members(members, current_targets,
+                                     [](unsigned) { return false; }, rank);
+    Selection out;
+    out.eligible = ranked.eligible;
+    out.ids.reserve(ranked.candidates.size());
+    for (const auto &candidate : ranked.candidates) out.ids.push_back(candidate.second);
     return out;
   }
 };

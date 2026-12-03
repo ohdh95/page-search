@@ -13,12 +13,19 @@ from analyze_iv_a import summarize,read,PHASES
 from analyze_nand_overlap import analyze as analyze_nand
 from analyze_search_trace import union
 from iv_a_native.evidence import source_snapshot,frontier_loads
+from selective_plan import EXTRA_MODES
+
+LOGICAL_EVENTS = (
+    'frontier_select', 'remaining_exact', 'extra_expand', 'seed_expand', 'topk',
+    'selective_extra_expand', 'beam_candidate_insert', 'deferred_candidate_insert',
+    'deferred_candidate_reject', 'deferred_candidate_expand',
+)
 
 
 def logical_trace(path):
     with Path(path).open() as f:
         return [(e['query_id'],e['beam_id'],e['event'],e['page_id'],e['node_id'],e['slot']) for e in csv.DictReader(f)
-                if e['event'] in ('frontier_select','remaining_exact','extra_expand','seed_expand','topk','selective_extra_expand','beam_candidate_insert')]
+                if e['event'] in LOGICAL_EVENTS]
 
 
 def ssd_trace(path,stop,expected,read_us):
@@ -120,7 +127,7 @@ def execute(config,cells,out,host_factory=ResearchHost):
                 # k=0 deliberately shares the Beam reference; all other
                 # algorithms/parameters are different work, not regressions.
                 algorithm=cell['search_mode']
-                if algorithm=='selective' and cell['extra_k']==0:algorithm='beam'
+                if algorithm in EXTRA_MODES and cell['extra_k']==0:algorithm='beam'
                 key+= (algorithm,cell['extra_k'],cell['use_ratio'])
             reference=baselines.get(key);summary=summarize(stem,compare=reference)
             if reference and cell['trace_count'] and logical_trace(str(stem)+'_trace.csv')!=logical_trace(str(reference)+'_trace.csv'):

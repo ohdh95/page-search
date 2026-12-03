@@ -50,6 +50,21 @@ class Tests(unittest.TestCase):
         cmd=command(c,cells,'/test/out');self.assertIn('--graph_access_stats',cmd);self.assertNotIn('--extra_k',cmd)
         c['cases'][0]={'label':'bad','search_mode':'selective','extra_k':16}
         with self.assertRaises(ValueError):plan(c,'performance')
+    def test_deferred_plan(self):
+        c = self.config()
+        c['cases'].insert(0, dict(label='deferred-k4', search_mode='deferred', extra_k=4))
+        with self.assertRaises(ValueError):
+            plan(dict(c, schema='selective-page-v1'), 'smoke')
+        c['schema'] = 'selective-page-v2'
+        cells = plan(c, 'smoke')
+        args = command(c, cells, '/test/out')
+        self.assertEqual(args[args.index('--search_mode') + 1], 'deferred')
+        self.assertEqual(args[args.index('--extra_k') + 1], '4')
+        c['backend'] = 'ssd'
+        c['cases'][0]['page_mode'] = 'ssd-async'
+        with self.assertRaises(ValueError):
+            plan(c, 'smoke')
+
     def test_deep(self):
         c=self.config();c.update(data_type='float',dimension=96,nodes_per_page=8)
         self.assertEqual(len(plan(c,'performance')),8)

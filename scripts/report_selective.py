@@ -6,7 +6,8 @@ Use measured points only at requested recall thresholds; no extrapolation.
 """
 import argparse,csv,json,statistics as st
 from pathlib import Path
-from analyze_selective import graph_summary
+from analyze_selective import DEFERRED_FIELDS, graph_summary
+from selective_plan import SCHEMAS
 
 
 def write(path,rows):
@@ -17,19 +18,28 @@ def write(path,rows):
 
 def report(directory,out,targets):
     manifest=json.loads((directory/'manifest.json').read_text());status=json.loads((directory/'status.json').read_text())
-    if manifest['config'].get('schema')!='selective-page-v1' or status['status']!='COMPLETE' or status['completed']!=[c['label'] for c in manifest['cells']]:raise ValueError('complete selective cohort required')
+    schema = manifest['config'].get('schema')
+    if schema not in SCHEMAS or status['status']!='COMPLETE' or status['completed']!=[c['label'] for c in manifest['cells']]:raise ValueError('complete selective cohort required')
     out.mkdir(parents=True,exist_ok=False);groups={};traces=[]
     for c in manifest['cells']:
         unit=directory/'runs'/c['label'];s=json.loads((unit/'summary.json').read_text());m=json.loads((unit/'run_metadata.json').read_text())
         g=graph_summary(unit/'run',m)
         if s['status']!='PASS' or g!=s['graph_access']:raise ValueError('unverified cell: '+c['label'])
+        graph = dict(g['mean'])
+        if schema == 'selective-page-v2':
+            for field in DEFERRED_FIELDS:
+                graph.setdefault(field, 0)
         if c['phase']!='performance':
-            traces.append(dict(case=c['case_id'],L=c['L'],W=c['W'],phase=c['phase'],trace_queries=g['trace_queries'],**g['mean']));continue
+            trace = dict(case=c['case_id'],L=c['L'],W=c['W'],phase=c['phase'],trace_queries=g['trace_queries'],**graph)
+            if schema == 'selective-page-v2':
+                trace['search_mode'] = c['search_mode']
+            traces.append(trace)
+            continue
         if c['trace_count'] or c['device_trace']:raise ValueError('traced performance cell')
         key=(m['backend'],m['index_layout'],c['case_id'],c['search_mode'],c['extra_k'],c['use_ratio'],c['L'],c['W'])
         groups.setdefault(key,[]).append(dict(rep=c['repetition'],recall_percent=s['recall_percent'],nand_reads_per_query=s['nand']['nand_reads_per_query'],
             latency_ms_diagnostic=s['latency_us']['mean']/1000,exact_distance_count=s['work_mean']['exact_distance_count'],
-            pq_distance_count=s['work_mean']['pq_distance_count'],**g['mean']))
+            pq_distance_count=s['work_mean']['pq_distance_count'],**graph))
     aggregate=[]
     for key,runs in groups.items():
         n=len(runs);expected=manifest['config'].get('repetitions',1)

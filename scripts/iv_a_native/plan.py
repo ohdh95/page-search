@@ -14,7 +14,8 @@ def helper_count(mode,width):
 
 
 def plan(config,phase):
-    if config.get('schema')=='selective-page-v1':
+    from selective_plan import SCHEMAS
+    if config.get('schema') in SCHEMAS:
         from selective_plan import plan as new_plan
         return new_plan(config,phase)
     backend=config['backend'];modes=config.get('modes',MODES[backend]);W=config.get('W',4)

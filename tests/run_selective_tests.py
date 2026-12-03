@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual application fixture tests for the patched checkout (host RAM, not Cylon)."""
 import argparse
+from bisect import insort
 import csv
 import ctypes
 import hashlib
@@ -84,6 +85,64 @@ def trace_check(stem,prefix,dtype,budget):
     assert all(sorted(v)==['degree_read','neighbors_read','vector_read'] for v in observed.values())
 
 
+def deferred_trace_check(stem, prefix, dtype, budget):
+    pages, locations = layout(prefix)
+    scores = reference_scores(prefix, dtype)
+    graph = Path(str(prefix) + '_disk.index').read_bytes()
+    metadata = json.loads(Path(str(stem) + '_metadata.json').read_text())
+    records = {}
+    for node, (page, slot) in locations.items():
+        offset = (page + 1) * 4096 + slot * metadata['record_bytes'] + metadata['vector_bytes']
+        degree, = struct.unpack_from('<I', graph, offset)
+        records[node] = struct.unpack_from(f'<{degree}I', graph, offset + 4)
+    rounds = defaultdict(list)
+    for event in csvrows(str(stem) + '_trace.csv'):
+        rounds[int(event['query_id']), int(event['beam_id'])].append(event)
+    visited, considered, candidate_distances = defaultdict(set), defaultdict(set), defaultdict(list)
+    for (query, _), events in sorted(rounds.items()):
+        targets = [int(e['node_id']) for e in events if e['event'] == 'frontier_select']
+        if not targets:
+            continue
+        discovered = visited[query]
+        pool = candidate_distances[query]
+        if not pool:
+            assert len(targets) == 1
+            discovered.add(targets[0])
+            pool.append(scores[query][targets[0]])
+
+        def visit(node):
+            assert node not in discovered
+            discovered.add(node)
+            score = scores[query][node]
+            if len(pool) == metadata['L'] and score >= pool[-1]:
+                return False
+            insort(pool, score)
+            if len(pool) > metadata['L']:
+                pool.pop()
+            return True
+
+        for target in targets:
+            assert target in discovered
+            for neighbor in records[target]:
+                if neighbor not in discovered:
+                    visit(neighbor)
+        expected = []
+        if budget:
+            for target in targets:
+                page = locations[target][0]
+                if page in considered[query]:
+                    continue
+                considered[query].add(page)
+                eligible = (node for node in pages[page] if node not in discovered)
+                ranked = sorted(eligible, key=lambda node: (scores[query][node], node))[:budget]
+                for node in ranked:
+                    event = 'deferred_candidate_insert' if visit(node) else 'deferred_candidate_reject'
+                    expected.append((event, node, *locations[node]))
+        actual = [(e['event'], int(e['node_id']), int(e['page_id']), int(e['slot'])) for e in events
+                  if e['event'] in ('deferred_candidate_insert', 'deferred_candidate_reject')]
+        assert actual == expected
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
@@ -114,7 +173,39 @@ def main():
         fields=['logical_page_requests','beam_count','seed_expand_count','extra_expand_count','exact_distance_count','pq_distance_count']+(['algorithm_digest'] if digest else [])
         work=lambda stem:[[r[k] for k in fields] for r in csvrows(str(stem)+'_queries.csv')]
         assert work(first)==work(second)
+    def graph_equivalence(first, second):
+        normal = lambda stem: [tuple(row.items()) for row in csvrows(str(stem) + '_graph_ranges.csv')]
+        assert normal(first) == normal(second)
+
+    def retained_deferred(prefix):
+        plan = a.output / 'deferred-session.tsv'
+        stem = a.output / 'retained'
+        cells = [('active', 'deferred', 15), ('beam', 'beam', 0),
+                 ('zero', 'deferred', 0), ('immediate', 'selective', 15)]
+        plan.write_text(''.join(f'{label} ssd-sync 4 25 5 0 5 {mode} {budget} 1\n'
+                                for label, mode, budget in cells))
+        cmd = [a.build / 'page_search', '--storage_backend', 'ssd', '--search_mode', 'deferred',
+               '--extra_k', '15', '--page_mode', 'ssd-sync', '--index_layout', 'identity',
+               '--data_type', 'uint8', '--dist_fn', 'l2', '--index_path_prefix', prefix,
+               '--disk_file_path', str(prefix) + '_disk.index',
+               '--query_file', str(prefix) + '_query.bin', '--gt_file', str(prefix) + '_truth.bin',
+               '-T', '1', '-W', '4', '-K', '10', '-L', '25', '--search_first_cpu', str(cpu),
+               '--result_path', stem, '--iv_a_session_plan', plan,
+               '--measurement_wait_for_go', '--measurement_wait_for_save']
+        with (a.output / 'deferred-session.log').open('w') as log:
+            subprocess.run(list(map(str, cmd)), input='LOAD\nGO\nSAVE\n' * len(cells),
+                           text=True, env=env, stdout=log, stderr=subprocess.STDOUT,
+                           check=True, timeout=90)
+        for label, mode, budget in cells:
+            output = f'{stem}_{label}_25'
+            meta = json.loads(Path(output + '_metadata.json').read_text())
+            assert (meta['search_mode'], meta['extra_k']) == (mode, budget)
+            graph_summary(output, meta)
+        equal(f'{stem}_beam_25', f'{stem}_zero_25')
+        graph_equivalence(f'{stem}_beam_25', f'{stem}_zero_25')
+
     try:
+        coverage = defaultdict(float)
         for dtype,dim,record,P in [('uint8',128,256,16),('float',96,512,8)]:
             for shape,n,shuffled in [('identity',77,False),('partition',P*4+1,True)]:
                 prefix=a.output/f'{dtype}-{shape}';fixture(prefix,dtype,shuffled,dim=dim,record=record,per_page=P,n=n,degree31=True)
@@ -128,10 +219,27 @@ def main():
                             result=run(prefix,dtype,shape,'selective',W,k);trace_check(result,prefix,dtype,k)
                             if k==4:
                                 ssd=run(prefix,dtype,shape,'selective',W,k,backend='ssd');equal(result,ssd);trace_check(ssd,prefix,dtype,k)
+                        deferred_zero = run(prefix, dtype, shape, 'deferred', W, 0)
+                        equal(beam, deferred_zero)
+                        graph_equivalence(beam, deferred_zero)
+                        deferred_trace_check(deferred_zero, prefix, dtype, 0)
+                        for k in (1, P-1):
+                            deferred = run(prefix, dtype, shape, 'deferred', W, k)
+                            ssd_deferred = run(prefix, dtype, shape, 'deferred', W, k, backend='ssd')
+                            equal(deferred, ssd_deferred)
+                            graph_equivalence(deferred, ssd_deferred)
+                            deferred_trace_check(deferred, prefix, dtype, k)
+                            for field, value in graph_summary(deferred)['mean'].items():
+                                coverage[field] += value
                         original=run(prefix,dtype,shape,'page',W,ratio=0.0)
                         assert any(int(r['remaining_node_count'])>0 for r in csvrows(str(original)+'_queries.csv'))
                         assert all(int(r['extra_expand_count'])==0 for r in csvrows(str(original)+'_queries.csv'))
+                if dtype == 'uint8' and shape == 'identity':
+                    retained_deferred(prefix)
                 assert hashlib.sha256(graph.read_bytes()).hexdigest()==sha
+        assert coverage['deferred_inserted_count'] > 0
+        assert coverage['deferred_expanded_count'] > 0
+        assert coverage['deferred_rejected_by_distance'] > 0
         report['status']='PASS'
     except BaseException as e:report.update(status='FAIL',error=repr(e));raise
     finally:(a.output/'validation.json').write_text(json.dumps(report,indent=2)+'\n')

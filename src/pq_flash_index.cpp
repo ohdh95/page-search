@@ -913,7 +913,9 @@ namespace diskann {
       throw std::invalid_argument("selective search requires mem_L=0, node cache=0, no reorder and unlimited I/O");
     if (account && (mem_L || !nhood_cache.empty() || use_reorder_data))
       throw std::invalid_argument("graph accounting requires no host node cache/mem_L/reorder");
+    const bool deferred = selective && page_extra_policy_ == PageExtraPolicy::Deferred;
     SelectivePageState selective_state(selective_extra_k_);
+    std::unordered_set<unsigned> deferred_pending;
     if (reader->supports_direct_loads() && use_reorder_data)
       throw std::invalid_argument("CMM-H beam reorder vectors are not supported");
     ThreadData<T> data = this->thread_data.pop();
@@ -1308,7 +1310,13 @@ namespace diskann {
       for (auto &frontier_nhood : frontier_nhoods) {
 #endif
         const auto id = frontier_nhood.first;
-        if (stats) ++stats->seed_expand_count;
+        if (stats) {
+          ++stats->seed_expand_count;
+          if (deferred && deferred_pending.erase(id)) {
+            ++stats->graph_access.deferred_expanded_count;
+            logical_event(stats, 12, "deferred_candidate_expand", node_page(id), id, node_slot(id));
+          }
+        }
         if (account) logical_event(stats,4,"seed_expand",node_page(id),id,node_slot(id));
         else search_event(stats, "seed_expand", node_page(id), id);
         const uint64_t record_offset = node_slot(id) * max_node_len;
@@ -1319,7 +1327,38 @@ namespace diskann {
       }
       // All original targets in this round are expanded first. The first
       // target buffer of each page is retained for any SSD extra reads.
-      if (selective) {
+      if (deferred) {
+        for (const auto &source : frontier_nhoods) {
+          const uint64_t page = node_page(source.first);
+          if (!selective_state.begin_page(page)) continue;
+          const auto ranked = selective_state.rank_members(selective_page_members(page), frontier,
+              [&](unsigned id) { return visited.find(id) != visited.end(); },
+              [&](const unsigned *ids, size_t count, float *scores) {
+                if (count > MAX_GRAPH_DEGREE) throw std::logic_error("deferred rank exceeds PQ scratch");
+                compute_dists(ids, count, scores);
+              });
+          if (stats) {
+            ++stats->graph_access.deferred_pages_considered;
+            stats->graph_access.deferred_candidates_ranked += ranked.eligible;
+          }
+          for (const auto &[distance, id] : ranked.candidates) {
+            if (!visited.insert(id).second) continue;
+            if (stats) ++stats->graph_access.deferred_attempted;
+            // A page discovery has no graph edge to attribute to the target.
+            const auto admission = insert_deferred_candidate(
+                retset.data(), cur_list_size, l_search,
+                Neighbor(id, distance, true, id), nk);
+            if (admission == DeferredAdmission::DistanceRejected) {
+              if (stats) ++stats->graph_access.deferred_rejected_by_distance;
+              logical_event(stats, 11, "deferred_candidate_reject", page, id, node_slot(id));
+            } else if (admission == DeferredAdmission::Inserted && stats) {
+              deferred_pending.insert(id);
+              ++stats->graph_access.deferred_inserted_count;
+              logical_event(stats, 10, "deferred_candidate_insert", page, id, node_slot(id));
+            }
+          }
+        }
+      } else if (selective) {
         for (const auto &source:frontier_nhoods) {
           const uint64_t pid=node_page(source.first);
           if (!selective_state.begin_page(pid)) continue;

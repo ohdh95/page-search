@@ -35,6 +35,9 @@ struct GraphAccessStats {
   uint64_t exact_unique = 0, expanded_unique = 0, repeated_expansions = 0;
   uint64_t extra_rank_pq_count = 0, extra_pages_considered = 0;
   uint64_t extra_candidates_eligible = 0, extra_nodes_selected = 0;
+  uint64_t deferred_pages_considered = 0, deferred_candidates_ranked = 0;
+  uint64_t deferred_attempted = 0, deferred_rejected_by_distance = 0;
+  uint64_t deferred_inserted_count = 0, deferred_expanded_count = 0;
   uint64_t ssd_read_payload_bytes = 0;
   std::vector<GraphReadRange> ranges;
 private:

@@ -97,11 +97,17 @@ namespace diskann {
           max_degree > MAX_GRAPH_DEGREE || max_degree > (max_node_len-disk_bytes_per_point-4)/4)
         throw std::invalid_argument("selective/graph accounting requires valid L2 raw-vector record geometry");
     }
+    void set_page_extra_policy(PageExtraPolicy policy, unsigned extra_k) {
+      if (policy != PageExtraPolicy::None) {
+        validate_graph_access_geometry();
+        if (extra_k >= nnodes_per_sector || nnodes_per_sector > MAX_GRAPH_DEGREE)
+          throw std::invalid_argument("extra_k must be in [0, records_per_page-1] and fit PQ scratch");
+      }
+      page_extra_policy_ = policy;
+      selective_extra_k_ = policy == PageExtraPolicy::None ? 0 : extra_k;
+    }
     void set_selective_extra_k(unsigned extra_k) {
-      validate_graph_access_geometry();
-      if (extra_k >= nnodes_per_sector || nnodes_per_sector > MAX_GRAPH_DEGREE)
-        throw std::invalid_argument("extra_k must be in [0, records_per_page-1] and fit PQ scratch");
-      selective_extra_k_ = extra_k;
+      set_page_extra_policy(PageExtraPolicy::Immediate, extra_k);
     }
     uint64_t graph_record_bytes() const { return max_node_len; }
     uint64_t graph_nodes_per_page() const { return nnodes_per_sector; }
@@ -310,6 +316,7 @@ namespace diskann {
     bool partition_layout_ = false;
     bool identity_page_layout_ = false;
     bool page_pipeline_ = true;
+    PageExtraPolicy page_extra_policy_ = PageExtraPolicy::None;
     unsigned selective_extra_k_ = 0;
     std::vector<unsigned> id2page_;
     FlatPageLayout gp_layout_;

@@ -44,10 +44,18 @@
 #include <cctype>
 
 namespace po = boost::program_options;
+using diskann::PageExtraPolicy;
+
+static PageExtraPolicy page_extra_policy(const std::string &mode) {
+  if (mode == "selective") return PageExtraPolicy::Immediate;
+  if (mode == "deferred") return PageExtraPolicy::Deferred;
+  return PageExtraPolicy::None;
+}
 
 struct BackendOptions {
   std::string storage = "cmmh", page_mode = "legacy";
-  bool selective=false, graph_access_stats=false, extra_k_explicit=false, ratio_explicit=false;
+  PageExtraPolicy extra_policy = PageExtraPolicy::None;
+  bool graph_access_stats=false, extra_k_explicit=false, ratio_explicit=false;
   unsigned extra_k=0;
   uint64_t trace_first = 0, trace_count = UINT64_MAX;
   bool legacy_workers_explicit = false;
@@ -211,7 +219,8 @@ int search_disk_index(
   }
 
   if (backend.graph_access_stats) _pFlashIndex->validate_graph_access_geometry();
-  if (backend.selective) _pFlashIndex->set_selective_extra_k(backend.extra_k);
+  if (backend.extra_policy != PageExtraPolicy::None)
+    _pFlashIndex->set_page_extra_policy(backend.extra_policy, backend.extra_k);
   size_t load_mem = getCurrentRSS();
 
   // load in-memory navigation graph
@@ -453,8 +462,12 @@ int search_disk_index(
           query_result_ids[test_id].data()+i*recall_at, recall_at, recall_at);
     diskann::write_query_stats(stem, stats, query_num);
     diskann::RunMetadata meta;
-    meta.backend=backend.storage; meta.search_mode=active_page?"page":backend.selective?"selective":"beam";
-    meta.extra_k=backend.selective?backend.extra_k:0;
+    meta.backend = backend.storage;
+    if (active_page) meta.search_mode = "page";
+    else if (backend.extra_policy == PageExtraPolicy::Immediate) meta.search_mode = "selective";
+    else if (backend.extra_policy == PageExtraPolicy::Deferred) meta.search_mode = "deferred";
+    else meta.search_mode = "beam";
+    meta.extra_k = backend.extra_policy == PageExtraPolicy::None ? 0 : backend.extra_k;
     meta.graph_access_stats=backend.graph_access_stats;
     meta.record_bytes=_pFlashIndex->graph_record_bytes();
     meta.nodes_per_page=_pFlashIndex->graph_nodes_per_page();
@@ -483,7 +496,7 @@ int search_disk_index(
     if (auto *memory = dynamic_cast<PageAccessReader *>(reader.get()))
       meta.helper_affinities = memory->helper_affinities();
     diskann::write_run_metadata(stem, meta, stats, query_num);
-    diskann::write_graph_access_stats(stem,stats,query_num);
+    diskann::write_graph_access_stats(stem, stats, query_num, meta.search_mode == "deferred");
     delete[] stats;
     diskann::save_bin<_u32>(stem + "_idx_uint32.bin",query_result_ids[test_id].data(),query_num,recall_at);
     diskann::save_bin<float>(stem + "_dists_float.bin",query_result_dists[test_id].data(),query_num,recall_at);
@@ -576,9 +589,9 @@ int main(int argc, char** argv) {
                        "Beamwidth for search. Must be greater than 0.");
     desc.add_options()("search_mode",
                        po::value<std::string>(&search_mode)->default_value("page"),
-                       "Search mode <page/beam/selective>. Default: page");
+                       "Search mode <page/beam/selective/deferred>. Default: page");
     desc.add_options()("extra_k", po::value<unsigned>(&backend.extra_k)->default_value(0),
-                       "Selective only: maximum extra nodes on each first-visited target page");
+                       "Selective/deferred: maximum extra nodes considered on each first-visited target page");
     desc.add_options()("graph_access_stats", po::bool_switch(&backend.graph_access_stats),
                        "Record semantic graph ranges and cache-line estimates; use separate diagnostic runs");
     desc.add_options()(
@@ -639,18 +652,19 @@ int main(int argc, char** argv) {
     return -1;
   }
 
-  backend.selective=(search_mode=="selective");
-  if (backend.selective) backend.graph_access_stats=true;
-  if ((backend.extra_k_explicit && !backend.selective) || (backend.selective && backend.ratio_explicit)) {
-    std::cerr << "extra_k is selective-only; use_ratio is not a selective parameter\n"; return -1;
+  backend.extra_policy = page_extra_policy(search_mode);
+  const bool page_extras = backend.extra_policy != PageExtraPolicy::None;
+  if (page_extras) backend.graph_access_stats = true;
+  if ((backend.extra_k_explicit && !page_extras) || (page_extras && backend.ratio_explicit)) {
+    std::cerr << "extra_k requires selective or deferred mode, and use_ratio is page-only\n"; return -1;
   }
-  if ((backend.selective || backend.graph_access_stats) &&
-      (backend.page_mode=="legacy" || backend.ssd_cache_mib || (backend.selective && search_io_limit!=UINT32_MAX))) {
-    std::cerr << "selective/graph accounting requires explicit new access mode, no SSD host cache; selective requires unlimited I/O\n"; return -1;
+  if (backend.graph_access_stats &&
+      (backend.page_mode=="legacy" || backend.ssd_cache_mib || (page_extras && search_io_limit!=UINT32_MAX))) {
+    std::cerr << "graph accounting requires explicit access mode and no SSD host cache; selective and deferred require unlimited I/O\n"; return -1;
   }
   if (backend.page_mode != "legacy") {
     try {
-      if (num_threads!=1 || (search_mode!="page" && search_mode!="beam" && search_mode!="selective") || mem_L || num_nodes_to_cache || use_sq || use_reorder_data ||
+      if (num_threads!=1 || (search_mode!="page" && search_mode!="beam" && !page_extras) || mem_L || num_nodes_to_cache || use_sq || use_reorder_data ||
           !backend.experiment_pass_plan.empty() || backend.legacy_workers_explicit || dist_fn!="l2")
         throw std::invalid_argument("IV-A requires T1, Page Search, L2, mem_L0, node cache0, SQ/reorder off, no legacy worker/pass options");
       const bool ssd = backend.page_mode=="ssd-async" || backend.page_mode=="ssd-sync";
@@ -660,7 +674,7 @@ int main(int argc, char** argv) {
         backend.helpers=page_mode_helper_count(parse_page_mode(backend.page_mode),W);
       }
       if (search_mode!="page" && backend.page_mode!="late-load" && backend.page_mode!="ssd-sync")
-        throw std::invalid_argument("nonlegacy beam/selective requires late-load or ssd-sync");
+        throw std::invalid_argument("beam, selective and deferred require late-load or ssd-sync");
       if (backend.graph_access_stats && backend.page_mode!="late-load" && !ssd)
         throw std::invalid_argument("graph accounting excludes explicit preparation touches; use late-load");
       const int pipeline = search_mode=="page" && !immediate_page_wait(backend.page_mode)?1:0;
@@ -725,10 +739,10 @@ int main(int argc, char** argv) {
   }
   if (search_mode == "page") {
     use_page_search = true;
-  } else if (search_mode == "beam" || search_mode == "selective") {
+  } else if (search_mode == "beam" || page_extras) {
     use_page_search = false;
   } else {
-    std::cout << "search_mode should be page, beam or selective." << std::endl;
+    std::cout << "search_mode should be page, beam, selective or deferred." << std::endl;
     return -1;
   }
 
@@ -755,8 +769,9 @@ int main(int argc, char** argv) {
       backend.search_first_cpu < backend.first_cpu + backend.helpers) {
     std::cerr << "Search and helper CPU ranges must not overlap\n"; return -1;
   }
-  std::cout << "SEARCH_CONFIG backend=" << backend.storage << " mode=" << search_mode
-            << " page_mode=" << backend.page_mode << " page_pipeline=" << (use_page_search && backend.page_pipeline)
+  std::cout << "SEARCH_CONFIG backend=" << backend.storage << " mode=" << search_mode;
+  if (backend.extra_policy == PageExtraPolicy::Deferred) std::cout << " extra_k=" << backend.extra_k;
+  std::cout << " page_mode=" << backend.page_mode << " page_pipeline=" << (use_page_search && backend.page_pipeline)
             << " W=" << W << " H=" << (backend.storage == "cmmh" ? backend.helpers : 0)
             << " T=" << num_threads << " layout=" << (backend.partition_layout ? "partition" : "identity")
             << " process_affinity=" << diskann::current_cpu_affinity()
@@ -807,16 +822,17 @@ int main(int argc, char** argv) {
         c.sigma=use_ratio;
         if (fields>>c.algorithm) {
           c.extended=true;
+          const bool cell_extras = page_extra_policy(c.algorithm) != PageExtraPolicy::None;
           if (!(fields>>c.extra_k>>c.sigma) || fields>>extra ||
-              (c.algorithm!="beam" && c.algorithm!="page" && c.algorithm!="selective") ||
-              (c.algorithm!="selective" && c.extra_k) ||
+              (c.algorithm!="beam" && c.algorithm!="page" && !cell_extras) ||
+              (!cell_extras && c.extra_k) ||
               !std::isfinite(c.sigma) || c.sigma<0 || c.sigma>1 ||
               (c.algorithm!="page" && c.sigma!=1.f) ||
               (c.algorithm!="page" && c.mode!="late-load" && c.mode!="ssd-sync") ||
               !backend.graph_access_stats ||
-              (c.algorithm=="selective" && search_io_limit!=UINT32_MAX))
+              (cell_extras && search_io_limit!=UINT32_MAX))
             throw std::invalid_argument("invalid selective session cell: algorithm extra_k sigma");
-        } else if (!fields.eof() || backend.selective || backend.graph_access_stats || search_mode!="page") {
+        } else if (!fields.eof() || backend.graph_access_stats || search_mode!="page") {
           throw std::invalid_argument("graph-accounted/non-page sessions require extended plan rows");
         }
         const bool ssd=c.mode=="ssd-async"||c.mode=="ssd-sync";
@@ -839,7 +855,8 @@ int main(int argc, char** argv) {
         }
         backend.page_mode=c.mode;backend.helper_cpus=select_page_helper_cpus(backend,c.W);
         backend.helpers=backend.helper_cpus.size();
-        backend.selective=c.algorithm=="selective";backend.extra_k=c.extra_k;
+        backend.extra_policy = page_extra_policy(c.algorithm);
+        backend.extra_k = c.extra_k;
         backend.page_pipeline=c.algorithm=="page" && !immediate_page_wait(c.mode)?1:0;
         backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;
         const std::string result=result_path_prefix+"_"+c.label;const std::vector<unsigned> levels{c.L};

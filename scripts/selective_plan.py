@@ -1,9 +1,13 @@
 """Policy-aware extension for the existing native Cylon/FEMU retained session.
 
-Imported only for schema=selective-page-v1. Does not boot a VM or change timing.
+Used by selective-page-v1 and selective-page-v2 native sessions.
 """
 import math
 import re
+
+
+SCHEMAS = ('selective-page-v1', 'selective-page-v2')
+EXTRA_MODES = ('selective', 'deferred')
 
 
 def plan(config, phase):
@@ -36,16 +40,19 @@ def plan(config, phase):
     cases=config['cases']
     if not cases:raise ValueError('empty cases')
     names=set(); normalized=[]
+    algorithms = ('beam', 'page', 'selective')
+    if config.get('schema') == 'selective-page-v2':
+        algorithms += ('deferred',)
     for c in cases:
         name=c['label']; algorithm=c['search_mode']; mode=c.get('page_mode','late-load' if backend=='cmmh' else 'ssd-sync')
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,24}',name) or name in names:
             raise ValueError('invalid/duplicate case label')
         names.add(name)
-        if algorithm not in ('beam','page','selective') or (backend=='cmmh' and mode!='late-load') or (backend=='ssd' and mode not in ('ssd-sync','ssd-async')) or (algorithm!='page' and mode=='ssd-async'):
+        if algorithm not in algorithms or (backend=='cmmh' and mode!='late-load') or (backend=='ssd' and mode not in ('ssd-sync','ssd-async')) or (algorithm!='page' and mode=='ssd-async'):
             raise ValueError('algorithm/access mode mismatch')
         extra=c.get('extra_k',0); sigma=c.get('use_ratio',1.0)
-        if type(extra) is not int or not 0<=extra<per_page or (algorithm!='selective' and 'extra_k' in c):
-            raise ValueError('extra_k is selective-only, in [0,P-1]')
+        if type(extra) is not int or not 0<=extra<per_page or (algorithm not in EXTRA_MODES and 'extra_k' in c):
+            raise ValueError('extra_k requires selective or deferred mode and must be in [0,P-1]')
         if (algorithm!='page' and 'use_ratio' in c) or not isinstance(sigma,(float,int)) or not math.isfinite(sigma) or not 0<=sigma<=1:
             raise ValueError('use_ratio is page-only, in [0,1]')
         normalized.append(dict(case_id=name,search_mode=algorithm,mode=mode,extra_k=extra,use_ratio=float(sigma)))
@@ -82,7 +89,9 @@ def command(config,cells,guest_dir):
           '--num_nodes_to_cache','0','--mem_L','0','--use_sq','0','-T','1','-W',str(first['W']),'-K','10','-L',str(first['L']),
           '--measurement_wait_for_go','--measurement_wait_for_save','--iv_a_session_plan',guest_dir+'/plan.tsv',
           '--result_path',guest_dir+'/run']
-    if first['search_mode']=='selective':args+=['--extra_k',str(first['extra_k'])]
+    if config.get('guest_library_dir'):
+        args.insert(1, 'LD_LIBRARY_PATH=' + config['guest_library_dir'])
+    if first['search_mode'] in EXTRA_MODES:args+=['--extra_k',str(first['extra_k'])]
     if first['search_mode']=='page':args+=['--use_ratio',str(first['use_ratio'])]
     if backend=='cmmh':args+=['--cmmh_numa_node',str(config['cmmh_node'])]
     else:args+=['--ssd_cache_mib','0']

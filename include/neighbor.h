@@ -101,6 +101,21 @@ namespace diskann {
     return right;
   }
 
+  enum class DeferredAdmission { Inserted, DistanceRejected, Duplicate };
+  inline DeferredAdmission insert_deferred_candidate(
+      Neighbor *pool, unsigned &size, uint64_t capacity, Neighbor candidate,
+      unsigned &next_position) {
+    if (capacity == 0 || (size == capacity && candidate.distance >= pool[size - 1].distance))
+      return DeferredAdmission::DistanceRejected;
+    // In search, the medoid seeds the queue before the first page is found.
+    const unsigned position = size ? InsertIntoPool(pool, size, candidate) : 0;
+    if (position > size) return DeferredAdmission::Duplicate;
+    if (!size) pool[0] = candidate;
+    if (size < capacity) ++size;
+    next_position = std::min(next_position, position);
+    return DeferredAdmission::Inserted;
+  }
+
   // This class maintains a fixed-size sorted vector which supports
   //    1. if the vector is full and the distance of the inserting element is
   //       larger than the last element, early return. Otherwise, O(logN) insert

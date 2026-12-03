@@ -213,3 +213,6 @@ Selective Page Search를 비교했습니다. 장치 용량은 96 GiB, 캐시는 
 | 실험 방법과 재현 명령 | [실험 방법](docs/iv-a-selective/experiment-method.md) |
 | 오류 원인, 해결 절차, 재검증 기록 | [오류 해결 기록](docs/iv-a-selective/troubleshooting.md) |
 | 단계별 원본 CSV·Top-K 바이너리·장치 카운터·스모크 trace | [원본 다운로드](https://github.com/ohdh95/page-search/releases/tag/iv-a-selective-2026-12-03) |
+
+같은 BIGANN360M identity 인덱스로 물리 NVMe에서 `σ=0`과 `σ=0.3`을 `ssd-sync`·`ssd-async`로
+후속 측정했습니다. [SSD Original Page Search 결과와 원본](artifacts/iv-a-ssd-page-search-2026-12-03/README.md)

@@ -1,0 +1,52 @@
+{
+  "source_revision": "db594faf781324fcbb9490fce35e4503a2347313",
+  "reference_revision": "770d0f1b72abf82954773bb55f990c1d99811316",
+  "binary_sha256": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512",
+  "reference_binary_sha256": "e931c94c68e0dc2119bbbec02efd9780c9b01b45e7ec0245195f02043434e478",
+  "dataset": "Existing BIGANN360M identity from the previous Selective Page Search SSD experiments",
+  "graph_bytes": 92160004096,
+  "query_order": "First 32 public BIGANN queries in their original order",
+  "query_sha256": "626fb6c34da7dde0ddb7546c47d49871ef34cba105a4f0eb2ab47f02eca4e7a0",
+  "ground_truth_sha256": "f11c94f1902d74a4fddc122a1268283f384696d818c9cf7623d586ac4bc4f35b",
+  "T": 1,
+  "W": 4,
+  "K": 10,
+  "L": 300,
+  "ssd_cache_mib": 0,
+  "search_cpu": 63,
+  "old_paths_bitwise_equivalent": [
+    "beam",
+    "original-s03",
+    "original-s1",
+    "selective-k15"
+  ],
+  "zero_budget_bitwise_equivalent_to_beam": [
+    "selective",
+    "deferred"
+  ],
+  "ctest": {
+    "passed": 16,
+    "failed": 0
+  },
+  "cmmh": {
+    "model": "Cylon V2",
+    "configuration": {
+      "engine": "v2",
+      "device_mib": 98304,
+      "page_bytes": 4096,
+      "channels": 8,
+      "luns_per_channel": 8,
+      "nand_read_us": 40,
+      "next_n": 0,
+      "cache_mib": 4915,
+      "cache_ways": 16,
+      "cache_policy": "FIFO"
+    },
+    "query_count": 32,
+    "cache_reset_before_each_cell": true,
+    "graph_staged_once": true,
+    "nand_trace_issue_counts_match_model_counter": true,
+    "beam_and_deferred_k0_nand_total_equal": true,
+    "ssd_cmmh_bitwise_equivalence_for_common_cases": true
+  }
+}

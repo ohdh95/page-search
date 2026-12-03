@@ -155,6 +155,7 @@ PQ 순위 계산, 삽입 시도, 거리 거절, 삽입, 확장, 미확장 카운
 확장 이벤트를 기록하고 `scripts/analyze_selective.py`는 그래프 범위와 함께 검증합니다.
 `scripts/make_selective_config.py --deferred-k 0 1 8 15`는 기존 비교군에 Deferred
 조건을 추가하며, retained controller와 리포터는 기존 v1과 새 v2 계획을 읽습니다.
+[SSD 및 CMM-H 32쿼리 검증 결과](artifacts/iv-a-deferred-smoke-2026-12-03/README.md)
 
 ## 보존한 검색 순서와 메모리
 

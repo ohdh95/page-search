@@ -1,0 +1,72 @@
+{
+  "smoke": [
+    {
+      "case_id": "deferred-k8",
+      "search_mode": "deferred",
+      "mode": "late-load",
+      "extra_k": 8,
+      "use_ratio": 1.0,
+      "label": "smoke-W4-L300-deferred-k8-r1-none",
+      "phase": "smoke",
+      "W": 4,
+      "L": 300,
+      "queries": 32,
+      "repetition": 1,
+      "trace_first": 0,
+      "trace_count": 32,
+      "device_trace": true
+    },
+    {
+      "case_id": "deferred-k15",
+      "search_mode": "deferred",
+      "mode": "late-load",
+      "extra_k": 15,
+      "use_ratio": 1.0,
+      "label": "smoke-W4-L300-deferred-k15-r1-none",
+      "phase": "smoke",
+      "W": 4,
+      "L": 300,
+      "queries": 32,
+      "repetition": 1,
+      "trace_first": 0,
+      "trace_count": 32,
+      "device_trace": true
+    }
+  ],
+  "performance": [
+    {
+      "case_id": "deferred-k8",
+      "search_mode": "deferred",
+      "mode": "late-load",
+      "extra_k": 8,
+      "use_ratio": 1.0,
+      "label": "performance-W4-L300-deferred-k8-r1-none",
+      "phase": "performance",
+      "W": 4,
+      "L": 300,
+      "queries": 10000,
+      "repetition": 1,
+      "trace_first": 0,
+      "trace_count": 0,
+      "device_trace": false
+    },
+    {
+      "case_id": "deferred-k15",
+      "search_mode": "deferred",
+      "mode": "late-load",
+      "extra_k": 15,
+      "use_ratio": 1.0,
+      "label": "performance-W4-L300-deferred-k15-r1-none",
+      "phase": "performance",
+      "W": 4,
+      "L": 300,
+      "queries": 10000,
+      "repetition": 1,
+      "trace_first": 0,
+      "trace_count": 0,
+      "device_trace": false
+    }
+  ],
+  "backend": "cmmh",
+  "layout": "diskann"
+}

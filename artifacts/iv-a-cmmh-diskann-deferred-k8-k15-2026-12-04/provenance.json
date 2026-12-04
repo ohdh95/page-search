@@ -1,0 +1,130 @@
+{
+  "plan_sha256": "2c0cd17958d7a5f7a75888af406154210dba12f2fde785f82c394a04587e9b85",
+  "source_revision": "db594faf781324fcbb9490fce35e4503a2347313",
+  "application_binary_sha256": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512",
+  "published_comparison_commit": "4717368a68ba0db712f9c96eddeb6201146fe65b",
+  "input_files": {
+    "base": {
+      "size": 46080000008,
+      "sha256": "4865f2bd6c6b2e14a5853ec3e66979bf288a87eb481ec47ac873a9b7732fe42b"
+    },
+    "queries": {
+      "size": 1280008,
+      "sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+    },
+    "ground_truth": {
+      "size": 8000008,
+      "sha256": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de"
+    },
+    "diskann_index": {
+      "size": 92160004096,
+      "sha256": "43bd8a4caebc343ab760eb0b3f26ad0b19a54f8a8c542f2e4dfee032ace8f56f"
+    },
+    "diskann_pq_compressed": {
+      "size": 11520000008,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "diskann_pq_pivots": {
+      "size": 136356,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    }
+  },
+  "vm_validation": {
+    "qemu_binary": true,
+    "qemu_arguments": true,
+    "device": true,
+    "host_pinning": true,
+    "guest_geometry": true
+  },
+  "cmmh_model": {
+    "engine": "v2",
+    "device_mib": 98304,
+    "page_bytes": 4096,
+    "channels": 8,
+    "luns_per_channel": 8,
+    "nand_read_us": 40.0,
+    "cache_mib": 4915,
+    "cache_ways": 16,
+    "cache_policy": "FIFO",
+    "next_n": 0
+  },
+  "prior_controls": {
+    "beam": {
+      "binary_sha256": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512",
+      "source_revision": "db594faf781324fcbb9490fce35e4503a2347313",
+      "summary_sha256": "6accb7c8e068fc893c983631c39ea02eb5166ceb4df8022333c04a5deae5db77",
+      "ssd_equality": {
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000
+      }
+    },
+    "original-s03": {
+      "binary_sha256": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512",
+      "source_revision": "db594faf781324fcbb9490fce35e4503a2347313",
+      "summary_sha256": "a8929e215b9717efa874dfee07026f77cc6380ae21dc3bbee6199993795591ea",
+      "ssd_equality": {
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000
+      }
+    },
+    "original-s1": {
+      "binary_sha256": "9026ee80c07cb714e5ff401d90abf04c62d46b5adcdc1f67aee6f150176b1788",
+      "source_revision": "90483a42889bf862e287bb6f5b191a09b060129f",
+      "summary_sha256": "d73e6522bf532cb0175355bc58cc9a69a68616cbe143dd755b0595eef51ca8fe",
+      "ssd_equality": {
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000
+      }
+    },
+    "deferred-k1": {
+      "binary_sha256": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512",
+      "source_revision": "db594faf781324fcbb9490fce35e4503a2347313",
+      "summary_sha256": "5c0c606263682801edec3d39e15297cc15deb495cbb19db1097d8d1168e0228b",
+      "ssd_equality": {
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000
+      }
+    }
+  },
+  "retention_equivalence": {
+    "original-s03": {
+      "equivalence": {
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000
+      },
+      "prior_nand_reads": 2960341,
+      "retained_nand_reads": 2960532
+    },
+    "deferred-k1": {
+      "equivalence": {
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000
+      },
+      "prior_nand_reads": 2963337,
+      "retained_nand_reads": 2963440
+    }
+  },
+  "same_binary_beam_repeat": {
+    "published_nand_reads": 2960516,
+    "repeat_nand_reads": 2960614
+  },
+  "ssd_provenance_sha256": "9b7ad62d0869db5461c8fe02abe8b5dfbd0e7590c57f1af2eb77c403554aadca",
+  "anchor_measurement_needed": false,
+  "references": {
+    "previous-cmmh-results.csv": "artifacts/iv-a-deferred-2026-12-04/cmmh/results.csv",
+    "original-sigma1-results.csv": "artifacts/iv-a-cmmh-diskann-original-w4-sigma1-2026-12-04/results.csv",
+    "previous-ssd-results.csv": "artifacts/iv-a-deferred-2026-12-04/ssd/results.csv"
+  }
+}

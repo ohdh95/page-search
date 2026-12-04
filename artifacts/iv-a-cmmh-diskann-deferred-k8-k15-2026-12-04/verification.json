@@ -1,0 +1,542 @@
+{
+  "status": "PASS",
+  "smoke_conditions": 2,
+  "main_conditions": 2,
+  "main_queries": 20000,
+  "combined_rows": 6,
+  "reused_baselines": 4,
+  "successful_retained_session": "attempt-01",
+  "cells": {
+    "smoke-W4-L300-deferred-k8-r1-none": {
+      "ssd": {
+        "status": "PASS",
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 32,
+        "reference_ids_sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158",
+        "reference_distances_sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+      },
+      "retained_backing": {
+        "address": "0x7f2ce895f000",
+        "active_bytes": "92160004096",
+        "generation": "1",
+        "numa_node": "1",
+        "pfn_samples": [
+          {
+            "file_page": 0,
+            "gpa": 212614467584,
+            "lpn": 15666421
+          },
+          {
+            "file_page": 1,
+            "gpa": 212615118848,
+            "lpn": 15666580
+          },
+          {
+            "file_page": 2,
+            "gpa": 212615122944,
+            "lpn": 15666581
+          },
+          {
+            "file_page": 3,
+            "gpa": 159046623232,
+            "lpn": 2588334
+          },
+          {
+            "file_page": 4,
+            "gpa": 159046627328,
+            "lpn": 2588335
+          },
+          {
+            "file_page": 5,
+            "gpa": 212614471680,
+            "lpn": 15666422
+          },
+          {
+            "file_page": 6,
+            "gpa": 212614475776,
+            "lpn": 15666423
+          },
+          {
+            "file_page": 7,
+            "gpa": 212615102464,
+            "lpn": 15666576
+          },
+          {
+            "file_page": 8,
+            "gpa": 212615106560,
+            "lpn": 15666577
+          },
+          {
+            "file_page": 9,
+            "gpa": 212615110656,
+            "lpn": 15666578
+          },
+          {
+            "file_page": 10,
+            "gpa": 212615114752,
+            "lpn": 15666579
+          },
+          {
+            "file_page": 11,
+            "gpa": 212614479872,
+            "lpn": 15666424
+          },
+          {
+            "file_page": 12,
+            "gpa": 212614483968,
+            "lpn": 15666425
+          },
+          {
+            "file_page": 13,
+            "gpa": 212614488064,
+            "lpn": 15666426
+          },
+          {
+            "file_page": 14,
+            "gpa": 212614492160,
+            "lpn": 15666427
+          },
+          {
+            "file_page": 15,
+            "gpa": 212614496256,
+            "lpn": 15666428
+          },
+          {
+            "file_page": 5625000,
+            "gpa": 192396947456,
+            "lpn": 10730503
+          },
+          {
+            "file_page": 11250000,
+            "gpa": 217395687424,
+            "lpn": 16833711
+          },
+          {
+            "file_page": 16875000,
+            "gpa": 192140374016,
+            "lpn": 10667863
+          },
+          {
+            "file_page": 22500000,
+            "gpa": 225542402048,
+            "lpn": 18822655
+          }
+        ]
+      },
+      "counter_zero": true
+    },
+    "smoke-W4-L300-deferred-k15-r1-none": {
+      "ssd": {
+        "status": "PASS",
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 32,
+        "reference_ids_sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158",
+        "reference_distances_sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+      },
+      "retained_backing": {
+        "address": "0x7f2ce895f000",
+        "active_bytes": "92160004096",
+        "generation": "1",
+        "numa_node": "1",
+        "pfn_samples": [
+          {
+            "file_page": 0,
+            "gpa": 212614467584,
+            "lpn": 15666421
+          },
+          {
+            "file_page": 1,
+            "gpa": 212615118848,
+            "lpn": 15666580
+          },
+          {
+            "file_page": 2,
+            "gpa": 212615122944,
+            "lpn": 15666581
+          },
+          {
+            "file_page": 3,
+            "gpa": 159046623232,
+            "lpn": 2588334
+          },
+          {
+            "file_page": 4,
+            "gpa": 159046627328,
+            "lpn": 2588335
+          },
+          {
+            "file_page": 5,
+            "gpa": 212614471680,
+            "lpn": 15666422
+          },
+          {
+            "file_page": 6,
+            "gpa": 212614475776,
+            "lpn": 15666423
+          },
+          {
+            "file_page": 7,
+            "gpa": 212615102464,
+            "lpn": 15666576
+          },
+          {
+            "file_page": 8,
+            "gpa": 212615106560,
+            "lpn": 15666577
+          },
+          {
+            "file_page": 9,
+            "gpa": 212615110656,
+            "lpn": 15666578
+          },
+          {
+            "file_page": 10,
+            "gpa": 212615114752,
+            "lpn": 15666579
+          },
+          {
+            "file_page": 11,
+            "gpa": 212614479872,
+            "lpn": 15666424
+          },
+          {
+            "file_page": 12,
+            "gpa": 212614483968,
+            "lpn": 15666425
+          },
+          {
+            "file_page": 13,
+            "gpa": 212614488064,
+            "lpn": 15666426
+          },
+          {
+            "file_page": 14,
+            "gpa": 212614492160,
+            "lpn": 15666427
+          },
+          {
+            "file_page": 15,
+            "gpa": 212614496256,
+            "lpn": 15666428
+          },
+          {
+            "file_page": 5625000,
+            "gpa": 192396947456,
+            "lpn": 10730503
+          },
+          {
+            "file_page": 11250000,
+            "gpa": 217395687424,
+            "lpn": 16833711
+          },
+          {
+            "file_page": 16875000,
+            "gpa": 192140374016,
+            "lpn": 10667863
+          },
+          {
+            "file_page": 22500000,
+            "gpa": 225542402048,
+            "lpn": 18822655
+          }
+        ]
+      },
+      "counter_zero": true
+    },
+    "performance-W4-L300-deferred-k8-r1-none": {
+      "ssd": {
+        "status": "PASS",
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000,
+        "reference_ids_sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158",
+        "reference_distances_sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+      },
+      "retained_backing": {
+        "address": "0x7f2ce895f000",
+        "active_bytes": "92160004096",
+        "generation": "1",
+        "numa_node": "1",
+        "pfn_samples": [
+          {
+            "file_page": 0,
+            "gpa": 212614467584,
+            "lpn": 15666421
+          },
+          {
+            "file_page": 1,
+            "gpa": 212615118848,
+            "lpn": 15666580
+          },
+          {
+            "file_page": 2,
+            "gpa": 212615122944,
+            "lpn": 15666581
+          },
+          {
+            "file_page": 3,
+            "gpa": 159046623232,
+            "lpn": 2588334
+          },
+          {
+            "file_page": 4,
+            "gpa": 159046627328,
+            "lpn": 2588335
+          },
+          {
+            "file_page": 5,
+            "gpa": 212614471680,
+            "lpn": 15666422
+          },
+          {
+            "file_page": 6,
+            "gpa": 212614475776,
+            "lpn": 15666423
+          },
+          {
+            "file_page": 7,
+            "gpa": 212615102464,
+            "lpn": 15666576
+          },
+          {
+            "file_page": 8,
+            "gpa": 212615106560,
+            "lpn": 15666577
+          },
+          {
+            "file_page": 9,
+            "gpa": 212615110656,
+            "lpn": 15666578
+          },
+          {
+            "file_page": 10,
+            "gpa": 212615114752,
+            "lpn": 15666579
+          },
+          {
+            "file_page": 11,
+            "gpa": 212614479872,
+            "lpn": 15666424
+          },
+          {
+            "file_page": 12,
+            "gpa": 212614483968,
+            "lpn": 15666425
+          },
+          {
+            "file_page": 13,
+            "gpa": 212614488064,
+            "lpn": 15666426
+          },
+          {
+            "file_page": 14,
+            "gpa": 212614492160,
+            "lpn": 15666427
+          },
+          {
+            "file_page": 15,
+            "gpa": 212614496256,
+            "lpn": 15666428
+          },
+          {
+            "file_page": 5625000,
+            "gpa": 192396947456,
+            "lpn": 10730503
+          },
+          {
+            "file_page": 11250000,
+            "gpa": 217395687424,
+            "lpn": 16833711
+          },
+          {
+            "file_page": 16875000,
+            "gpa": 192140374016,
+            "lpn": 10667863
+          },
+          {
+            "file_page": 22500000,
+            "gpa": 225542402048,
+            "lpn": 18822655
+          }
+        ]
+      },
+      "counter_zero": true
+    },
+    "performance-W4-L300-deferred-k15-r1-none": {
+      "ssd": {
+        "status": "PASS",
+        "top_k_ids_and_distances": "exact",
+        "query_work_and_recall": "exact",
+        "semantic_graph_counters": "exact",
+        "queries": 10000,
+        "reference_ids_sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158",
+        "reference_distances_sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+      },
+      "retained_backing": {
+        "address": "0x7f2ce895f000",
+        "active_bytes": "92160004096",
+        "generation": "1",
+        "numa_node": "1",
+        "pfn_samples": [
+          {
+            "file_page": 0,
+            "gpa": 212614467584,
+            "lpn": 15666421
+          },
+          {
+            "file_page": 1,
+            "gpa": 212615118848,
+            "lpn": 15666580
+          },
+          {
+            "file_page": 2,
+            "gpa": 212615122944,
+            "lpn": 15666581
+          },
+          {
+            "file_page": 3,
+            "gpa": 159046623232,
+            "lpn": 2588334
+          },
+          {
+            "file_page": 4,
+            "gpa": 159046627328,
+            "lpn": 2588335
+          },
+          {
+            "file_page": 5,
+            "gpa": 212614471680,
+            "lpn": 15666422
+          },
+          {
+            "file_page": 6,
+            "gpa": 212614475776,
+            "lpn": 15666423
+          },
+          {
+            "file_page": 7,
+            "gpa": 212615102464,
+            "lpn": 15666576
+          },
+          {
+            "file_page": 8,
+            "gpa": 212615106560,
+            "lpn": 15666577
+          },
+          {
+            "file_page": 9,
+            "gpa": 212615110656,
+            "lpn": 15666578
+          },
+          {
+            "file_page": 10,
+            "gpa": 212615114752,
+            "lpn": 15666579
+          },
+          {
+            "file_page": 11,
+            "gpa": 212614479872,
+            "lpn": 15666424
+          },
+          {
+            "file_page": 12,
+            "gpa": 212614483968,
+            "lpn": 15666425
+          },
+          {
+            "file_page": 13,
+            "gpa": 212614488064,
+            "lpn": 15666426
+          },
+          {
+            "file_page": 14,
+            "gpa": 212614492160,
+            "lpn": 15666427
+          },
+          {
+            "file_page": 15,
+            "gpa": 212614496256,
+            "lpn": 15666428
+          },
+          {
+            "file_page": 5625000,
+            "gpa": 192396947456,
+            "lpn": 10730503
+          },
+          {
+            "file_page": 11250000,
+            "gpa": 217395687424,
+            "lpn": 16833711
+          },
+          {
+            "file_page": 16875000,
+            "gpa": 192140374016,
+            "lpn": 10667863
+          },
+          {
+            "file_page": 22500000,
+            "gpa": 225542402048,
+            "lpn": 18822655
+          }
+        ]
+      },
+      "counter_zero": true
+    }
+  },
+  "ssd_input_and_source_audit": {
+    "status": "PASS",
+    "ssd_binary": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512",
+    "matched_input_hashes": {
+      "base": "4865f2bd6c6b2e14a5853ec3e66979bf288a87eb481ec47ac873a9b7732fe42b",
+      "queries": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+      "ground_truth": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de",
+      "diskann_index": "43bd8a4caebc343ab760eb0b3f26ad0b19a54f8a8c542f2e4dfee032ace8f56f",
+      "diskann_pq_compressed": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f",
+      "diskann_pq_pivots": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    },
+    "ssd_top_k": {
+      "beam": {
+        "ids_sha256": "e93cd42b9eb2566745047b576fed9569ee885932036c842d7ff51f1ce1f8295e",
+        "distances_sha256": "2dd5af4657cfbd60776f32f7384f00ad5d6a96fafb0c40c34ce33b329a96efd7"
+      },
+      "original-s03": {
+        "ids_sha256": "a650b36827ac751d1667966147974fa35e22b6cb35eaa0d8696b7d7090661c2f",
+        "distances_sha256": "e1736a0efe595d11b1dff87dff88c2f9d93c836115c8b4a9ab6e620fd5318075"
+      },
+      "original-s1": {
+        "ids_sha256": "c8b1e71d8b20b9e0bb02fad5be6d0ed322469fad15dae8c2bfbf38567a6d7389",
+        "distances_sha256": "77f4d273d4189b2efe589f6a32fd1a28095a988a214d11e97a78757f6b5b5632"
+      },
+      "deferred-k1": {
+        "ids_sha256": "9bea4f4e0020f1c4afdf0ccb6e11c805b8096426d141c0d2b86079a4687d6dc3",
+        "distances_sha256": "f2f056f0a82d7b5d9daabba1b4bb45783f339b90a0eef2551a82a3171ba9ad90"
+      },
+      "deferred-k8": {
+        "ids_sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158",
+        "distances_sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+      },
+      "deferred-k15": {
+        "ids_sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158",
+        "distances_sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+      }
+    },
+    "source_revision": "db594faf781324fcbb9490fce35e4503a2347313",
+    "deferred_capacity_guard": "include/neighbor.h:105",
+    "exact_full_retset": "src/pq_flash_index.cpp:1244",
+    "deferred_uses_bounded_retset": "src/pq_flash_index.cpp:1348-1350",
+    "prior_repeat_validation": "provenance.json",
+    "validated_ctest_count": 3,
+    "ctest_log_sha256": "79a78f20647025c9d82cfc31ecccaf25f89d1b8e87556425b6b530ff4255ff11"
+  },
+  "scoped_ctest_log": "logs/ctest-deferred.log",
+  "raw_archive": {
+    "files": 156,
+    "bytes": 14854545,
+    "sha256": "bc4f5ff905d1e40fcdc2d79066da0c2005ba7ca3ab6975000950b4d6f77e65e0"
+  }
+}

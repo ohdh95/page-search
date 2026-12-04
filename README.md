@@ -263,3 +263,7 @@ Graph Payload는 약 88% 작았고, Recall@10은 1.24~1.27%p 낮았습니다.
 ### CMM-H DiskANN Original σ=1, W=4
 
 [BIGANN360M L sweep 6조건](artifacts/iv-a-cmmh-diskann-original-w4-sigma1-2026-12-04/README.md)에서 결과 표와 원본을 확인할 수 있습니다.
+
+### CMM-H DiskANN Deferred k=8, 15
+
+[W=4, L=300 추가 실험](artifacts/iv-a-cmmh-diskann-deferred-k8-k15-2026-12-04/README.md)에서 신규 결과, 기존 조건 비교 및 원본을 확인할 수 있습니다.

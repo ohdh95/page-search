@@ -1,6 +1,6 @@
 # IV-A Page Search: sequential / parallel CMM-H preparation and SSD
 
-[Selective Page Search 사용법](#selective-page-search) · [Deferred Page Search](#deferred-page-search) · [IV-A Selective Page Search 실험 결과](#iv-a-selective-page-search-실험-결과)
+[Selective Page Search 사용법](#selective-page-search) · [Deferred Page Search](#deferred-page-search) · [IV-A Selective Page Search 실험 결과](#iv-a-selective-page-search-실험-결과) · [IV-A Deferred Page Search 실험 결과](#iv-a-deferred-page-search-실험-결과)
 
 2026-11-30: **최소 가설 검증 6개 구성 × 10,000쿼리 × 1회**를 새로 실행했습니다.
 SSD Sync→Async 지연 28.10% 감소, CMM-H LatePrepare→SyncLoad 0.10% 증가,
@@ -155,7 +155,8 @@ PQ 순위 계산, 삽입 시도, 거리 거절, 삽입, 확장, 미확장 카운
 확장 이벤트를 기록하고 `scripts/analyze_selective.py`는 그래프 범위와 함께 검증합니다.
 `scripts/make_selective_config.py --deferred-k 0 1 8 15`는 기존 비교군에 Deferred
 조건을 추가하며, retained controller와 리포터는 기존 v1과 새 v2 계획을 읽습니다.
-[SSD 및 CMM-H 32쿼리 검증 결과](artifacts/iv-a-deferred-smoke-2026-12-03/README.md)
+[SSD 및 CMM-H 32쿼리 검증 결과](artifacts/iv-a-deferred-smoke-2026-12-03/README.md) ·
+[BIGANN360M 세 레이아웃 본 측정](artifacts/iv-a-deferred-2026-12-04/README.md)
 
 ## 보존한 검색 순서와 메모리
 
@@ -240,3 +241,21 @@ Selective Page Search를 비교했습니다. 장치 용량은 96 GiB, 캐시는 
 
 `ssd-async`에서 `σ=0.3`과 `σ=1`의 L 스윕을 추가했습니다.
 [6개 L의 페이지 요청 수와 원본](artifacts/iv-a-ssd-page-search-2026-12-03/l-sweep/README.md)
+
+## IV-A Deferred Page Search 실험 결과
+
+2026-12-04 BIGANN360M의 DiskANN·Starling·MARGO 레이아웃에서 `L=300`, `W=1/4`, `K=10`,
+`T=1`, `H=0`으로 조건당 10,000쿼리를 측정했습니다. 물리 SSD에서는 Beam, Original, Deferred를
+36조건에서 비교했고, SSD에서 선정한 대표 조건을 Cylon V2 CMM-H의 18조건에서 확인했습니다.
+CMM-H는 레이아웃당 그래프를 한 번 적재했고 조건마다 캐시·EPT와 NAND 카운터를 초기화했습니다.
+
+Starling·MARGO의 대표 Deferred는 CMM-H에서 Beam보다 Recall@10이 0.17~0.26%p 높았고,
+모델 NAND 읽기는 쿼리당 2.45~3.38회 적었습니다. 같은 L의 Original σ=0.3과 비교하면
+Graph Payload는 약 88% 작았고, Recall@10은 1.24~1.27%p 낮았습니다.
+
+| 자료 | 위치 |
+|---|---|
+| 전체 요약과 실험 방법 | [Deferred 실험 결과](artifacts/iv-a-deferred-2026-12-04/README.md) |
+| 물리 SSD 집계와 그림 | [결과 CSV](artifacts/iv-a-deferred-2026-12-04/ssd/results.csv) · [Graph Payload](artifacts/iv-a-deferred-2026-12-04/ssd/graph-payload.pdf) · [페이지 요청](artifacts/iv-a-deferred-2026-12-04/ssd/page-requests.pdf) |
+| CMM-H 집계와 비교 | [결과 CSV](artifacts/iv-a-deferred-2026-12-04/cmmh/results.csv) · [방식별 비교](artifacts/iv-a-deferred-2026-12-04/cmmh/comparison.csv) |
+| 원본 CSV·Top-K·트레이스·카운터 | [원본 다운로드](https://github.com/ohdh95/page-search/releases/tag/iv-a-deferred-2026-12-04) |

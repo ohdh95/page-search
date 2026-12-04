@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE",
+  "step": "verified",
+  "pid": 363168,
+  "current": null,
+  "completed": 18,
+  "total": 18,
+  "updated_at": "2026-12-04T04:18:50+09:00",
+  "attempt": "margo/attempt-01",
+  "error": null,
+  "finished_at": "2026-12-04T04:18:50+09:00"
+}

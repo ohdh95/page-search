@@ -1,0 +1,181 @@
+{
+  "input_manifest": {
+    "dataset": "BIGANN360M",
+    "base": "<DATA_DIR>/base.360M.u8bin",
+    "queries": "<LAYOUT_DATA>/query.public.10K.u8bin",
+    "ground_truth": "<LAYOUT_DATA>/bigann360m-gt.bin",
+    "nodes": 360000000,
+    "dimensions": 128,
+    "data_type": "uint8",
+    "metric": "l2",
+    "page_size_bytes": 4096,
+    "node_record_size_bytes": 256,
+    "R": 31,
+    "L_build": 100,
+    "alpha": 1.2,
+    "ram_pq_bytes": 32,
+    "margo_nlist": 256,
+    "starling_bnf_iterations": 16,
+    "source_commits": {
+      "margo": "7e24023b950c1a31d993476a40f444dd69617ba7",
+      "starling": "17dc3e8a011533a62374445f53963e951b72883a",
+      "starling_partitioner": "ee8c04d2dbca4306636578f37992ee5c4c8f429f"
+    },
+    "verification": "Full mapping bijection and byte-for-byte comparison of all reordered records against identity",
+    "layouts": {
+      "diskann": {
+        "index_path_prefix": "<LAYOUT_DATA>/diskann/bigann360m",
+        "index_layout": "identity",
+        "disk_file_path": "<LAYOUT_DATA>/diskann/bigann360m_disk.index"
+      },
+      "margo": {
+        "index_path_prefix": "<LAYOUT_DATA>/margo/bigann360m",
+        "index_layout": "partition",
+        "disk_file_path": "<LAYOUT_DATA>/margo/bigann360m_disk.index",
+        "partition_path": "<LAYOUT_DATA>/margo/bigann360m_partition.bin"
+      },
+      "starling": {
+        "index_path_prefix": "<LAYOUT_DATA>/starling/bigann360m",
+        "index_layout": "partition",
+        "disk_file_path": "<LAYOUT_DATA>/starling/bigann360m_disk.index",
+        "partition_path": "<LAYOUT_DATA>/starling/bigann360m_partition.bin"
+      }
+    }
+  },
+  "input_files": {
+    "binary": {
+      "path": "<SSD_RUN>/work/page_search",
+      "device": 66304,
+      "inode": 37748775,
+      "bytes": 3714176,
+      "mtime_ns": 1796311129276219305,
+      "sha256": "c921770a55d6a606d52852d842421066864c9eed2eb47d5a4692e35f98756512"
+    },
+    "queries": {
+      "path": "<LAYOUT_DATA>/query.public.10K.u8bin",
+      "device": 66304,
+      "inode": 17040128,
+      "bytes": 1280008,
+      "mtime_ns": 1796229244937514054,
+      "sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+    },
+    "ground_truth": {
+      "path": "<LAYOUT_DATA>/bigann360m-gt.bin",
+      "device": 66304,
+      "inode": 17040132,
+      "bytes": 8000008,
+      "mtime_ns": 1796229244945513835,
+      "sha256": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de"
+    },
+    "base": {
+      "path": "<DATA_DIR>/base.360M.u8bin",
+      "device": 66304,
+      "inode": 17039364,
+      "bytes": 46080000008,
+      "mtime_ns": 1796201727056543563,
+      "sha256": "4865f2bd6c6b2e14a5853ec3e66979bf288a87eb481ec47ac873a9b7732fe42b"
+    },
+    "diskann_index": {
+      "path": "<LAYOUT_DATA>/diskann/bigann360m_disk.index",
+      "device": 66304,
+      "inode": 17040967,
+      "bytes": 92160004096,
+      "mtime_ns": 1796297809537532769,
+      "sha256": "43bd8a4caebc343ab760eb0b3f26ad0b19a54f8a8c542f2e4dfee032ace8f56f"
+    },
+    "diskann_pq_compressed": {
+      "path": "<LAYOUT_DATA>/diskann/bigann360m_pq_compressed.bin",
+      "device": 66304,
+      "inode": 17040956,
+      "bytes": 11520000008,
+      "mtime_ns": 1796280433903064061,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "diskann_pq_pivots": {
+      "path": "<LAYOUT_DATA>/diskann/bigann360m_pq_pivots.bin",
+      "device": 66304,
+      "inode": 17040955,
+      "bytes": 136356,
+      "mtime_ns": 1796279914672472522,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    },
+    "starling_index": {
+      "path": "<LAYOUT_DATA>/starling/bigann360m_disk.index",
+      "device": 66304,
+      "inode": 17040981,
+      "bytes": 92160004096,
+      "mtime_ns": 1796304783602598250,
+      "sha256": "12953bb58552ff85f645f09d4a6396d42763dc72b1f87e39445624fcd52f5e42"
+    },
+    "starling_pq_compressed": {
+      "path": "<LAYOUT_DATA>/starling/bigann360m_pq_compressed.bin",
+      "device": 66304,
+      "inode": 17040956,
+      "bytes": 11520000008,
+      "mtime_ns": 1796280433903064061,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "starling_pq_pivots": {
+      "path": "<LAYOUT_DATA>/starling/bigann360m_pq_pivots.bin",
+      "device": 66304,
+      "inode": 17040955,
+      "bytes": 136356,
+      "mtime_ns": 1796279914672472522,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    },
+    "starling_partition": {
+      "path": "<LAYOUT_DATA>/starling/bigann360m_partition.bin",
+      "device": 66304,
+      "inode": 17040978,
+      "bytes": 2970000024,
+      "mtime_ns": 1796304394636083100,
+      "sha256": "3fe25b2985f4c245a61c2398b5a1121e52559bc9ec065e4b4ad252054bddb0a3"
+    },
+    "margo_index": {
+      "path": "<LAYOUT_DATA>/margo/bigann360m_disk.index",
+      "device": 66304,
+      "inode": 17040975,
+      "bytes": 92160004096,
+      "mtime_ns": 1796298732796981651,
+      "sha256": "ee51b3e52348c892bfc449152f41175ec44fd9a5005aa3f17d6ce4f0c44d97b0"
+    },
+    "margo_pq_compressed": {
+      "path": "<LAYOUT_DATA>/margo/bigann360m_pq_compressed.bin",
+      "device": 66304,
+      "inode": 17040956,
+      "bytes": 11520000008,
+      "mtime_ns": 1796280433903064061,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "margo_pq_pivots": {
+      "path": "<LAYOUT_DATA>/margo/bigann360m_pq_pivots.bin",
+      "device": 66304,
+      "inode": 17040955,
+      "bytes": 136356,
+      "mtime_ns": 1796279914672472522,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    },
+    "margo_partition": {
+      "path": "<LAYOUT_DATA>/margo/bigann360m_partition.bin",
+      "device": 66304,
+      "inode": 17040972,
+      "bytes": 2970000024,
+      "mtime_ns": 1796298537546176022,
+      "sha256": "74df4d4953e875faae168485022b64281ad26db9d89da0945386b7139b9bf514"
+    }
+  },
+  "prepared_at": "2026-12-04T00:25:16+09:00",
+  "checked_out_commit": "8138a2375390af59b85bb33b62f115b97bb83bb8",
+  "binary_source_commit": "db594faf781324fcbb9490fce35e4503a2347313",
+  "pinned_cpu": 63,
+  "memory_node": 1,
+  "cpu_model": "Intel(R) Xeon(R) Gold 6426Y",
+  "kernel": "6.4.6-cylon-dualslot-fix",
+  "filesystem": "ext4",
+  "block_device": "nvme1n1",
+  "device_model": "SHPP41-2000GM",
+  "io_scheduler": "[none] mq-deadline",
+  "query_count": 10000,
+  "graph_records_verified": 360000000,
+  "filesystem_free_bytes": 1151391768576
+}

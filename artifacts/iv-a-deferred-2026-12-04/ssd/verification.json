@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "smoke_conditions": 42,
+  "beam_deferred_zero_equivalences": 6,
+  "main_conditions": 36,
+  "main_query_count": 360000,
+  "seconds_measured": 5859.96212092,
+  "all_metadata_and_graph_accounting_verified": true,
+  "physical_device": "nvme1n1",
+  "output_files": [
+    "results.csv",
+    "recall.csv",
+    "smoke-results.csv",
+    "follow-up.csv",
+    "README.md",
+    "graph-payload.pdf",
+    "graph-payload.png",
+    "page-requests.pdf",
+    "page-requests.png"
+  ]
+}

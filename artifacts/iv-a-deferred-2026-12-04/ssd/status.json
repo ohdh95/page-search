@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "pid": 359086,
+  "phase": "complete",
+  "current": null,
+  "smoke_completed": 42,
+  "smoke_total": 42,
+  "completed": 36,
+  "total": 36,
+  "step": "verified",
+  "updated_at": "2026-12-04T02:18:29+09:00",
+  "attempt": "attempt-01",
+  "application_pid": null,
+  "measured_started": null,
+  "error": null,
+  "finished_at": "2026-12-04T02:18:29+09:00"
+}

@@ -1,0 +1,53 @@
+{
+  "dataset": "BIGANN360M",
+  "backend": "cmmh",
+  "layout": "diskann",
+  "measured_conditions": [
+    50,
+    100,
+    150,
+    200,
+    300,
+    400
+  ],
+  "query_count": 10000,
+  "graph_accounting": true,
+  "next_n": 0,
+  "source_revision": "90483a42889bf862e287bb6f5b191a09b060129f",
+  "binary_sha256": "9026ee80c07cb714e5ff401d90abf04c62d46b5adcdc1f67aee6f150176b1788",
+  "source_base": "e88433c78aeb5f6858c9ccaea978cb4aeda3cd0f",
+  "input_sha256": {
+    "base": "4865f2bd6c6b2e14a5853ec3e66979bf288a87eb481ec47ac873a9b7732fe42b",
+    "queries": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+    "ground_truth": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de",
+    "diskann_index": "43bd8a4caebc343ab760eb0b3f26ad0b19a54f8a8c542f2e4dfee032ace8f56f",
+    "diskann_pq_compressed": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f",
+    "diskann_pq_pivots": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+  },
+  "conditions": [
+    {
+      "L": 50,
+      "summary_sha256": "2831c84687a209db2a91af07c49dfe2d8a9eaaa5aa5303b4be5be78230c36f09"
+    },
+    {
+      "L": 100,
+      "summary_sha256": "2210aee46bc62285f66ae6cd9371382dff3453e256edc87e04d297bc03d554c2"
+    },
+    {
+      "L": 150,
+      "summary_sha256": "6df769d05138501eda10a8418c2aa435498cfabccaa08f72f056c0806bb42d7b"
+    },
+    {
+      "L": 200,
+      "summary_sha256": "01f3dc644a8945c3a52daf6d259f886504aee83ce78b88448338dc836203b168"
+    },
+    {
+      "L": 300,
+      "summary_sha256": "d73e6522bf532cb0175355bc58cc9a69a68616cbe143dd755b0595eef51ca8fe"
+    },
+    {
+      "L": 400,
+      "summary_sha256": "0217b58c58df1e7e1283b39edf5618a6f5406975e20502042ea47b22fbaa4b3f"
+    }
+  ]
+}

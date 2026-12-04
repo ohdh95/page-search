@@ -259,3 +259,7 @@ Graph Payload는 약 88% 작았고, Recall@10은 1.24~1.27%p 낮았습니다.
 | 물리 SSD 집계와 그림 | [결과 CSV](artifacts/iv-a-deferred-2026-12-04/ssd/results.csv) · [Graph Payload](artifacts/iv-a-deferred-2026-12-04/ssd/graph-payload.pdf) · [페이지 요청](artifacts/iv-a-deferred-2026-12-04/ssd/page-requests.pdf) |
 | CMM-H 집계와 비교 | [결과 CSV](artifacts/iv-a-deferred-2026-12-04/cmmh/results.csv) · [방식별 비교](artifacts/iv-a-deferred-2026-12-04/cmmh/comparison.csv) |
 | 원본 CSV·Top-K·트레이스·카운터 | [원본 다운로드](https://github.com/ohdh95/page-search/releases/tag/iv-a-deferred-2026-12-04) |
+
+### CMM-H DiskANN Original σ=1, W=4
+
+[BIGANN360M L sweep 6조건](artifacts/iv-a-cmmh-diskann-original-w4-sigma1-2026-12-04/README.md)에서 결과 표와 원본을 확인할 수 있습니다.

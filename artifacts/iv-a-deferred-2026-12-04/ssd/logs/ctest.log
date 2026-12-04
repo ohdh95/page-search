@@ -1,0 +1,37 @@
+Test project <HOST_HOME>/page-search-deferred-build
+      Start  4: starling_cmmh_equivalence
+      Start  6: iv_a_correctness
+      Start 15: selective_search_correctness
+      Start 12: iv_a_retained_backing
+ 1/16 Test #12: iv_a_retained_backing ............   Passed    4.44 sec
+      Start  8: iv_a_native_controller
+ 2/16 Test  #8: iv_a_native_controller ...........   Passed    0.87 sec
+      Start  7: iv_a_analysis_controller
+ 3/16 Test  #7: iv_a_analysis_controller .........   Passed    0.57 sec
+      Start  5: iv_a_mailbox
+ 4/16 Test  #5: iv_a_mailbox .....................   Passed    0.20 sec
+      Start  9: iv_a_parallel_probe
+ 5/16 Test  #9: iv_a_parallel_probe ..............   Passed    0.13 sec
+      Start  1: ssd_fifo_cache_contract
+ 6/16 Test  #1: ssd_fifo_cache_contract ..........   Passed    0.10 sec
+      Start 11: aio_completion_validation
+ 7/16 Test #11: aio_completion_validation ........   Passed    0.10 sec
+      Start 16: selective_analysis_unit
+ 8/16 Test #16: selective_analysis_unit ..........   Passed    0.05 sec
+      Start 10: nand_counter_control
+ 9/16 Test #10: nand_counter_control .............   Passed    0.05 sec
+      Start  3: application_trace_analysis
+10/16 Test  #3: application_trace_analysis .......   Passed    0.03 sec
+      Start  2: cmmh_reader_contract
+11/16 Test  #2: cmmh_reader_contract .............   Passed    0.01 sec
+      Start 13: selective_policy_unit
+12/16 Test #13: selective_policy_unit ............   Passed    0.00 sec
+      Start 14: deferred_policy_unit
+13/16 Test #14: deferred_policy_unit .............   Passed    0.00 sec
+14/16 Test #15: selective_search_correctness .....   Passed    8.31 sec
+15/16 Test  #6: iv_a_correctness .................   Passed   14.46 sec
+16/16 Test  #4: starling_cmmh_equivalence ........   Passed   23.85 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =  23.85 sec

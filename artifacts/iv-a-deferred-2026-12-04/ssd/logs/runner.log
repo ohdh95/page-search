@@ -1,0 +1,157 @@
+2026-12-04T00:21:43+09:00 Waiting for input verification and CTest
+2026-12-04T00:25:19+09:00 smoke/diskann/W1/beam attempt-01
+2026-12-04T00:25:26+09:00 PASS smoke/diskann/W1/beam 0.72 s
+2026-12-04T00:25:26+09:00 smoke/diskann/W1/deferred-k0 attempt-01
+2026-12-04T00:25:32+09:00 PASS smoke/diskann/W1/deferred-k0 0.72 s
+2026-12-04T00:25:32+09:00 smoke/diskann/W1/deferred-k15 attempt-01
+2026-12-04T00:25:40+09:00 PASS smoke/diskann/W1/deferred-k15 0.79 s
+2026-12-04T00:25:40+09:00 smoke/diskann/W1/original-s03 attempt-01
+2026-12-04T00:25:49+09:00 PASS smoke/diskann/W1/original-s03 0.93 s
+2026-12-04T00:25:49+09:00 smoke/diskann/W1/original-s1 attempt-01
+2026-12-04T00:26:00+09:00 PASS smoke/diskann/W1/original-s1 1.19 s
+2026-12-04T00:26:00+09:00 smoke/diskann/W1/deferred-k1 attempt-01
+2026-12-04T00:26:07+09:00 PASS smoke/diskann/W1/deferred-k1 0.74 s
+2026-12-04T00:26:07+09:00 smoke/diskann/W1/deferred-k8 attempt-01
+2026-12-04T00:26:14+09:00 PASS smoke/diskann/W1/deferred-k8 0.76 s
+2026-12-04T00:26:14+09:00 smoke/diskann/W4/beam attempt-01
+2026-12-04T00:26:20+09:00 PASS smoke/diskann/W4/beam 0.27 s
+2026-12-04T00:26:20+09:00 smoke/diskann/W4/deferred-k0 attempt-01
+2026-12-04T00:26:26+09:00 PASS smoke/diskann/W4/deferred-k0 0.27 s
+2026-12-04T00:26:26+09:00 smoke/diskann/W4/deferred-k15 attempt-01
+2026-12-04T00:26:33+09:00 PASS smoke/diskann/W4/deferred-k15 0.34 s
+2026-12-04T00:26:33+09:00 smoke/diskann/W4/original-s03 attempt-01
+2026-12-04T00:26:42+09:00 PASS smoke/diskann/W4/original-s03 0.46 s
+2026-12-04T00:26:42+09:00 smoke/diskann/W4/original-s1 attempt-01
+2026-12-04T00:26:53+09:00 PASS smoke/diskann/W4/original-s1 0.73 s
+2026-12-04T00:26:53+09:00 smoke/diskann/W4/deferred-k1 attempt-01
+2026-12-04T00:26:59+09:00 PASS smoke/diskann/W4/deferred-k1 0.29 s
+2026-12-04T00:26:59+09:00 smoke/diskann/W4/deferred-k8 attempt-01
+2026-12-04T00:27:06+09:00 PASS smoke/diskann/W4/deferred-k8 0.32 s
+2026-12-04T00:27:06+09:00 smoke/starling/W1/beam attempt-01
+2026-12-04T00:27:21+09:00 PASS smoke/starling/W1/beam 0.71 s
+2026-12-04T00:27:21+09:00 smoke/starling/W1/deferred-k0 attempt-01
+2026-12-04T00:27:35+09:00 PASS smoke/starling/W1/deferred-k0 0.71 s
+2026-12-04T00:27:35+09:00 smoke/starling/W1/deferred-k15 attempt-01
+2026-12-04T00:27:50+09:00 PASS smoke/starling/W1/deferred-k15 0.76 s
+2026-12-04T00:27:50+09:00 smoke/starling/W1/original-s03 attempt-01
+2026-12-04T00:28:05+09:00 PASS smoke/starling/W1/original-s03 0.7 s
+2026-12-04T00:28:06+09:00 smoke/starling/W1/original-s1 attempt-01
+2026-12-04T00:28:22+09:00 PASS smoke/starling/W1/original-s1 0.89 s
+2026-12-04T00:28:22+09:00 smoke/starling/W1/deferred-k1 attempt-01
+2026-12-04T00:28:37+09:00 PASS smoke/starling/W1/deferred-k1 0.72 s
+2026-12-04T00:28:37+09:00 smoke/starling/W1/deferred-k8 attempt-01
+2026-12-04T00:28:52+09:00 PASS smoke/starling/W1/deferred-k8 0.75 s
+2026-12-04T00:28:52+09:00 smoke/starling/W4/beam attempt-01
+2026-12-04T00:29:06+09:00 PASS smoke/starling/W4/beam 0.28 s
+2026-12-04T00:29:06+09:00 smoke/starling/W4/deferred-k0 attempt-01
+2026-12-04T00:29:20+09:00 PASS smoke/starling/W4/deferred-k0 0.28 s
+2026-12-04T00:29:20+09:00 smoke/starling/W4/deferred-k15 attempt-01
+2026-12-04T00:29:35+09:00 PASS smoke/starling/W4/deferred-k15 0.33 s
+2026-12-04T00:29:35+09:00 smoke/starling/W4/original-s03 attempt-01
+2026-12-04T00:29:50+09:00 PASS smoke/starling/W4/original-s03 0.36 s
+2026-12-04T00:29:50+09:00 smoke/starling/W4/original-s1 attempt-01
+2026-12-04T00:30:06+09:00 PASS smoke/starling/W4/original-s1 0.55 s
+2026-12-04T00:30:06+09:00 smoke/starling/W4/deferred-k1 attempt-01
+2026-12-04T00:30:20+09:00 PASS smoke/starling/W4/deferred-k1 0.3 s
+2026-12-04T00:30:20+09:00 smoke/starling/W4/deferred-k8 attempt-01
+2026-12-04T00:30:35+09:00 PASS smoke/starling/W4/deferred-k8 0.32 s
+2026-12-04T00:30:35+09:00 smoke/margo/W1/beam attempt-01
+2026-12-04T00:30:49+09:00 PASS smoke/margo/W1/beam 0.7 s
+2026-12-04T00:30:49+09:00 smoke/margo/W1/deferred-k0 attempt-01
+2026-12-04T00:31:04+09:00 PASS smoke/margo/W1/deferred-k0 0.7 s
+2026-12-04T00:31:04+09:00 smoke/margo/W1/deferred-k15 attempt-01
+2026-12-04T00:31:19+09:00 PASS smoke/margo/W1/deferred-k15 0.75 s
+2026-12-04T00:31:19+09:00 smoke/margo/W1/original-s03 attempt-01
+2026-12-04T00:31:34+09:00 PASS smoke/margo/W1/original-s03 0.7 s
+2026-12-04T00:31:34+09:00 smoke/margo/W1/original-s1 attempt-01
+2026-12-04T00:31:51+09:00 PASS smoke/margo/W1/original-s1 0.9 s
+2026-12-04T00:31:51+09:00 smoke/margo/W1/deferred-k1 attempt-01
+2026-12-04T00:32:05+09:00 PASS smoke/margo/W1/deferred-k1 0.72 s
+2026-12-04T00:32:05+09:00 smoke/margo/W1/deferred-k8 attempt-01
+2026-12-04T00:32:20+09:00 PASS smoke/margo/W1/deferred-k8 0.74 s
+2026-12-04T00:32:21+09:00 smoke/margo/W4/beam attempt-01
+2026-12-04T00:32:35+09:00 PASS smoke/margo/W4/beam 0.28 s
+2026-12-04T00:32:35+09:00 smoke/margo/W4/deferred-k0 attempt-01
+2026-12-04T00:32:49+09:00 PASS smoke/margo/W4/deferred-k0 0.28 s
+2026-12-04T00:32:49+09:00 smoke/margo/W4/deferred-k15 attempt-01
+2026-12-04T00:33:03+09:00 PASS smoke/margo/W4/deferred-k15 0.33 s
+2026-12-04T00:33:03+09:00 smoke/margo/W4/original-s03 attempt-01
+2026-12-04T00:33:18+09:00 PASS smoke/margo/W4/original-s03 0.36 s
+2026-12-04T00:33:18+09:00 smoke/margo/W4/original-s1 attempt-01
+2026-12-04T00:33:35+09:00 PASS smoke/margo/W4/original-s1 0.56 s
+2026-12-04T00:33:35+09:00 smoke/margo/W4/deferred-k1 attempt-01
+2026-12-04T00:33:49+09:00 PASS smoke/margo/W4/deferred-k1 0.3 s
+2026-12-04T00:33:49+09:00 smoke/margo/W4/deferred-k8 attempt-01
+2026-12-04T00:34:03+09:00 PASS smoke/margo/W4/deferred-k8 0.32 s
+2026-12-04T00:34:03+09:00 performance/diskann/W1/beam attempt-01
+2026-12-04T00:37:39+09:00 PASS performance/diskann/W1/beam 209.43 s
+2026-12-04T00:37:39+09:00 performance/diskann/W1/original-s03 attempt-01
+2026-12-04T00:42:07+09:00 PASS performance/diskann/W1/original-s03 260.68 s
+2026-12-04T00:42:07+09:00 performance/diskann/W1/original-s1 attempt-01
+2026-12-04T00:47:52+09:00 PASS performance/diskann/W1/original-s1 338.44 s
+2026-12-04T00:47:52+09:00 performance/diskann/W1/deferred-k1 attempt-01
+2026-12-04T00:51:34+09:00 PASS performance/diskann/W1/deferred-k1 215.92 s
+2026-12-04T00:51:34+09:00 performance/diskann/W1/deferred-k8 attempt-01
+2026-12-04T00:55:17+09:00 PASS performance/diskann/W1/deferred-k8 217.59 s
+2026-12-04T00:55:17+09:00 performance/diskann/W1/deferred-k15 attempt-01
+2026-12-04T00:59:02+09:00 PASS performance/diskann/W1/deferred-k15 218.92 s
+2026-12-04T00:59:02+09:00 performance/diskann/W4/beam attempt-01
+2026-12-04T01:00:22+09:00 PASS performance/diskann/W4/beam 74.73 s
+2026-12-04T01:00:22+09:00 performance/diskann/W4/original-s03 attempt-01
+2026-12-04T01:02:28+09:00 PASS performance/diskann/W4/original-s03 118.54 s
+2026-12-04T01:02:28+09:00 performance/diskann/W4/original-s1 attempt-01
+2026-12-04T01:05:50+09:00 PASS performance/diskann/W4/original-s1 193.96 s
+2026-12-04T01:05:50+09:00 performance/diskann/W4/deferred-k1 attempt-01
+2026-12-04T01:07:15+09:00 PASS performance/diskann/W4/deferred-k1 79.7 s
+2026-12-04T01:07:15+09:00 performance/diskann/W4/deferred-k8 attempt-01
+2026-12-04T01:08:43+09:00 PASS performance/diskann/W4/deferred-k8 81.81 s
+2026-12-04T01:08:43+09:00 performance/diskann/W4/deferred-k15 attempt-01
+2026-12-04T01:10:11+09:00 PASS performance/diskann/W4/deferred-k15 82.83 s
+2026-12-04T01:10:11+09:00 performance/starling/W1/beam attempt-01
+2026-12-04T01:13:54+09:00 PASS performance/starling/W1/beam 208.83 s
+2026-12-04T01:13:54+09:00 performance/starling/W1/original-s03 attempt-01
+2026-12-04T01:17:28+09:00 PASS performance/starling/W1/original-s03 200.51 s
+2026-12-04T01:17:28+09:00 performance/starling/W1/original-s1 attempt-01
+2026-12-04T01:21:55+09:00 PASS performance/starling/W1/original-s1 253.51 s
+2026-12-04T01:21:55+09:00 performance/starling/W1/deferred-k1 attempt-01
+2026-12-04T01:25:43+09:00 PASS performance/starling/W1/deferred-k1 213.9 s
+2026-12-04T01:25:43+09:00 performance/starling/W1/deferred-k8 attempt-01
+2026-12-04T01:29:33+09:00 PASS performance/starling/W1/deferred-k8 216.79 s
+2026-12-04T01:29:33+09:00 performance/starling/W1/deferred-k15 attempt-01
+2026-12-04T01:33:25+09:00 PASS performance/starling/W1/deferred-k15 217.85 s
+2026-12-04T01:33:25+09:00 performance/starling/W4/beam attempt-01
+2026-12-04T01:34:56+09:00 PASS performance/starling/W4/beam 77.38 s
+2026-12-04T01:34:56+09:00 performance/starling/W4/original-s03 attempt-01
+2026-12-04T01:36:45+09:00 PASS performance/starling/W4/original-s03 95.02 s
+2026-12-04T01:36:45+09:00 performance/starling/W4/original-s1 attempt-01
+2026-12-04T01:39:23+09:00 PASS performance/starling/W4/original-s1 145.06 s
+2026-12-04T01:39:24+09:00 performance/starling/W4/deferred-k1 attempt-01
+2026-12-04T01:40:59+09:00 PASS performance/starling/W4/deferred-k1 82.14 s
+2026-12-04T01:40:59+09:00 performance/starling/W4/deferred-k8 attempt-01
+2026-12-04T01:42:39+09:00 PASS performance/starling/W4/deferred-k8 85.44 s
+2026-12-04T01:42:39+09:00 performance/starling/W4/deferred-k15 attempt-01
+2026-12-04T01:44:19+09:00 PASS performance/starling/W4/deferred-k15 86.75 s
+2026-12-04T01:44:19+09:00 performance/margo/W1/beam attempt-01
+2026-12-04T01:48:00+09:00 PASS performance/margo/W1/beam 207.32 s
+2026-12-04T01:48:00+09:00 performance/margo/W1/original-s03 attempt-01
+2026-12-04T01:51:34+09:00 PASS performance/margo/W1/original-s03 200.64 s
+2026-12-04T01:51:34+09:00 performance/margo/W1/original-s1 attempt-01
+2026-12-04T01:56:03+09:00 PASS performance/margo/W1/original-s1 255.14 s
+2026-12-04T01:56:03+09:00 performance/margo/W1/deferred-k1 attempt-01
+2026-12-04T01:59:49+09:00 PASS performance/margo/W1/deferred-k1 212.59 s
+2026-12-04T01:59:49+09:00 performance/margo/W1/deferred-k8 attempt-01
+2026-12-04T02:03:38+09:00 PASS performance/margo/W1/deferred-k8 215.07 s
+2026-12-04T02:03:38+09:00 performance/margo/W1/deferred-k15 attempt-01
+2026-12-04T02:07:29+09:00 PASS performance/margo/W1/deferred-k15 216.7 s
+2026-12-04T02:07:29+09:00 performance/margo/W4/beam attempt-01
+2026-12-04T02:09:00+09:00 PASS performance/margo/W4/beam 77.92 s
+2026-12-04T02:09:00+09:00 performance/margo/W4/original-s03 attempt-01
+2026-12-04T02:10:50+09:00 PASS performance/margo/W4/original-s03 95.82 s
+2026-12-04T02:10:50+09:00 performance/margo/W4/original-s1 attempt-01
+2026-12-04T02:13:31+09:00 PASS performance/margo/W4/original-s1 147.75 s
+2026-12-04T02:13:31+09:00 performance/margo/W4/deferred-k1 attempt-01
+2026-12-04T02:15:07+09:00 PASS performance/margo/W4/deferred-k1 82.7 s
+2026-12-04T02:15:07+09:00 performance/margo/W4/deferred-k8 attempt-01
+2026-12-04T02:16:47+09:00 PASS performance/margo/W4/deferred-k8 85.56 s
+2026-12-04T02:16:47+09:00 performance/margo/W4/deferred-k15 attempt-01
+2026-12-04T02:18:27+09:00 PASS performance/margo/W4/deferred-k15 87.05 s

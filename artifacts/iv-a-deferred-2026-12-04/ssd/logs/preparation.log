@@ -1,0 +1,14 @@
+2026-12-04T00:19:50+09:00 SHA-256 <SSD_RUN>/work/page_search
+2026-12-04T00:19:50+09:00 SHA-256 <LAYOUT_DATA>/query.public.10K.u8bin
+2026-12-04T00:19:50+09:00 SHA-256 <LAYOUT_DATA>/bigann360m-gt.bin
+2026-12-04T00:19:50+09:00 SHA-256 <DATA_DIR>/base.360M.u8bin
+2026-12-04T00:20:25+09:00 SHA-256 <LAYOUT_DATA>/diskann/bigann360m_disk.index
+2026-12-04T00:21:33+09:00 SHA-256 <LAYOUT_DATA>/diskann/bigann360m_pq_compressed.bin
+2026-12-04T00:21:42+09:00 SHA-256 <LAYOUT_DATA>/diskann/bigann360m_pq_pivots.bin
+2026-12-04T00:21:42+09:00 SHA-256 <LAYOUT_DATA>/starling/bigann360m_disk.index
+2026-12-04T00:22:48+09:00 SHA-256 <LAYOUT_DATA>/starling/bigann360m_partition.bin
+<LAYOUT_DATA>/starling/bigann360m_disk.index verified 360000000 byte-identical records, 22500000 pages, 22500000 pages with changed membership
+2026-12-04T00:23:29+09:00 SHA-256 <LAYOUT_DATA>/margo/bigann360m_disk.index
+2026-12-04T00:24:35+09:00 SHA-256 <LAYOUT_DATA>/margo/bigann360m_partition.bin
+<LAYOUT_DATA>/margo/bigann360m_disk.index verified 360000000 byte-identical records, 22500000 pages, 22500000 pages with changed membership
+2026-12-04T00:25:16+09:00 Input preparation and verification passed

@@ -64,7 +64,7 @@ namespace diskann {
   template<typename T>
   PQFlashIndex<T>::~PQFlashIndex() {
 #ifndef EXEC_ENV_OLS
-    if (data != nullptr) {
+    if (!in_memory_pq_) {
       delete[] data;
     }
 #endif
@@ -571,6 +571,13 @@ namespace diskann {
 #else
   template<typename T>
   int PQFlashIndex<T>::load(uint32_t num_threads, const char *index_prefix, const std::string& disk_index_path) {
+    return load(num_threads, index_prefix, disk_index_path, nullptr);
+  }
+
+  template<typename T>
+  int PQFlashIndex<T>::load(uint32_t num_threads, const char *index_prefix,
+                            const std::string &disk_index_path,
+                            std::shared_ptr<const InMemoryPQData> *session_pq) {
 #endif
     std::string pq_table_bin = std::string(index_prefix) + "_pq_pivots.bin";
     std::string pq_compressed_vectors =
@@ -580,23 +587,45 @@ namespace diskann {
     std::string centroids_file =
         std::string(disk_index_file) + "_centroids.bin";
 
-    size_t pq_file_dim, pq_file_num_centroids;
 #ifdef EXEC_ENV_OLS
+    size_t pq_file_dim, pq_file_num_centroids;
     get_bin_metadata(files, pq_table_bin, pq_file_num_centroids, pq_file_dim,
                      METADATA_SIZE);
+    if (pq_file_num_centroids != 256) {
+      diskann::cerr << "Error. Number of PQ centroids is not 256." << std::endl;
+      return -1;
+    }
+    size_t points, chunks;
+    diskann::load_bin<_u8>(files, pq_compressed_vectors, this->data, points, chunks);
+    pq_table.load_pq_centroid_bin(files, pq_table_bin.c_str(), chunks);
+    this->num_points = points;
+    this->n_chunks = chunks;
 #else
-    get_bin_metadata(pq_table_bin, pq_file_num_centroids, pq_file_dim,
-                     METADATA_SIZE);
+    const bool reuse_pq = session_pq && *session_pq;
+    if (reuse_pq) {
+      if ((*session_pq)->index_prefix != index_prefix)
+        throw std::invalid_argument("retained PQ data belongs to another index prefix");
+      in_memory_pq_ = *session_pq;
+    } else {
+      auto pq = std::make_shared<InMemoryPQData>();
+      size_t centroids;
+      get_bin_metadata(pq_table_bin, centroids, pq->dimensions, METADATA_SIZE);
+      if (centroids != 256) {
+        diskann::cerr << "Error. Number of PQ centroids is not 256." << std::endl;
+        return -1;
+      }
+      diskann::load_bin<_u8>(pq_compressed_vectors, pq->codes, pq->points, pq->chunks);
+      pq->table.load_pq_centroid_bin(pq_table_bin.c_str(), pq->chunks);
+      pq->index_prefix = index_prefix;
+      in_memory_pq_ = std::move(pq);
+    }
+    this->data = in_memory_pq_->codes.get();
+    this->num_points = in_memory_pq_->points;
+    this->n_chunks = in_memory_pq_->chunks;
+    const size_t pq_file_dim = in_memory_pq_->dimensions;
 #endif
 
     this->disk_index_file = disk_index_file;
-
-    if (pq_file_num_centroids != 256) {
-      diskann::cout << "Error. Number of PQ centroids is not 256. Exitting."
-                    << std::endl;
-      return -1;
-    }
-
     this->data_dim = pq_file_dim;
     // will reset later if we use PQ on disk
     this->disk_data_dim = this->data_dim;
@@ -609,26 +638,8 @@ namespace diskann {
     }
     this->aligned_dim = ROUND_UP(pq_file_dim, 8);
 
-    size_t npts_u64, nchunks_u64;
-#ifdef EXEC_ENV_OLS
-    diskann::load_bin<_u8>(files, pq_compressed_vectors, this->data, npts_u64,
-                           nchunks_u64);
-#else
-    diskann::load_bin<_u8>(pq_compressed_vectors, this->data, npts_u64,
-                           nchunks_u64);
-#endif
-
-    this->num_points = npts_u64;
-    this->n_chunks = nchunks_u64;
-
-#ifdef EXEC_ENV_OLS
-    pq_table.load_pq_centroid_bin(files, pq_table_bin.c_str(), nchunks_u64);
-#else
-    pq_table.load_pq_centroid_bin(pq_table_bin.c_str(), nchunks_u64);
-#endif
-
     diskann::cout
-        << "Loaded PQ centroids and in-memory compressed vectors. #points: "
+        << "PQ centroids and in-memory compressed vectors ready. #points: "
         << num_points << " #dim: " << data_dim
         << " #aligned_dim: " << aligned_dim << " #chunks: " << n_chunks
         << std::endl;
@@ -865,6 +876,13 @@ namespace diskann {
                 << this->max_base_norm << std::endl;
       delete[] norm_val;
     }
+#ifndef EXEC_ENV_OLS
+    if (session_pq) {
+      *session_pq = in_memory_pq_;
+      std::cout << "SESSION_PQ " << (reuse_pq ? "reused" : "loaded")
+                << " bytes=" << num_points * n_chunks << std::endl;
+    }
+#endif
     diskann::cout << "done.." << std::endl;
     return 0;
   }
@@ -982,7 +1000,7 @@ namespace diskann {
 
     // query <-> PQ chunk centers distances
     float *pq_dists = query_scratch->aligned_pqtable_dist_scratch;
-    pq_table.populate_chunk_distances(query_float, pq_dists);
+    search_pq_table().populate_chunk_distances(query_float, pq_dists);
 
     // query <-> neighbor list
     float *dist_scratch = query_scratch->aligned_dist_scratch;

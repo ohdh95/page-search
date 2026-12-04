@@ -70,6 +70,7 @@ struct BackendOptions {
   std::string layout = "auto", experiment_pass_plan;
   uint64_t query_limit = 0;
   std::string session_plan;
+  bool retain_pq_data = false;
   std::shared_ptr<diskann::CmmhIndexBacking> retained_backing;
   std::string helper_cpu_list;
   std::vector<int> helper_cpu_pool,helper_cpus,allowed_cpus;
@@ -124,9 +125,10 @@ int search_disk_index(
     const bool use_page_search,
     const float use_ratio=1.0,
     const bool use_reorder_data = false,
-    const bool use_sq = false) {
+    const bool use_sq = false,
+    std::shared_ptr<const diskann::InMemoryPQData> *session_pq = nullptr) {
   // A session re-enters this function with a fresh reader/search object while
-  // retaining only the immutable graph allocation and its physical placement.
+  // retaining the graph allocation and, when requested, the immutable PQ data.
   if (beamwidth == 0) {
     diskann::cerr << "This executable requires an explicit beamwidth "
                   << "(-W/--beamwidth > 0)." << std::endl;
@@ -212,7 +214,7 @@ int search_disk_index(
   _pFlashIndex->set_page_pipeline(backend.page_pipeline != 0);
   _pFlashIndex->set_partition_layout(backend.partition_layout);
   _pFlashIndex->set_identity_page_layout(use_page_search && !backend.partition_layout);
-  int res = _pFlashIndex->load(num_threads, index_path_prefix.c_str(), disk_file_path);
+  int res = _pFlashIndex->load(num_threads, index_path_prefix.c_str(), disk_file_path, session_pq);
 
   if (res != 0) {
     return res;
@@ -552,7 +554,9 @@ int main(int argc, char** argv) {
     desc.add_options()("experiment_pass_plan", po::value<std::string>(&backend.experiment_pass_plan),
                        "Experimental T1 retained index: label mode pipeline L query_count trace sigma per line");
     desc.add_options()("iv_a_session_plan", po::value<std::string>(&backend.session_plan),
-                       "Gated session: label page_mode W L query_count trace_first trace_count [algorithm extra_k sigma]; retain graph only");
+                       "Gated session: label page_mode W L query_count trace_first trace_count [algorithm extra_k sigma]");
+    desc.add_options()("retain_pq_data", po::bool_switch(&backend.retain_pq_data),
+                       "Keep immutable PQ codes and pivots loaded for an IV-A session");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
                        "IV-A: sync-load/helper-prefetch/parallel-load/parallel-prefetch/helper-immediate-wait/late-load/late-prepare/ssd-async/ssd-sync");
     desc.add_options()("page_helper_cpu", po::value<int>(&backend.first_cpu), "First IV-A helper CPU; parallel modes use W consecutive CPUs");
@@ -653,6 +657,10 @@ int main(int argc, char** argv) {
   }
 
   backend.extra_policy = page_extra_policy(search_mode);
+  if (backend.retain_pq_data && backend.session_plan.empty()) {
+    std::cerr << "retain_pq_data requires an IV-A session plan\n";
+    return -1;
+  }
   const bool page_extras = backend.extra_policy != PageExtraPolicy::None;
   if (page_extras) backend.graph_access_stats = true;
   if ((backend.extra_k_explicit && !page_extras) || (page_extras && backend.ratio_explicit)) {
@@ -844,6 +852,8 @@ int main(int argc, char** argv) {
         cells.push_back(c);
       }
       if (cells.empty()) throw std::invalid_argument("empty IV-A session plan");
+      std::shared_ptr<const diskann::InMemoryPQData> pq_data;
+      auto *session_pq = backend.retain_pq_data ? &pq_data : nullptr;
       for (const auto &c:cells) {
         std::cout<<"SESSION_NEXT pass="<<c.label<<std::endl;
         std::string token;if (!std::getline(std::cin,token)||token!="LOAD") throw std::runtime_error("expected LOAD");
@@ -861,9 +871,9 @@ int main(int argc, char** argv) {
         backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;
         const std::string result=result_path_prefix+"_"+c.label;const std::vector<unsigned> levels{c.L};
         int rc;
-        if (data_type=="uint8") rc=search_disk_index<uint8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma);
-        else if (data_type=="float") rc=search_disk_index<float>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma);
-        else if (data_type=="int8") rc=search_disk_index<int8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma);
+        if (data_type=="uint8") rc=search_disk_index<uint8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma,false,false,session_pq);
+        else if (data_type=="float") rc=search_disk_index<float>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma,false,false,session_pq);
+        else if (data_type=="int8") rc=search_disk_index<int8_t>(metric,backend,index_path_prefix,mem_index_path,result,query_file,gt_file,disk_file_path,num_threads,K,c.W,num_nodes_to_cache,search_io_limit,levels,mem_L,c.algorithm=="page",c.sigma,false,false,session_pq);
         else throw std::invalid_argument("unsupported session data type");
         if (rc) return rc;
         std::cout<<"SESSION_SAVED pass="<<c.label<<std::endl;

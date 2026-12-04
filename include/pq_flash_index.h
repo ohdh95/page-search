@@ -3,6 +3,7 @@
 
 #pragma once
 #include <cassert>
+#include <memory>
 #include "page_layout.h"
 #include <sstream>
 #include <stack>
@@ -31,6 +32,15 @@
 #define FULL_PRECISION_REORDER_MULTIPLIER 3
 
 namespace diskann {
+  // The query-independent RAM PQ data shared by search objects in a session.
+  class InMemoryPQData {
+    template<typename> friend class PQFlashIndex;
+    std::string index_prefix;
+    size_t dimensions = 0, points = 0, chunks = 0;
+    std::unique_ptr<_u8[]> codes;
+    FixedChunkPQTable table;
+  };
+
   template<typename T>
   struct QueryScratch {
     T *  coord_scratch = nullptr;  // MUST BE AT LEAST [MAX_N_CMPS * data_dim]
@@ -135,6 +145,9 @@ namespace diskann {
     // load compressed data, and obtains the handle to the disk-resident index
     DISKANN_DLLEXPORT int  load(uint32_t num_threads, const char *index_prefix,
         const std::string& disk_index_path);
+    DISKANN_DLLEXPORT int load(uint32_t num_threads, const char *index_prefix,
+        const std::string &disk_index_path,
+        std::shared_ptr<const InMemoryPQData> *session_pq);
 #endif
 
     DISKANN_DLLEXPORT void load_mem_index(Metric metric, const size_t query_dim,
@@ -268,6 +281,11 @@ namespace diskann {
     _u8 *             data = nullptr;
     _u64              n_chunks;
     FixedChunkPQTable pq_table;
+    std::shared_ptr<const InMemoryPQData> in_memory_pq_;
+
+    const FixedChunkPQTable &search_pq_table() const {
+      return in_memory_pq_ ? in_memory_pq_->table : pq_table;
+    }
 
     // distance comparator
     std::shared_ptr<Distance<T>>     dist_cmp;

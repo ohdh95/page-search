@@ -20,10 +20,12 @@ for backend,modes in [('cmmh',['sync-load','helper-prefetch','helper-immediate-w
     plan=out/(backend+'.tsv');plan.write_text(''.join(f'{name} {mode} {W} 25 {count} 1 2\n' for name,mode,W,count in cells))
     opts=['--storage_backend',backend]+(['--cmmh_numa_node',str(node),'--page_helper_cpus',','.join(map(str,cpus[1:5]))] if backend=='cmmh' else [])
     cmd=common+opts+['--page_mode',modes[0],'--iv_a_session_plan',str(plan),'--result_path',str(out/'session'),
-                   '--measurement_wait_for_go','--measurement_wait_for_save']
+                   '--measurement_wait_for_go','--measurement_wait_for_save','--retain_pq_data']
     with (out/(backend+'-session.log')).open('w') as log:
         subprocess.run(cmd,input='LOAD\nGO\nSAVE\n'*len(cells),text=True,stdout=log,stderr=subprocess.STDOUT,check=True,env=env,timeout=180)
     text=(out/(backend+'-session.log')).read_text()
+    assert text.count('SESSION_PQ loaded ') == 1
+    assert text.count('SESSION_PQ reused ') == len(cells)-1
     if backend=='cmmh':
         assert text.count('CMMH_STAGE_BEGIN ')==1
         hooks=[x for x in text.splitlines() if x.startswith('CMMH_BACKING ')]

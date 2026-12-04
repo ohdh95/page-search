@@ -167,7 +167,7 @@ namespace diskann {
   get_num_chunks() {
     return static_cast<_u32>(n_chunks);
   }
-  void populate_chunk_distances(const float* query_vec, float* dist_vec) {
+  void populate_chunk_distances(const float* query_vec, float* dist_vec) const {
     memset(dist_vec, 0, 256 * n_chunks * sizeof(float));
     // chunk wise distance computation
     for (_u64 chunk = 0; chunk < n_chunks; chunk++) {

@@ -281,3 +281,9 @@ Graph Payload는 약 88% 작았고, Recall@10은 1.24~1.27%p 낮았습니다.
 ### CMM-H DiskANN Deferred k=8, 15
 
 [W=4, L=300 추가 실험](artifacts/iv-a-cmmh-diskann-deferred-k8-k15-2026-12-04/README.md)에서 신규 결과, 기존 조건 비교 및 원본을 확인할 수 있습니다.
+
+## IV-H Cylon+ 결합 실험
+
+BIGANN360M에서 DiskANN·Starling·MARGO의 Beam과 Deferred(k=1)를 H0/H4로 비교했습니다.
+[12조건 1차 측정 결과](artifacts/iv-h-combined-2026-12-05/first-pass/README.md)에
+조건별 10,000쿼리의 지연, NAND 읽기 수, Recall@10 및 비교 그림을 정리했습니다.

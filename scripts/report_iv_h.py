@@ -273,7 +273,7 @@ def generate(root, out):
         '- Fixed-L comparisons retain the observed recall differences. The H0/H4 comparison includes helper execution and page-cache behavior.',
         'The independent microbenchmark verifies model NAND overlap on the active QEMU binary. Earlier IV-H-only measurements '
         'were not needed for these numerical comparisons.',
-        '- The six combined timing and diagnostic cohorts retain raw commands, counter windows, Top-K, per-query measurements, and placement '
+        '- The timing and diagnostic cohorts retain raw commands, counter windows, Top-K, per-query measurements, and placement '
         'records in the directory recorded in provenance. Historical IV-A artifacts are retained.',
         '', '## Reproduction', '',
         'From the workspace, the versioned controller is `scripts/run_iv_h.py`. '

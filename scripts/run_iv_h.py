@@ -407,7 +407,11 @@ def compare(first, second, prefix, *, canonical=False):
 
 
 def locate(root, cell):
-    matches = sorted((root / 'runs' / cell.layout / cell.kind).glob(f'attempt-*/{cell.name}/summary.json'))
+    folder = root / 'runs' / cell.layout
+    matches = sorted((folder / cell.kind).glob(f'attempt-*/{cell.name}/summary.json'))
+    if cell.kind in ('timing', 'diagnostic'):
+        matches.extend(sorted((folder / 'measurement').glob(f'attempt-*/{cell.name}/summary.json')))
+    require(len(matches) <= 1, f'multiple accepted attempts for {cell.layout} {cell.name}')
     return matches[-1].parent if matches else None
 
 
@@ -447,7 +451,9 @@ def verify_cohort(args, layout, kind, cells):
         for h in (0, 4):
             pair(index['beam', 0, h, 1, False], index['deferred', 0, h, 1, False],
                  'Deferred k=0 equals Beam', 32, True)
-    save(args.output / 'runs' / layout / kind / 'verification.json', dict(status='PASS', checks=checks))
+    output = args.output / 'runs' / layout / kind
+    output.mkdir(parents=True, exist_ok=True)
+    save(output / 'verification.json', dict(status='PASS', checks=checks))
 
 
 def check_inputs(output):
@@ -492,24 +498,40 @@ def main():
     from alerts import notify
 
     check_inputs(args.output)
-    stages = [('smoke', [cohort(layout, 'smoke') for layout in LAYOUTS]),
-              ('timing', [cohort(layout, 'timing') for layout in LAYOUTS]),
-              ('diagnostic', [cohort(layout, 'diagnostic') for layout in LAYOUTS])]
-    save(args.output / 'experiment-plan.json', {
+    smoke_layouts = [cohort(layout, 'smoke') for layout in LAYOUTS]
+    timing_layouts = [cohort(layout, 'timing') for layout in LAYOUTS]
+    diagnostic_layouts = [cohort(layout, 'diagnostic') for layout in LAYOUTS]
+    measurement_layouts = [timing + diagnostic for timing, diagnostic in zip(timing_layouts, diagnostic_layouts)]
+    stages = {
+        'smoke': smoke_layouts, 'timing': timing_layouts, 'diagnostic': diagnostic_layouts,
+        'measurement': measurement_layouts,
+    }
+    selected = ('smoke', 'measurement') if args.kind == 'all' else (args.kind,)
+    binary_hash = sha(args.binary)
+    plan_path = args.output / 'experiment-plan.json'
+    if plan_path.exists():
+        previous = read(plan_path)
+        accepted = next((locate(args.output, c) for cohorts in (smoke_layouts, measurement_layouts)
+                         for cells in cohorts for c in cells if locate(args.output, c) is not None), None)
+        if accepted:
+            require((previous['binary_sha256'], previous['source_revision']) == (binary_hash, args.revision),
+                    'accepted results use another binary or revision')
+    save(plan_path, {
         'schema': 'ivh-combined-v1', 'dataset': 'BIGANN360M', 'source_revision': args.revision,
-        'binary_sha256': sha(args.binary), 'schedule': {kind: [[c.describe() for c in cells] for cells in
-                                                            cohorts] for kind, cohorts in stages},
+        'binary_sha256': binary_hash, 'controller_sha256': sha(Path(__file__)),
+        'schedule': {kind: [[c.describe() for c in cells] for cells in stages[kind]] for kind in selected},
     })
-    host = Host(args.runtime, args.output)
+    host = None
     try:
+        host = Host(args.runtime, args.output)
         env = host.environment(list(range(5)))
         check_probe(args.output, env)
         save(args.output / 'environment.json', env)
-        for kind, cohorts in stages:
-            if args.kind != 'all' and kind != args.kind:
-                continue
-            for cells in cohorts:
+        for kind in selected:
+            for cells in stages[kind]:
                 layout = cells[0].layout
+                save(args.output / 'status.json', dict(status='RUNNING', stage=kind, layout=layout,
+                                                      binary_sha256=binary_hash))
                 directory = args.output / 'runs' / layout / kind
                 directory.mkdir(parents=True, exist_ok=True)
                 for retry in range(2):
@@ -533,17 +555,22 @@ def main():
                             raise
                         host.validate()
                         time.sleep(3)
-                verify_cohort(args, layout, kind, cells)
+                if kind == 'measurement':
+                    for pair_kind in ('timing', 'diagnostic'):
+                        verify_cohort(args, layout, pair_kind, [c for c in cells if c.kind == pair_kind])
+                else:
+                    verify_cohort(args, layout, kind, cells)
             if kind == 'smoke':
                 notify('ivh-smoke-passed', '[IV-H] 실제 Cylon+에서 세 레이아웃의 결과 동등성과 준비 단계 검증을 통과했습니다.')
         save(args.output / 'status.json', dict(status='COMPLETE' if args.kind == 'all' else 'STAGE_COMPLETE',
-                                              scope=args.kind, binary_sha256=sha(args.binary)))
+                                              scope=args.kind, binary_sha256=binary_hash))
     except BaseException as error:
         save(args.output / 'status.json', {'status': 'INCOMPLETE', 'error': repr(error)})
         notify('ivh-run-stopped', f'[IV-H] 측정이 중단되었습니다. 로그와 완료된 셀을 보존했습니다.\n{error}')
         raise
     finally:
-        host.close()
+        if host is not None:
+            host.close()
 
 
 if __name__ == '__main__':

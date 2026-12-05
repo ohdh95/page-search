@@ -158,6 +158,20 @@ PQ 순위 계산, 삽입 시도, 거리 거절, 삽입, 확장, 미확장 카운
 [SSD 및 CMM-H 32쿼리 검증 결과](artifacts/iv-a-deferred-smoke-2026-12-03/README.md) ·
 [BIGANN360M 세 레이아웃 본 측정](artifacts/iv-a-deferred-2026-12-04/README.md)
 
+### IV-H CMM-H 타이밍 측정
+
+Beam과 Deferred에 `--timing_only`를 지정하면 query latency, Recall, 검색 작업량,
+main/helper CPU 시간을 기록합니다. Graph Payload 계측은 비활성화됩니다. H0는
+`--page_mode late-load`, H4는 `-W 4 --page_mode parallel-load --page_helper_cpus 1,2,3,4`로
+실행합니다. H4는 라운드별 frontier에서 처음 등장한 순서대로 페이지를 배정해 페이지마다
+시작 바이트를 한 번 읽고, 모든 읽기가 완료되면 기존 target 순서대로 확장합니다.
+
+`--iv_h_session_plan`은 `label page_mode W L query_count trace_first trace_count algorithm extra_k sigma accounting`
+형식의 세션을 받습니다. `accounting`에 `timing` 또는 H0에서 `graph`를 지정합니다.
+`scripts/run_iv_h.py`는 Cylon+에서 같은 layout의 graph와 PQ를 유지한 채 각 측정 구간의
+장치 캐시와 카운터를 초기화합니다. `scripts/report_iv_h.py`는 전체 쿼리의 지연과 별도
+진단 구간의 NAND 서비스 동시성을 집계합니다.
+
 ## 보존한 검색 순서와 메모리
 
 1. 현재 candidate에서 다음 distinct-page frontier를 먼저 확정합니다.

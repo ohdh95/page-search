@@ -289,7 +289,8 @@ def generate(root, out):
             f'- {path.relative_to(root)} recorded a controller failure and preserves its raw log.' for path in failures]])
     (out / 'README.md').write_text('\n'.join(notes) + '\n')
     raw_files = sorted(path for subdir in ('runs', 'parallel-probe', 'inputs', 'logs')
-                       for path in (root / subdir).rglob('*') if path.is_file())
+                       for path in (root / subdir).rglob('*')
+                       if path.is_file() and path.name not in ('report.log', 'slack-deliveries.jsonl'))
     with (root / 'raw-checksums.sha256').open('w') as stream:
         for path in raw_files:
             stream.write(f'{sha(path)}  {path.relative_to(root)}\n')

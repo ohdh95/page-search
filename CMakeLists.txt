@@ -218,6 +218,9 @@ if(BUILD_TESTING)
   add_test(NAME iv_a_retained_backing COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/iv_a_session_test.py
     ${CMAKE_BINARY_DIR} ${CMAKE_BINARY_DIR}/iv-a-session-validation)
   set_tests_properties(iv_a_retained_backing PROPERTIES TIMEOUT 300)
+  add_test(NAME iv_h_timing_equivalence COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/iv_h_timing_test.py
+    $<TARGET_FILE:page_search> ${CMAKE_BINARY_DIR}/iv-h-validation)
+  set_tests_properties(iv_h_timing_equivalence PROPERTIES TIMEOUT 120)
 endif()
 
 # Selective Page Search: dependency-free policy and full host-RAM fixtures.

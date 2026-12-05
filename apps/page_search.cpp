@@ -560,7 +560,7 @@ int main(int argc, char** argv) {
     desc.add_options()("iv_h_session_plan", po::value<std::string>(&backend.ivh_session_plan),
                        "Gated IV-H session: label page_mode W L query_count trace_first trace_count algorithm extra_k sigma accounting");
     desc.add_options()("retain_pq_data", po::bool_switch(&backend.retain_pq_data),
-                       "Keep immutable PQ codes and pivots loaded for an IV-A session");
+                       "Keep immutable PQ codes and pivots loaded for a gated session");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
                        "IV-A: sync-load/helper-prefetch/parallel-load/parallel-prefetch/helper-immediate-wait/late-load/late-prepare/ssd-async/ssd-sync");
     desc.add_options()("page_helper_cpu", po::value<int>(&backend.first_cpu), "First IV-A helper CPU; parallel modes use W consecutive CPUs");
@@ -663,10 +663,6 @@ int main(int argc, char** argv) {
   }
 
   backend.extra_policy = page_extra_policy(search_mode);
-  if (backend.retain_pq_data && backend.session_plan.empty()) {
-    std::cerr << "retain_pq_data requires an IV-A session plan\n";
-    return -1;
-  }
   const bool page_extras = backend.extra_policy != PageExtraPolicy::None;
   const bool ivh_session = !backend.ivh_session_plan.empty();
   const bool ivh_algorithm = search_mode=="beam" || search_mode=="deferred";
@@ -683,6 +679,10 @@ int main(int argc, char** argv) {
     return -1;
   }
   if (ivh_session) backend.session_plan = backend.ivh_session_plan;
+  if (backend.retain_pq_data && backend.session_plan.empty()) {
+    std::cerr << "retain_pq_data requires an IV-A or IV-H session plan\n";
+    return -1;
+  }
   if (page_extras && !backend.timing_only) backend.graph_access_stats = true;
   if ((backend.extra_k_explicit && !page_extras) || (page_extras && backend.ratio_explicit)) {
     std::cerr << "extra_k requires selective or deferred mode, and use_ratio is page-only\n"; return -1;

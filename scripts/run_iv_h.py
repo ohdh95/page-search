@@ -237,7 +237,8 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt):
     prefix = f'{guest_inputs}/{layout}/bigann360m'
     graph = prefix + '_disk.index'
     command = [
-        'env', 'LD_LIBRARY_PATH=/mnt/iva-inputs/lib', 'numactl', '--membind=0', binary,
+        'env', 'LD_LIBRARY_PATH=/mnt/iva-inputs/lib', 'OMP_DYNAMIC=FALSE', 'OMP_NUM_THREADS=1',
+        'MKL_NUM_THREADS=1', 'numactl', '--membind=0', binary,
         '--storage_backend', 'cmmh', '--cmmh_numa_node', '1', '--search_first_cpu', '0',
         '--page_helper_cpus', '1,2,3,4', '--index_layout', 'identity' if layout == 'diskann' else 'partition',
         '--index_path_prefix', prefix, '--disk_file_path', graph, '--query_file',
@@ -337,7 +338,7 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt):
                         host.device.delay(False, quiesced=True)
 
 
-def validate_guest_trace(unit, cell):
+def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
     rounds = defaultdict(list)
     for event in rows(unit / 'trace.csv'):
         rounds[int(event['query_id']), int(event['beam_id'])].append(event)
@@ -371,7 +372,7 @@ def validate_guest_trace(unit, cell):
         require(len(starts) == len(ends) == c <= 4, 'one helper touch per unique frontier page required')
         require([target(e) for e in sorted(starts, key=lambda e: int(e['vcpu']))]
                 == list(first_by_page.values()), 'helper slots differ from first-occurrence page order')
-        require(sorted(int(e['vcpu']) for e in starts) == list(range(1, c + 1)), 'wrong active helper CPUs')
+        require(sorted(int(e['vcpu']) for e in starts) == list(helper_cpus[:c]), 'wrong active helper CPUs')
         seq = {e['batch_seq'] for e in starts + ends}
         require(len(seq) == 1 and int(next(iter(seq))) > 0, 'helper markers have different batch generations')
         start = {(target(e), e['vcpu'], e['thread_id']): int(e['timestamp_ns']) for e in starts}
@@ -522,9 +523,11 @@ def main():
                     try:
                         run_cohort(host, Stream, args, layout, left, args.revision, attempt)
                     except (OSError, RuntimeError, ValueError) as error:
-                        save(attempt / 'error.json', {'error': repr(error)})
-                        print(f'{layout} {kind} failed: {error}', file=sys.stderr, flush=True)
-                        notify(f'ivh-{layout}-{kind}-{num}',
+                        guest_log = attempt / 'guest-stderr.log'
+                        tail = guest_log.read_text(errors='replace').strip().splitlines()[-3:] if guest_log.exists() else []
+                        save(attempt / 'error.json', {'error': repr(error), 'guest_stderr_tail': tail})
+                        print(f'{layout} {kind} failed: {error} {" ".join(tail)}', file=sys.stderr, flush=True)
+                        notify(f'ivh-{layout}-{kind}',
                                f'[IV-H] {layout} {kind}에서 오류가 발생했습니다. 기존 결과를 보존하고 원인을 확인합니다.\n{error}')
                         if retry == 1:
                             raise

@@ -38,9 +38,9 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
                                           ('deferred', 15, 4, False), ('page', 0, 4, False))]
         cells += [Cell(layout, 'smoke', 'deferred', 15, h, 1, 7, detailed=True, graph=not h,
                        frontier_policy='distinct-page', frontier_columns=True) for h in (0, 4)]
-        cells += [Cell(layout, 'width-one', 'deferred', 15, 0, 1, 7, detailed=True, graph=True,
+        cells += [Cell(layout, 'width-one', 'deferred', 15, h, 1, 7, detailed=True, graph=not h,
                        frontier_policy=policy, frontier_columns=True, width=1)
-                  for policy in ('node', 'distinct-page')]
+                  for policy in ('node', 'distinct-page') for h in (0, 1)]
         plan = out / f'{layout}.tsv'
         plan.write_text('\n'.join(cell.line().replace(f' {cell.width} 300 ', f' {cell.width} 25 ', 1)
                                   for cell in cells) + '\n')
@@ -101,6 +101,8 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
         w1_dp, g_dp, _ = extra[1, 'distinct-page', 0]
         compare(w1_node, w1_dp, 7, canonical=True)
         assert g_node.read_bytes() == g_dp.read_bytes()
+        for policy in ('node', 'distinct-page'):
+            compare(w1_node, extra[1, policy, 1][0], 7, canonical=True)
         original = units['page', 0, 4, False]
         single = cmd[:cmd.index('--iv_h_session_plan')]
         single[single.index('--search_mode') + 1] = 'page'

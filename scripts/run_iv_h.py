@@ -181,7 +181,7 @@ def shape_metadata(unit, cell, revision):
                     trace_enabled=cell.detailed, trace_count=cell.queries if cell.detailed else 0,
                     num_nodes_to_cache=0, mem_L=0, record_bytes=256, nodes_per_page=16,
                     vector_bytes=128, search_first_cpu=0, numa_node_requested=1,
-                    helper_cpu_affinities=['1', '2', '3', '4'] if cell.helpers else [],
+                    helper_cpu_affinities=[str(cpu) for cpu in range(1, cell.helpers + 1)],
                     search_cpu_affinities=['0'], index_layout='identity' if cell.layout == 'diskann' else 'partition')
     mismatch = {key: (value, m.get(key)) for key, value in expected.items() if m.get(key) != value}
     require(not mismatch, f'unexpected binary metadata: {mismatch}')
@@ -204,7 +204,7 @@ def summarize(unit, cell, revision, nand, gate, placement):
     q = rows(unit / 'queries.csv')
     require([int(r['query_id']) for r in q] == list(range(cell.queries)), 'query IDs or count changed')
     require(all(r['search_cpu_affinity'] == '0' for r in q), 'main search affinity changed')
-    require(all(len(r['helper_cpu_per_thread_us'].split(';')) == 4 if cell.helpers
+    require(all(len(r['helper_cpu_per_thread_us'].split(';')) == cell.helpers if cell.helpers
                 else not r['helper_cpu_per_thread_us'] and float(r['helper_cpu_us']) == 0 for r in q),
             'unexpected helper CPU evidence')
     require(all(topk(unit / name)[0] == cell.queries for name in ('ids.bin', 'distances.bin')), 'wrong Top-K count')
@@ -300,7 +300,7 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
                 staged = False
             pin = json.loads(host.remote(['python3', '-c', worker_source, 'guest', '--pid', str(stream.pid),
                                           '--mode', cell.mode, '--width', str(cell.width), '--main-cpu', '0',
-                                          '--helper-cpus', '1,2,3,4' if cell.helpers else '']))
+                                          '--helper-cpus', ','.join(str(cpu) for cpu in range(1, cell.helpers + 1))]))
             save(unit / 'affinity.json', pin)
             save(unit / 'cell.json', cell.describe())
             require(not host.stats(unit, 'before_clear')['pending']['pending'], 'previous cell not drained')

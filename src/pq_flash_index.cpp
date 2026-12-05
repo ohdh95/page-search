@@ -926,7 +926,9 @@ namespace diskann {
     QueryMeasurement measurement(stats);
     const bool selective = selective_extra_k_ != 0;
     const bool account = stats && stats->graph_access.enabled;
-    if (selective || account) validate_graph_access_geometry();
+    const bool logical_details = account || (timing_only_ && stats && stats->trace);
+    const bool check_neighbors = selective || account || timing_only_;
+    if (check_neighbors) validate_graph_access_geometry();
     if (selective && (mem_L || !nhood_cache.empty() || use_reorder_data || io_limit != UINT32_MAX))
       throw std::invalid_argument("selective search requires mem_L=0, node cache=0, no reorder and unlimited I/O");
     if (account && (mem_L || !nhood_cache.empty() || use_reorder_data))
@@ -1077,7 +1079,8 @@ namespace diskann {
     // One semantic neighbor range is counted even when the original code scans
     // it more than once. Historical runs leave the original load path unchanged.
     std::vector<unsigned> checked_neighbors;
-    if (selective || account) checked_neighbors.reserve(MAX_GRAPH_DEGREE);
+    if (check_neighbors) checked_neighbors.reserve(MAX_GRAPH_DEGREE);
+    const bool prepare_unique = reader->prepares_unique_frontier_pages();
     while (k < cur_list_size && num_ios < io_limit) {
       if (stats) ++stats->beam_id;
       beam_pages.clear();
@@ -1131,7 +1134,7 @@ namespace diskann {
           stats->n_hops++;
         for (_u64 i = 0; i < frontier.size(); i++) {
           auto                    id = frontier[i];
-          if (account) logical_event(stats,1,"frontier_select",node_page(id),id,node_slot(id));
+          if (logical_details) logical_event(stats,1,"frontier_select",node_page(id),id,node_slot(id));
           else search_event(stats, "frontier_select", node_page(id), id);
           std::pair<_u32, char *> fnhood;
           fnhood.first = id;
@@ -1139,9 +1142,13 @@ namespace diskann {
           sector_scratch_idx++;
           frontier_nhoods.push_back(fnhood);
           const uint64_t page_offset = (node_page(id) + 1) * SECTOR_LEN;
-          if (direct_memory)
-            beam_pages.push_back({page_offset, max_node_len, node_slot(id) * max_node_len});
-          else
+          if (direct_memory) {
+            if (!prepare_unique)
+              beam_pages.push_back({page_offset, max_node_len, node_slot(id) * max_node_len});
+            else if (std::none_of(beam_pages.begin(), beam_pages.end(),
+                                 [page_offset](const MemoryPage &page) { return page.offset == page_offset; }))
+              beam_pages.push_back({page_offset, 1, 0, id, static_cast<int64_t>(node_slot(id))});
+          } else
             frontier_read_reqs.emplace_back(page_offset, SECTOR_LEN, fnhood.second);
           if (stats != nullptr) {
             stats->n_4k++;
@@ -1232,7 +1239,7 @@ namespace diskann {
         unsigned *node_buf = OFFSET_TO_NODE_NHOOD(node_disk_buf);
         account_graph_range(stats,record_id,role,GraphField::Degree,disk_bytes_per_point,4,GraphPhase::Seed);
         _u64      nnbrs = (_u64)(*node_buf);
-        if (selective || account) validate_graph_degree(nnbrs);
+        if (check_neighbors) validate_graph_degree(nnbrs);
         account_graph_range(stats,record_id,role,GraphField::Vector,0,disk_bytes_per_point,GraphPhase::Seed);
         T *       node_fp_coords = OFFSET_TO_NODE_COORDS(node_disk_buf);
         //        assert(data_buf_idx < MAX_N_CMPS);
@@ -1264,7 +1271,7 @@ namespace diskann {
         if (account) { stats->graph_access.exact(record_id); stats->graph_access.expand(record_id); }
         account_graph_range(stats,record_id,role,GraphField::Neighbors,disk_bytes_per_point+4,nnbrs*4,GraphPhase::Seed);
         const unsigned *node_nbrs = (node_buf + 1);
-        if (selective || account) {
+        if (check_neighbors) {
           checked_neighbors.assign(node_nbrs,node_nbrs+nnbrs);
           for (unsigned neighbor:checked_neighbors)
             if (neighbor>=num_points) throw std::runtime_error("neighbor ID outside graph");
@@ -1300,7 +1307,7 @@ namespace diskann {
                 nn);  // Return position in sorted list where nn inserted.
             if (cur_list_size < l_search)
               ++cur_list_size;
-            if (account) logical_event(stats,8,"beam_candidate_insert",node_page(id),id,r);
+            if (logical_details) logical_event(stats,8,"beam_candidate_insert",node_page(id),id,r);
             if (r < nk)
               nk = r;  // nk logs the best position in the retset that was
                        // updated due to neighbors of n.
@@ -1332,10 +1339,11 @@ namespace diskann {
           ++stats->seed_expand_count;
           if (deferred && deferred_pending.erase(id)) {
             ++stats->graph_access.deferred_expanded_count;
-            logical_event(stats, 12, "deferred_candidate_expand", node_page(id), id, node_slot(id));
+            if (!timing_only_ || logical_details)
+              logical_event(stats, 12, "deferred_candidate_expand", node_page(id), id, node_slot(id));
           }
         }
-        if (account) logical_event(stats,4,"seed_expand",node_page(id),id,node_slot(id));
+        if (logical_details) logical_event(stats,4,"seed_expand",node_page(id),id,node_slot(id));
         else search_event(stats, "seed_expand", node_page(id), id);
         const uint64_t record_offset = node_slot(id) * max_node_len;
         const char *node_disk_buf = direct_memory
@@ -1368,11 +1376,13 @@ namespace diskann {
                 Neighbor(id, distance, true, id), nk);
             if (admission == DeferredAdmission::DistanceRejected) {
               if (stats) ++stats->graph_access.deferred_rejected_by_distance;
-              logical_event(stats, 11, "deferred_candidate_reject", page, id, node_slot(id));
+              if (!timing_only_ || logical_details)
+                logical_event(stats, 11, "deferred_candidate_reject", page, id, node_slot(id));
             } else if (admission == DeferredAdmission::Inserted && stats) {
               deferred_pending.insert(id);
               ++stats->graph_access.deferred_inserted_count;
-              logical_event(stats, 10, "deferred_candidate_insert", page, id, node_slot(id));
+              if (!timing_only_ || logical_details)
+                logical_event(stats, 10, "deferred_candidate_insert", page, id, node_slot(id));
             }
           }
         }
@@ -1482,7 +1492,7 @@ namespace diskann {
     if ((selective || account) && full_retset.size()<k_search)
       throw std::runtime_error("search returned fewer than K exact candidates");
     for (_u64 i = 0; i < k_search; i++) {
-      if (account) logical_event(stats,5,"topk",node_page(full_retset[i].id),full_retset[i].id,i);
+      if (logical_details) logical_event(stats,5,"topk",node_page(full_retset[i].id),full_retset[i].id,i);
       indices[i] = full_retset[i].id;
       if (distances != nullptr) {
         distances[i] = full_retset[i].distance;

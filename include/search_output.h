@@ -110,7 +110,7 @@ struct RunMetadata {
   int numa_node = -1, main_first_cpu = -1, helper_first_cpu = -1;
   uint64_t ssd_cache_bytes = 0, ssd_cache_metadata_bytes = 0;
   float sigma = 1, recall = 0;
-  bool graph_access_stats=false;
+  bool graph_access_stats=false, timing_only=false;
   unsigned extra_k=0;
   uint64_t record_bytes=0,nodes_per_page=0,vector_bytes=0;
   std::vector<std::string> helper_affinities;
@@ -118,7 +118,9 @@ struct RunMetadata {
 inline void write_run_metadata(const std::string &stem, const RunMetadata &m, const QueryStats *stats, size_t count) {
   auto out = output_file(stem + "_metadata.json");
   out << std::boolalpha << "{\n"
-      << "  \"schema_version\": " << (m.search_mode == "deferred" ? 3 : m.graph_access_stats ? 2 : 1) << ",\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
+      << "  \"schema_version\": " << (m.timing_only ? 4 : m.search_mode == "deferred" ? 3 : m.graph_access_stats ? 2 : 1);
+  if (m.timing_only) out << ",\n  \"timing_only\": true";
+  out << ",\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
       << ",\n  \"backend\": " << json_string(m.backend) << ",\n  \"search_mode\": " << json_string(m.search_mode)
       << ",\n  \"page_pipeline\": " << m.pipeline << ",\n  \"index_layout\": " << json_string(m.layout)
       << ",\n  \"W\": " << m.width << ",\n  \"H\": " << m.helpers << ",\n  \"T\": " << m.search_threads
@@ -149,7 +151,7 @@ inline void write_run_metadata(const std::string &stem, const RunMetadata &m, co
       << ",\n  \"pq_distance_count_scope\": \"lookup candidates including initial seeds; excludes centroid comparisons\""
       << ",\n  \"exact_distance_count_scope\": \"graph-vector comparator calls; centroid comparisons counted separately\""
       << ",\n  \"helper_cpu_scope\": " << json_string(m.page_mode=="legacy" ? "query-attributed active reader tasks; excludes idle/startup time" : "sum of helper thread CPU clock deltas over query; per-thread values follow helper affinity order; includes mailbox/wakeup work; excludes host vCPU/FTL CPU")
-      << ",\n  \"preparation_policy\": " << json_string(m.backend=="ssd" ? "4KiB block read" : m.page_mode=="legacy" ? (m.search_mode=="page"?"full_valid_span":"seed_record") : m.page_mode=="late-load" ? "none" : "one volatile byte demand load at page start")
+      << ",\n  \"preparation_policy\": " << json_string(m.backend=="ssd" ? "4KiB block read" : m.page_mode=="legacy" ? (m.search_mode=="page"?"full_valid_span":"seed_record") : m.page_mode=="late-load" ? "none" : m.timing_only ? "unique current frontier pages; one volatile byte per page; wait before expansion" : "one volatile byte demand load at page start")
       << ",\n  \"logical_page_request_policy\": " << json_string(m.search_mode == "page" ? "distinct uncached frontier pages" : "one per uncached node; duplicate physical pages retained")
       << ",\n  \"logical_requests_are_nand_reads\": false,\n  \"nand_counters\": null"
       << ",\n  \"ssd_completion_trace\": \"collection time only; submit-to-wait is an upper bound\""

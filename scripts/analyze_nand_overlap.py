@@ -9,18 +9,27 @@ from analyze_iv_a import concurrency
 
 UNKNOWN=(1<<64)-1
 
-def analyze(path,expected_reads=None,expected_read_us=None):
-    starts={};ends={};issued=0
+def analyze(path,expected_reads=None,expected_read_us=None,*,require_full_ppa=False):
+    starts={};ends={};issued=0;issue_pages={}
     with Path(path).open() as stream:
         first=stream.readline()
         if not first.startswith('# '):raise ValueError('Cylon trace metadata header required')
         meta=json.loads(first[2:])
         if meta.get('schema')!='ispass-events-v2' or meta.get('clock_domain')!='host' or meta.get('complete') is not True or meta.get('dropped')!=0 or meta.get('clock_errors')!=0:
             raise ValueError('incomplete, dropped, invalid-clock or unsupported device trace')
+        if require_full_ppa and (meta.get('engine')!='v2' or meta.get('model_clock')!='QEMU_CLOCK_REALTIME'):
+            raise ValueError('unexpected model clock or Cylon engine')
         count=0
         for row in csv.DictReader(stream):
             count+=1;kind=row['event_type']
-            if kind=='nand_issued':issued+=1
+            if require_full_ppa and (row['read_type']!='cxl_demand_read' or row['merged_request']!='0'):
+                raise ValueError('non-demand event or merged fill in demand-only trace')
+            if kind=='nand_issued':
+                issued+=1
+                if require_full_ppa:
+                    issue=(row['request_id'],row['fill_id'])
+                    if issue in issue_pages:raise ValueError('duplicate NAND issue')
+                    issue_pages[issue]=row['page_id']
             if kind not in ['nand_service_start','nand_completed']:continue
             start,end=int(row['model_start_ns']),int(row['model_end_ns'])
             scheduled='1' if kind=='nand_service_start' else '0'
@@ -39,9 +48,21 @@ def analyze(path,expected_reads=None,expected_read_us=None):
             if key in target:raise ValueError('duplicate NAND service marker')
             target[key]=dict(request_id=row['request_id'],fill_id=row['fill_id'],page_id=row['page_id'],
                 channel_id=channel,lun_id=lun,start_ns=start,end_ns=end,read_type=row['read_type'])
+            if require_full_ppa:
+                ppa=int(row['aux'])
+                block,page,plane=ppa&65535,(ppa>>16)&65535,(ppa>>40)&255
+                if (not ppa>>63 or not 0<=channel<8 or not 0<=lun<8
+                        or ((ppa>>56)&127,(ppa>>48)&255)!=(channel,lun)
+                        or plane!=0 or block>=1536 or page>=256):
+                    raise ValueError('NAND marker lacks a valid full PPA')
+                target[key].update(plane_id=plane,block_id=block,physical_page_id=page)
         if count!=meta.get('recorded'):raise ValueError('trace row count mismatch')
     if starts.keys()!=ends.keys() or len(starts)!=issued:raise ValueError('unpaired service markers or issued/read count mismatch')
     if expected_reads is not None and len(starts)!=expected_reads:raise ValueError('trace disagrees with NAND counter')
+    if require_full_ppa:
+        service_pages={(r['request_id'],r['fill_id']):r['page_id'] for r in starts.values()}
+        if len(service_pages)!=len(starts) or issue_pages!=service_pages:
+            raise ValueError('issue and service markers disagree on request, fill or LPN')
     reads=sorted(starts.values(),key=lambda r:(r['start_ns'],r['end_ns'],r['request_id']))
     for key in starts:
         if starts[key]!=ends[key]:raise ValueError('service endpoint metadata mismatch')
@@ -62,7 +83,7 @@ def analyze(path,expected_reads=None,expected_read_us=None):
         completion_scope='paired NAND model endpoints; host completion observer delay is excluded',
         same_lun_serialization_verified=True,nand_guest_compute_overlap=None,
         origin_scope='all model-issued reads in this trace; frontier/main/helper origin not inferred',
-        guest_clock_calibrated=False,trace_metadata=meta),reads
+        guest_clock_calibrated=False,full_ppa_verified=require_full_ppa,trace_metadata=meta),reads
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--trace',type=Path,required=True)

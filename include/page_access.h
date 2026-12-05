@@ -36,6 +36,7 @@ class PageAccessReader final : public AlignedFileReader {
   int submit_reqs(std::vector<AlignedRead> &,IOContext &) override;
   void get_events(IOContext &,int) override;
   bool supports_direct_loads() const override { return true; }
+  bool prepares_unique_frontier_pages() const override { return mode_==PageAccessMode::ParallelLoad; }
   bool needs_sector_scratch() const override { return false; }
   void set_query_stats(IOContext &,diskann::QueryStats *) override;
   const char *memory_address(uint64_t,uint64_t) const override;

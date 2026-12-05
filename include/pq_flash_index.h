@@ -119,6 +119,7 @@ namespace diskann {
     void set_selective_extra_k(unsigned extra_k) {
       set_page_extra_policy(PageExtraPolicy::Immediate, extra_k);
     }
+    void set_timing_only(bool enabled) { timing_only_ = enabled; }
     uint64_t graph_record_bytes() const { return max_node_len; }
     uint64_t graph_nodes_per_page() const { return nnodes_per_sector; }
     uint64_t graph_vector_bytes() const { return disk_bytes_per_point; }
@@ -371,6 +372,7 @@ namespace diskann {
           nnbrs > (max_node_len-disk_bytes_per_point-4)/4)
         throw std::runtime_error("invalid graph record degree");
     }
+    bool timing_only_ = false;
     void account_graph_range(QueryStats *stats, unsigned id, GraphRole role, GraphField field,
                              uint64_t begin, uint64_t bytes, GraphPhase phase) const {
       if (!stats || !stats->graph_access.enabled || !bytes) return;

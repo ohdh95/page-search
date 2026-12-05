@@ -55,7 +55,7 @@ static PageExtraPolicy page_extra_policy(const std::string &mode) {
 struct BackendOptions {
   std::string storage = "cmmh", page_mode = "legacy";
   PageExtraPolicy extra_policy = PageExtraPolicy::None;
-  bool graph_access_stats=false, extra_k_explicit=false, ratio_explicit=false;
+  bool graph_access_stats=false, timing_only=false, extra_k_explicit=false, ratio_explicit=false;
   unsigned extra_k=0;
   uint64_t trace_first = 0, trace_count = UINT64_MAX;
   bool legacy_workers_explicit = false;
@@ -69,7 +69,7 @@ struct BackendOptions {
   bool pipeline_explicit = false, trace = false, partition_layout = false;
   std::string layout = "auto", experiment_pass_plan;
   uint64_t query_limit = 0;
-  std::string session_plan;
+  std::string session_plan, ivh_session_plan;
   bool retain_pq_data = false;
   std::shared_ptr<diskann::CmmhIndexBacking> retained_backing;
   std::string helper_cpu_list;
@@ -212,6 +212,7 @@ int search_disk_index(
       new diskann::PQFlashIndex<T>(reader, use_page_search, metric, use_sq));
 
   _pFlashIndex->set_page_pipeline(backend.page_pipeline != 0);
+  _pFlashIndex->set_timing_only(backend.timing_only);
   _pFlashIndex->set_partition_layout(backend.partition_layout);
   _pFlashIndex->set_identity_page_layout(use_page_search && !backend.partition_layout);
   int res = _pFlashIndex->load(num_threads, index_path_prefix.c_str(), disk_file_path, session_pq);
@@ -471,6 +472,7 @@ int search_disk_index(
     else meta.search_mode = "beam";
     meta.extra_k = backend.extra_policy == PageExtraPolicy::None ? 0 : backend.extra_k;
     meta.graph_access_stats=backend.graph_access_stats;
+    meta.timing_only=backend.timing_only;
     meta.record_bytes=_pFlashIndex->graph_record_bytes();
     meta.nodes_per_page=_pFlashIndex->graph_nodes_per_page();
     meta.vector_bytes=_pFlashIndex->graph_vector_bytes();
@@ -555,6 +557,8 @@ int main(int argc, char** argv) {
                        "Experimental T1 retained index: label mode pipeline L query_count trace sigma per line");
     desc.add_options()("iv_a_session_plan", po::value<std::string>(&backend.session_plan),
                        "Gated session: label page_mode W L query_count trace_first trace_count [algorithm extra_k sigma]");
+    desc.add_options()("iv_h_session_plan", po::value<std::string>(&backend.ivh_session_plan),
+                       "Gated IV-H session: label page_mode W L query_count trace_first trace_count algorithm extra_k sigma accounting");
     desc.add_options()("retain_pq_data", po::bool_switch(&backend.retain_pq_data),
                        "Keep immutable PQ codes and pivots loaded for an IV-A session");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
@@ -598,6 +602,8 @@ int main(int argc, char** argv) {
                        "Selective/deferred: maximum extra nodes considered on each first-visited target page");
     desc.add_options()("graph_access_stats", po::bool_switch(&backend.graph_access_stats),
                        "Record semantic graph ranges and cache-line estimates; use separate diagnostic runs");
+    desc.add_options()("timing_only", po::bool_switch(&backend.timing_only),
+                       "Disable graph accounting for CMM-H Beam or Deferred search");
     desc.add_options()(
         "num_nodes_to_cache",
         po::value<uint32_t>(&num_nodes_to_cache)->default_value(0),
@@ -662,7 +668,22 @@ int main(int argc, char** argv) {
     return -1;
   }
   const bool page_extras = backend.extra_policy != PageExtraPolicy::None;
-  if (page_extras) backend.graph_access_stats = true;
+  const bool ivh_session = !backend.ivh_session_plan.empty();
+  const bool ivh_algorithm = search_mode=="beam" || search_mode=="deferred";
+  if (backend.timing_only &&
+      (!ivh_algorithm || backend.storage!="cmmh" || backend.graph_access_stats ||
+       (backend.page_mode!="late-load" && backend.page_mode!="parallel-load") ||
+       !backend.session_plan.empty() || ivh_session)) {
+    std::cerr << "timing_only requires non-session CMM-H Beam/Deferred late-load or parallel-load and excludes graph accounting\n";
+    return -1;
+  }
+  if (ivh_session && (!backend.session_plan.empty() || backend.graph_access_stats ||
+                      backend.storage!="cmmh" || search_mode!="beam" || backend.page_mode!="late-load")) {
+    std::cerr << "IV-H session requires a CMM-H Beam late-load launcher and per-cell accounting\n";
+    return -1;
+  }
+  if (ivh_session) backend.session_plan = backend.ivh_session_plan;
+  if (page_extras && !backend.timing_only) backend.graph_access_stats = true;
   if ((backend.extra_k_explicit && !page_extras) || (page_extras && backend.ratio_explicit)) {
     std::cerr << "extra_k requires selective or deferred mode, and use_ratio is page-only\n"; return -1;
   }
@@ -681,7 +702,8 @@ int main(int argc, char** argv) {
         if (backend.storage!="cmmh") throw std::invalid_argument("CMM-H page_mode requires cmmh backend");
         backend.helpers=page_mode_helper_count(parse_page_mode(backend.page_mode),W);
       }
-      if (search_mode!="page" && backend.page_mode!="late-load" && backend.page_mode!="ssd-sync")
+      if (search_mode!="page" && backend.page_mode!="late-load" && backend.page_mode!="ssd-sync" &&
+          !(backend.timing_only && backend.page_mode=="parallel-load"))
         throw std::invalid_argument("beam, selective and deferred require late-load or ssd-sync");
       if (backend.graph_access_stats && backend.page_mode!="late-load" && !ssd)
         throw std::invalid_argument("graph accounting excludes explicit preparation touches; use late-load");
@@ -815,7 +837,8 @@ int main(int argc, char** argv) {
           !backend.experiment_pass_plan.empty() || backend.ssd_cache_mib)
         throw std::invalid_argument("IV-A session requires explicit IV-A mode, GO/SAVE, no legacy plan or host cache");
       struct Cell {std::string label,mode;unsigned W,L;uint64_t count,first,trace;
-                   std::string algorithm="page";unsigned extra_k=0;float sigma=1;bool extended=false;};
+                   std::string algorithm="page";unsigned extra_k=0;float sigma=1;
+                   bool extended=false,timing=false;};
       std::vector<Cell> cells;std::set<std::string> names;std::ifstream input(backend.session_plan);
       if (!input) throw std::runtime_error("cannot open IV-A session plan");
       std::string line;
@@ -828,7 +851,16 @@ int main(int argc, char** argv) {
             !c.W || c.W>MAX_N_SECTOR_READS || c.L<K || !c.count || c.first>c.count || c.trace>c.count-c.first)
           throw std::invalid_argument("invalid or duplicate IV-A session cell");
         c.sigma=use_ratio;
-        if (fields>>c.algorithm) {
+        if (ivh_session) {
+          std::string accounting;
+          if (!(fields>>c.algorithm>>c.extra_k>>c.sigma>>accounting) || fields>>extra ||
+              (c.algorithm!="beam" && c.algorithm!="deferred") ||
+              (c.algorithm=="beam" && c.extra_k) || c.sigma!=1.f || search_io_limit!=UINT32_MAX ||
+              (accounting!="graph" && accounting!="timing") ||
+              (c.mode!="late-load" && !(accounting=="timing" && c.mode=="parallel-load")))
+            throw std::invalid_argument("invalid IV-H cell: Beam/Deferred, unit ratio, and supported preparation/accounting policy required");
+          c.timing=accounting=="timing";
+        } else if (fields>>c.algorithm) {
           c.extended=true;
           const bool cell_extras = page_extra_policy(c.algorithm) != PageExtraPolicy::None;
           if (!(fields>>c.extra_k>>c.sigma) || fields>>extra ||
@@ -867,6 +899,10 @@ int main(int argc, char** argv) {
         backend.helpers=backend.helper_cpus.size();
         backend.extra_policy = page_extra_policy(c.algorithm);
         backend.extra_k = c.extra_k;
+        if (ivh_session) {
+          backend.timing_only = c.timing;
+          backend.graph_access_stats = !c.timing;
+        }
         backend.page_pipeline=c.algorithm=="page" && !immediate_page_wait(c.mode)?1:0;
         backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;
         const std::string result=result_path_prefix+"_"+c.label;const std::vector<unsigned> levels{c.L};

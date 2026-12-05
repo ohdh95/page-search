@@ -115,6 +115,7 @@ class AlignedFileReader {
   virtual void get_events(IOContext &ctx, int n_ops) = 0;
 
   virtual bool supports_direct_loads() const { return false; }
+  virtual bool prepares_unique_frontier_pages() const { return false; }
   virtual bool needs_sector_scratch() const { return true; }
   virtual void drain_pending(IOContext &) noexcept {}
   virtual void set_query_stats(IOContext &, diskann::QueryStats *) {}

@@ -526,6 +526,11 @@ def main():
         host = Host(args.runtime, args.output)
         env = host.environment(list(range(5)))
         check_probe(args.output, env)
+        for line in Path('/proc/cpuinfo').read_text().splitlines():
+            key, _, value = line.partition(':')
+            if key.strip() == 'model name':
+                env['host_cpu_model'] = value.strip()
+                break
         save(args.output / 'environment.json', env)
         for kind in selected:
             for cells in stages[kind]:

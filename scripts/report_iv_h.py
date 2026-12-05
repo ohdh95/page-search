@@ -269,6 +269,8 @@ def generate(root, out):
         '- Each independently cold cell drains outstanding NAND work and clears device cache, EPT state and the counter baseline. '
         'The graph mapping and PQ data remain resident across cells in the same layout session.',
         '- Timing disables graph accounting and detailed traces. The 200-query diagnostic sessions collect full device PPA intervals.',
+        '- Counter windows verify zero pending fills, prefetch reads, bypasses, unmapped allocations, and writes. '
+        'The device counters do not expose a separate garbage-collection count in this run.',
         '- Graph Payload and Original Page Search at σ=0.3 come from the nine earlier IV-A H0 cells with accounting enabled.',
         '- Fixed-L comparisons retain the observed recall differences. The H0/H4 comparison includes helper execution and page-cache behavior.',
         'The independent microbenchmark verifies model NAND overlap on the active QEMU binary. Earlier IV-H-only measurements '

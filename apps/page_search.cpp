@@ -603,7 +603,7 @@ int main(int argc, char** argv) {
     desc.add_options()("graph_access_stats", po::bool_switch(&backend.graph_access_stats),
                        "Record semantic graph ranges and cache-line estimates; use separate diagnostic runs");
     desc.add_options()("timing_only", po::bool_switch(&backend.timing_only),
-                       "Disable graph accounting for CMM-H Beam or Deferred search");
+                       "Measure CMM-H Beam/Deferred or Original sigma=1 parallel-load without graph accounting");
     desc.add_options()(
         "num_nodes_to_cache",
         po::value<uint32_t>(&num_nodes_to_cache)->default_value(0),

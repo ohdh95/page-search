@@ -1,0 +1,1176 @@
+{
+  "counts": {
+    "diagnostic": 12,
+    "graph": 3,
+    "smoke": 18,
+    "status": "MEASURED",
+    "timing": 12
+  },
+  "runs": [
+    {
+      "case": "smoke-deferred-k15-h0-r1-graph",
+      "group": "smoke",
+      "layout": "diskann",
+      "proof": {
+        "deferred": {
+          "insertions": 3855,
+          "later_target_expansions": 116,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 0,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 159,
+          "partial_batches": 0,
+          "prep_pages": 0,
+          "selected_batches": 2676,
+          "selected_nodes": 10523,
+          "selected_partial_batches": 91,
+          "selected_unique_pages": 10497,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-deferred-k15-h0-r1-graph"
+    },
+    {
+      "case": "smoke-deferred-k15-h0-r1-graph-dp",
+      "group": "smoke",
+      "layout": "diskann",
+      "proof": {
+        "deferred": {
+          "insertions": 3948,
+          "later_target_expansions": 99,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 0,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 39,
+          "pages_reselected_across_beams": 168,
+          "partial_batches": 0,
+          "prep_pages": 0,
+          "selected_batches": 2668,
+          "selected_nodes": 10493,
+          "selected_partial_batches": 70,
+          "selected_unique_pages": 10493,
+          "skipped_candidates_selected_in_later_beam": 4,
+          "status": "PASS"
+        },
+        "policy": "distinct-page",
+        "queries": 32,
+        "status": "PASS"
+      },
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-deferred-k15-h0-r1-graph-dp"
+    },
+    {
+      "case": "smoke-beam-k0-h4-r1",
+      "group": "smoke",
+      "layout": "diskann",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2667,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 2,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 94,
+          "partial_batches": 75,
+          "prep_pages": 10488,
+          "selected_batches": 2667,
+          "selected_nodes": 10490,
+          "selected_partial_batches": 75,
+          "selected_unique_pages": 10488,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1"
+    },
+    {
+      "case": "smoke-page-k0-h4-r1",
+      "group": "smoke",
+      "layout": "diskann",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": true,
+          "batches": 2639,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 0,
+          "partial_batches": 69,
+          "prep_pages": 10384,
+          "selected_batches": 2639,
+          "selected_nodes": 10384,
+          "selected_partial_batches": 69,
+          "selected_unique_pages": 10384,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h4-r1",
+      "group": "smoke",
+      "layout": "diskann",
+      "proof": {
+        "deferred": {
+          "insertions": 3855,
+          "later_target_expansions": 116,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2676,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 26,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 159,
+          "partial_batches": 91,
+          "prep_pages": 10497,
+          "selected_batches": 2676,
+          "selected_nodes": 10523,
+          "selected_partial_batches": 91,
+          "selected_unique_pages": 10497,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-deferred-k15-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h4-r1-dp",
+      "group": "smoke",
+      "layout": "diskann",
+      "proof": {
+        "deferred": {
+          "insertions": 3948,
+          "later_target_expansions": 99,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2668,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 39,
+          "pages_reselected_across_beams": 168,
+          "partial_batches": 70,
+          "prep_pages": 10493,
+          "selected_batches": 2668,
+          "selected_nodes": 10493,
+          "selected_partial_batches": 70,
+          "selected_unique_pages": 10493,
+          "skipped_candidates_selected_in_later_beam": 4,
+          "status": "PASS"
+        },
+        "new_policy_h0_h4_canonical_trace_identical": true,
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "policy": "distinct-page",
+        "queries": 32,
+        "status": "PASS"
+      },
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "graph-deferred-k15-h0-r1-graph-dp",
+      "group": "graph",
+      "layout": "diskann",
+      "proof": {
+        "h0_graph_matches_smoke_prefix": true,
+        "policy": "distinct-page",
+        "queries": 10000,
+        "status": "PASS"
+      },
+      "raw_path": "runs/diskann/attempt-01/graph/graph-deferred-k15-h0-r1-graph-dp"
+    },
+    {
+      "case": "timing-deferred-k15-h4-r1",
+      "group": "timing",
+      "layout": "diskann",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/timing/timing-deferred-k15-h4-r1"
+    },
+    {
+      "case": "timing-deferred-k15-h4-r1-dp",
+      "group": "timing",
+      "layout": "diskann",
+      "proof": {
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "policy": "distinct-page",
+        "queries": 10000,
+        "status": "PASS"
+      },
+      "raw_path": "runs/diskann/attempt-01/timing/timing-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "timing-beam-k0-h4-r1",
+      "group": "timing",
+      "layout": "diskann",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/timing/timing-beam-k0-h4-r1"
+    },
+    {
+      "case": "timing-page-k0-h4-r1",
+      "group": "timing",
+      "layout": "diskann",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/timing/timing-page-k0-h4-r1"
+    },
+    {
+      "case": "diagnostic-deferred-k15-h4-r1",
+      "group": "diagnostic",
+      "layout": "diskann",
+      "proof": {
+        "deferred": {
+          "insertions": 22937,
+          "later_target_expansions": 708,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16718,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 216,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 808,
+          "partial_batches": 588,
+          "prep_pages": 65496,
+          "selected_batches": 16718,
+          "selected_nodes": 65712,
+          "selected_partial_batches": 588,
+          "selected_unique_pages": 65496,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1"
+    },
+    {
+      "case": "diagnostic-deferred-k15-h4-r1-dp",
+      "group": "diagnostic",
+      "layout": "diskann",
+      "proof": {
+        "deferred": {
+          "insertions": 24819,
+          "later_target_expansions": 530,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16681,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 345,
+          "pages_reselected_across_beams": 838,
+          "partial_batches": 447,
+          "prep_pages": 65587,
+          "selected_batches": 16681,
+          "selected_nodes": 65587,
+          "selected_partial_batches": 447,
+          "selected_unique_pages": 65587,
+          "skipped_candidates_selected_in_later_beam": 9,
+          "status": "PASS"
+        },
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "new_timing_prefix_identical": true,
+        "policy": "distinct-page",
+        "queries": 200,
+        "status": "PASS"
+      },
+      "raw_path": "runs/diskann/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "diagnostic-beam-k0-h4-r1",
+      "group": "diagnostic",
+      "layout": "diskann",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16672,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 18,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 410,
+          "partial_batches": 476,
+          "prep_pages": 65513,
+          "selected_batches": 16672,
+          "selected_nodes": 65531,
+          "selected_partial_batches": 476,
+          "selected_unique_pages": 65513,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1"
+    },
+    {
+      "case": "diagnostic-page-k0-h4-r1",
+      "group": "diagnostic",
+      "layout": "diskann",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": true,
+          "batches": 16555,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 0,
+          "partial_batches": 447,
+          "prep_pages": 65099,
+          "selected_batches": 16555,
+          "selected_nodes": 65099,
+          "selected_partial_batches": 447,
+          "selected_unique_pages": 65099,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/diskann/attempt-01/diagnostic/diagnostic-page-k0-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h0-r1-graph",
+      "group": "smoke",
+      "layout": "starling",
+      "proof": {
+        "deferred": {
+          "insertions": 9241,
+          "later_target_expansions": 837,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 0,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 2553,
+          "partial_batches": 0,
+          "prep_pages": 0,
+          "selected_batches": 2656,
+          "selected_nodes": 10449,
+          "selected_partial_batches": 212,
+          "selected_unique_pages": 10264,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h0-r1-graph"
+    },
+    {
+      "case": "smoke-deferred-k15-h0-r1-graph-dp",
+      "group": "smoke",
+      "layout": "starling",
+      "proof": {
+        "deferred": {
+          "insertions": 9932,
+          "later_target_expansions": 807,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 0,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 417,
+          "pages_reselected_across_beams": 2672,
+          "partial_batches": 0,
+          "prep_pages": 0,
+          "selected_batches": 2653,
+          "selected_nodes": 10432,
+          "selected_partial_batches": 71,
+          "selected_unique_pages": 10432,
+          "skipped_candidates_selected_in_later_beam": 141,
+          "status": "PASS"
+        },
+        "policy": "distinct-page",
+        "queries": 32,
+        "status": "PASS"
+      },
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h0-r1-graph-dp"
+    },
+    {
+      "case": "smoke-beam-k0-h4-r1",
+      "group": "smoke",
+      "layout": "starling",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2667,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 79,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 2444,
+          "partial_batches": 149,
+          "prep_pages": 10411,
+          "selected_batches": 2667,
+          "selected_nodes": 10490,
+          "selected_partial_batches": 149,
+          "selected_unique_pages": 10411,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1"
+    },
+    {
+      "case": "smoke-page-k0-h4-r1",
+      "group": "smoke",
+      "layout": "starling",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": true,
+          "batches": 2047,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 0,
+          "partial_batches": 77,
+          "prep_pages": 7994,
+          "selected_batches": 2047,
+          "selected_nodes": 7994,
+          "selected_partial_batches": 77,
+          "selected_unique_pages": 7994,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h4-r1",
+      "group": "smoke",
+      "layout": "starling",
+      "proof": {
+        "deferred": {
+          "insertions": 9241,
+          "later_target_expansions": 837,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2656,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 185,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 2553,
+          "partial_batches": 212,
+          "prep_pages": 10264,
+          "selected_batches": 2656,
+          "selected_nodes": 10449,
+          "selected_partial_batches": 212,
+          "selected_unique_pages": 10264,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h4-r1-dp",
+      "group": "smoke",
+      "layout": "starling",
+      "proof": {
+        "deferred": {
+          "insertions": 9932,
+          "later_target_expansions": 807,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2653,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 417,
+          "pages_reselected_across_beams": 2672,
+          "partial_batches": 71,
+          "prep_pages": 10432,
+          "selected_batches": 2653,
+          "selected_nodes": 10432,
+          "selected_partial_batches": 71,
+          "selected_unique_pages": 10432,
+          "skipped_candidates_selected_in_later_beam": 141,
+          "status": "PASS"
+        },
+        "new_policy_h0_h4_canonical_trace_identical": true,
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "policy": "distinct-page",
+        "queries": 32,
+        "status": "PASS"
+      },
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "graph-deferred-k15-h0-r1-graph-dp",
+      "group": "graph",
+      "layout": "starling",
+      "proof": {
+        "h0_graph_matches_smoke_prefix": true,
+        "policy": "distinct-page",
+        "queries": 10000,
+        "status": "PASS"
+      },
+      "raw_path": "runs/starling/attempt-01/graph/graph-deferred-k15-h0-r1-graph-dp"
+    },
+    {
+      "case": "timing-deferred-k15-h4-r1-dp",
+      "group": "timing",
+      "layout": "starling",
+      "proof": {
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "policy": "distinct-page",
+        "queries": 10000,
+        "status": "PASS"
+      },
+      "raw_path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "timing-page-k0-h4-r1",
+      "group": "timing",
+      "layout": "starling",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1"
+    },
+    {
+      "case": "timing-deferred-k15-h4-r1",
+      "group": "timing",
+      "layout": "starling",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1"
+    },
+    {
+      "case": "timing-beam-k0-h4-r1",
+      "group": "timing",
+      "layout": "starling",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1"
+    },
+    {
+      "case": "diagnostic-deferred-k15-h4-r1-dp",
+      "group": "diagnostic",
+      "layout": "starling",
+      "proof": {
+        "deferred": {
+          "insertions": 62292,
+          "later_target_expansions": 4773,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16568,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 2182,
+          "pages_reselected_across_beams": 16048,
+          "partial_batches": 456,
+          "prep_pages": 65119,
+          "selected_batches": 16568,
+          "selected_nodes": 65119,
+          "selected_partial_batches": 456,
+          "selected_unique_pages": 65119,
+          "skipped_candidates_selected_in_later_beam": 654,
+          "status": "PASS"
+        },
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "new_timing_prefix_identical": true,
+        "policy": "distinct-page",
+        "queries": 200,
+        "status": "PASS"
+      },
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "diagnostic-page-k0-h4-r1",
+      "group": "diagnostic",
+      "layout": "starling",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": true,
+          "batches": 12966,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 0,
+          "partial_batches": 459,
+          "prep_pages": 50674,
+          "selected_batches": 12966,
+          "selected_nodes": 50674,
+          "selected_partial_batches": 459,
+          "selected_unique_pages": 50674,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1"
+    },
+    {
+      "case": "diagnostic-deferred-k15-h4-r1",
+      "group": "diagnostic",
+      "layout": "starling",
+      "proof": {
+        "deferred": {
+          "insertions": 57898,
+          "later_target_expansions": 5028,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16582,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 1018,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 15396,
+          "partial_batches": 1228,
+          "prep_pages": 64177,
+          "selected_batches": 16582,
+          "selected_nodes": 65195,
+          "selected_partial_batches": 1228,
+          "selected_unique_pages": 64177,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1"
+    },
+    {
+      "case": "diagnostic-beam-k0-h4-r1",
+      "group": "diagnostic",
+      "layout": "starling",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16672,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 419,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 14717,
+          "partial_batches": 863,
+          "prep_pages": 65112,
+          "selected_batches": 16672,
+          "selected_nodes": 65531,
+          "selected_partial_batches": 863,
+          "selected_unique_pages": 65112,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h0-r1-graph",
+      "group": "smoke",
+      "layout": "margo",
+      "proof": {
+        "deferred": {
+          "insertions": 7369,
+          "later_target_expansions": 731,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 0,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 2542,
+          "partial_batches": 0,
+          "prep_pages": 0,
+          "selected_batches": 2657,
+          "selected_nodes": 10443,
+          "selected_partial_batches": 207,
+          "selected_unique_pages": 10274,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h0-r1-graph"
+    },
+    {
+      "case": "smoke-deferred-k15-h0-r1-graph-dp",
+      "group": "smoke",
+      "layout": "margo",
+      "proof": {
+        "deferred": {
+          "insertions": 7937,
+          "later_target_expansions": 700,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 0,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 324,
+          "pages_reselected_across_beams": 2652,
+          "partial_batches": 0,
+          "prep_pages": 0,
+          "selected_batches": 2668,
+          "selected_nodes": 10482,
+          "selected_partial_batches": 77,
+          "selected_unique_pages": 10482,
+          "skipped_candidates_selected_in_later_beam": 96,
+          "status": "PASS"
+        },
+        "policy": "distinct-page",
+        "queries": 32,
+        "status": "PASS"
+      },
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h0-r1-graph-dp"
+    },
+    {
+      "case": "smoke-beam-k0-h4-r1",
+      "group": "smoke",
+      "layout": "margo",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2667,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 102,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 2471,
+          "partial_batches": 166,
+          "prep_pages": 10388,
+          "selected_batches": 2667,
+          "selected_nodes": 10490,
+          "selected_partial_batches": 166,
+          "selected_unique_pages": 10388,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1"
+    },
+    {
+      "case": "smoke-page-k0-h4-r1",
+      "group": "smoke",
+      "layout": "margo",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": true,
+          "batches": 2070,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 0,
+          "partial_batches": 75,
+          "prep_pages": 8081,
+          "selected_batches": 2070,
+          "selected_nodes": 8081,
+          "selected_partial_batches": 75,
+          "selected_unique_pages": 8081,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h4-r1",
+      "group": "smoke",
+      "layout": "margo",
+      "proof": {
+        "deferred": {
+          "insertions": 7369,
+          "later_target_expansions": 731,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2657,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 169,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 2542,
+          "partial_batches": 207,
+          "prep_pages": 10274,
+          "selected_batches": 2657,
+          "selected_nodes": 10443,
+          "selected_partial_batches": 207,
+          "selected_unique_pages": 10274,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "policy": "node",
+        "queries": 32,
+        "status": "PASS",
+        "unchanged_policy_canonical_trace_identical": true,
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1"
+    },
+    {
+      "case": "smoke-deferred-k15-h4-r1-dp",
+      "group": "smoke",
+      "layout": "margo",
+      "proof": {
+        "deferred": {
+          "insertions": 7937,
+          "later_target_expansions": 700,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 2668,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 324,
+          "pages_reselected_across_beams": 2652,
+          "partial_batches": 77,
+          "prep_pages": 10482,
+          "selected_batches": 2668,
+          "selected_nodes": 10482,
+          "selected_partial_batches": 77,
+          "selected_unique_pages": 10482,
+          "skipped_candidates_selected_in_later_beam": 96,
+          "status": "PASS"
+        },
+        "new_policy_h0_h4_canonical_trace_identical": true,
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "policy": "distinct-page",
+        "queries": 32,
+        "status": "PASS"
+      },
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "graph-deferred-k15-h0-r1-graph-dp",
+      "group": "graph",
+      "layout": "margo",
+      "proof": {
+        "h0_graph_matches_smoke_prefix": true,
+        "policy": "distinct-page",
+        "queries": 10000,
+        "status": "PASS"
+      },
+      "raw_path": "runs/margo/attempt-01/graph/graph-deferred-k15-h0-r1-graph-dp"
+    },
+    {
+      "case": "timing-beam-k0-h4-r1",
+      "group": "timing",
+      "layout": "margo",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1"
+    },
+    {
+      "case": "timing-deferred-k15-h4-r1",
+      "group": "timing",
+      "layout": "margo",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1"
+    },
+    {
+      "case": "timing-page-k0-h4-r1",
+      "group": "timing",
+      "layout": "margo",
+      "proof": {
+        "policy": "node",
+        "queries": 10000,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1"
+    },
+    {
+      "case": "timing-deferred-k15-h4-r1-dp",
+      "group": "timing",
+      "layout": "margo",
+      "proof": {
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "policy": "distinct-page",
+        "queries": 10000,
+        "status": "PASS"
+      },
+      "raw_path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1-dp"
+    },
+    {
+      "case": "diagnostic-beam-k0-h4-r1",
+      "group": "diagnostic",
+      "layout": "margo",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16672,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 608,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 15125,
+          "partial_batches": 1024,
+          "prep_pages": 64923,
+          "selected_batches": 16672,
+          "selected_nodes": 65531,
+          "selected_partial_batches": 1024,
+          "selected_unique_pages": 64923,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1"
+    },
+    {
+      "case": "diagnostic-deferred-k15-h4-r1",
+      "group": "diagnostic",
+      "layout": "margo",
+      "proof": {
+        "deferred": {
+          "insertions": 46077,
+          "later_target_expansions": 4668,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16587,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 1130,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 15462,
+          "partial_batches": 1339,
+          "prep_pages": 64135,
+          "selected_batches": 16587,
+          "selected_nodes": 65265,
+          "selected_partial_batches": 1339,
+          "selected_unique_pages": 64135,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1"
+    },
+    {
+      "case": "diagnostic-page-k0-h4-r1",
+      "group": "diagnostic",
+      "layout": "margo",
+      "proof": {
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": true,
+          "batches": 12979,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 0,
+          "pages_reselected_across_beams": 0,
+          "partial_batches": 450,
+          "prep_pages": 50745,
+          "selected_batches": 12979,
+          "selected_nodes": 50745,
+          "selected_partial_batches": 450,
+          "selected_unique_pages": 50745,
+          "skipped_candidates_selected_in_later_beam": 0,
+          "status": "PASS"
+        },
+        "new_timing_prefix_identical": true,
+        "policy": "node",
+        "queries": 200,
+        "status": "PASS",
+        "unchanged_policy_matches_archived_topk_and_search_work": true
+      },
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1"
+    },
+    {
+      "case": "diagnostic-deferred-k15-h4-r1-dp",
+      "group": "diagnostic",
+      "layout": "margo",
+      "proof": {
+        "deferred": {
+          "insertions": 49490,
+          "later_target_expansions": 4424,
+          "max_attempts_per_page": 15
+        },
+        "guest_frontier": {
+          "barrier_before_expansion": true,
+          "barrier_before_previous_page": false,
+          "batches": 16608,
+          "clock_scope": "guest steady clock",
+          "coalesced_targets": 0,
+          "duplicate_candidates_skipped": 1943,
+          "pages_reselected_across_beams": 16136,
+          "partial_batches": 448,
+          "prep_pages": 65293,
+          "selected_batches": 16608,
+          "selected_nodes": 65293,
+          "selected_partial_batches": 448,
+          "selected_unique_pages": 65293,
+          "skipped_candidates_selected_in_later_beam": 593,
+          "status": "PASS"
+        },
+        "new_policy_h0_h4_topk_and_search_work_identical": true,
+        "new_timing_prefix_identical": true,
+        "policy": "distinct-page",
+        "queries": 200,
+        "status": "PASS"
+      },
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1-dp"
+    }
+  ],
+  "status": "PASS"
+}

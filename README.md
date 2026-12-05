@@ -301,3 +301,6 @@ Starling·MARGO의 신규 4조건과 기존 CMM-H 11조건을 합쳐 NAND 읽기
 
 [H4 검색 방식 비교](artifacts/iv-h-h4-page-search-comparison-2026-12-05/README.md)에는 DiskANN·Starling·MARGO의
 Beam, Original σ=1, Deferred k=15 본 측정 9조건과 첫 200쿼리 NAND 서비스 진단이 있습니다.
+
+[Selective-DP 비교](artifacts/iv-h-selective-distinct-page-2026-12-05/README.md)에는 세 레이아웃의
+H4 본 측정 12조건, H0 Graph Payload 계측 및 NAND 준비 배치 진단이 있습니다.

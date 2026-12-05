@@ -1,0 +1,13 @@
+graph_payload_kib_per_query,origin,source_commit,source_path,layout,search,H,W,L,K,queries,extra_k,frontier_policy
+81.806225,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,diskann,beam,0,4,300,10,10000,0,node
+1297.6908,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,diskann,original-s1,0,4,300,10,10000,0,node
+81.93945,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,diskann,deferred-k15-node,0,4,300,10,10000,15,node
+81.8449,new-h0,9787be6,runs/diskann/attempt-01/graph/graph-deferred-k15-h0-r1-graph-dp,diskann,deferred-k15-dp,0,4,300,10,10000,15,distinct-page
+81.806225,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,starling,beam,0,4,300,10,10000,0,node
+1011.4528,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,starling,original-s1,0,4,300,10,10000,0,node
+81.48175,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,starling,deferred-k15-node,0,4,300,10,10000,15,node
+81.451725,new-h0,9787be6,runs/starling/attempt-01/graph/graph-deferred-k15-h0-r1-graph-dp,starling,deferred-k15-dp,0,4,300,10,10000,15,distinct-page
+81.806225,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,margo,beam,0,4,300,10,10000,0,node
+1017.1104,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,margo,original-s1,0,4,300,10,10000,0,node
+81.532925,archive-h0,dc9e23e99eea4b9ea56669bbd5767ba2016e42d5,artifacts/iv-h-h4-page-search-comparison-2026-12-05/graph-payload-reference.csv,margo,deferred-k15-node,0,4,300,10,10000,15,node
+81.581825,new-h0,9787be6,runs/margo/attempt-01/graph/graph-deferred-k15-h0-r1-graph-dp,margo,deferred-k15-dp,0,4,300,10,10000,15,distinct-page

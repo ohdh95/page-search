@@ -1,0 +1,136 @@
+{
+  "historical_runs": 11,
+  "new_full_runs": 4,
+  "runs": [
+    {
+      "case_id": "original-s1",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "smoke",
+      "layout": "starling",
+      "per_query_search_work_identical": true,
+      "queries": 32,
+      "reference_checksums": {
+        "dists_float.bin": "e566190f1fb608e740182f6069d07fab805a85f8c7acd9f72ad1b74985948dc8",
+        "idx_uint32.bin": "68b4fa051c299b6e7c36414bd3489858879a1b925ca21496629d8da30416ecff"
+      },
+      "reference_path": "performance/starling/W4/original-s1/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 32
+    },
+    {
+      "case_id": "deferred-k15",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "smoke",
+      "layout": "starling",
+      "per_query_search_work_identical": true,
+      "queries": 32,
+      "reference_checksums": {
+        "dists_float.bin": "fb82fd38fac47a713742f8185ae82bbcefa8ed0b262eba071f706617e070b793",
+        "idx_uint32.bin": "39bb586f08e0d9783144741b0150bf0407b9b9cc6f56be37d84b863d6a7d4a18"
+      },
+      "reference_path": "performance/starling/W4/deferred-k15/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 32
+    },
+    {
+      "case_id": "original-s1",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "performance",
+      "layout": "starling",
+      "per_query_search_work_identical": true,
+      "queries": 10000,
+      "reference_checksums": {
+        "dists_float.bin": "e566190f1fb608e740182f6069d07fab805a85f8c7acd9f72ad1b74985948dc8",
+        "idx_uint32.bin": "68b4fa051c299b6e7c36414bd3489858879a1b925ca21496629d8da30416ecff"
+      },
+      "reference_path": "performance/starling/W4/original-s1/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 0
+    },
+    {
+      "case_id": "deferred-k15",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "performance",
+      "layout": "starling",
+      "per_query_search_work_identical": true,
+      "queries": 10000,
+      "reference_checksums": {
+        "dists_float.bin": "fb82fd38fac47a713742f8185ae82bbcefa8ed0b262eba071f706617e070b793",
+        "idx_uint32.bin": "39bb586f08e0d9783144741b0150bf0407b9b9cc6f56be37d84b863d6a7d4a18"
+      },
+      "reference_path": "performance/starling/W4/deferred-k15/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 0
+    },
+    {
+      "case_id": "deferred-k15",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "smoke",
+      "layout": "margo",
+      "per_query_search_work_identical": true,
+      "queries": 32,
+      "reference_checksums": {
+        "dists_float.bin": "c827a9c97713548cac82dc71c62b2e97f5701d55b0348a14e16efed44c765360",
+        "idx_uint32.bin": "d8b9afdf49a7ff1210554c6222f35f9b24bb6c0c77ec6305a113ac606e2b905c"
+      },
+      "reference_path": "performance/margo/W4/deferred-k15/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 32
+    },
+    {
+      "case_id": "original-s1",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "smoke",
+      "layout": "margo",
+      "per_query_search_work_identical": true,
+      "queries": 32,
+      "reference_checksums": {
+        "dists_float.bin": "56846d408ba2225329507100101a77143cfb94444adfc64ebe038e255aa8c97f",
+        "idx_uint32.bin": "55f07da26062b1c328b2eee979f4d71058f4f996d1ac72d775d99bc7863fe13c"
+      },
+      "reference_path": "performance/margo/W4/original-s1/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 32
+    },
+    {
+      "case_id": "deferred-k15",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "performance",
+      "layout": "margo",
+      "per_query_search_work_identical": true,
+      "queries": 10000,
+      "reference_checksums": {
+        "dists_float.bin": "c827a9c97713548cac82dc71c62b2e97f5701d55b0348a14e16efed44c765360",
+        "idx_uint32.bin": "d8b9afdf49a7ff1210554c6222f35f9b24bb6c0c77ec6305a113ac606e2b905c"
+      },
+      "reference_path": "performance/margo/W4/deferred-k15/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 0
+    },
+    {
+      "case_id": "original-s1",
+      "graph_accounting_identical": true,
+      "ids_and_distances_byte_identical": true,
+      "kind": "performance",
+      "layout": "margo",
+      "per_query_search_work_identical": true,
+      "queries": 10000,
+      "reference_checksums": {
+        "dists_float.bin": "56846d408ba2225329507100101a77143cfb94444adfc64ebe038e255aa8c97f",
+        "idx_uint32.bin": "55f07da26062b1c328b2eee979f4d71058f4f996d1ac72d775d99bc7863fe13c"
+      },
+      "reference_path": "performance/margo/W4/original-s1/attempt-01",
+      "status": "PASS",
+      "traced_graph_queries": 0
+    }
+  ],
+  "smoke_runs": 4,
+  "status": "PASS"
+}

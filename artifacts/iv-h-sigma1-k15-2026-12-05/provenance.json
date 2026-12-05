@@ -1,0 +1,307 @@
+{
+  "controller_commit": "2c23393df329e551957ecd3f5ea0253e018e4268",
+  "controller_sha256": "de83f9811909cdcef9d01432e75942da7c2d071c7229003f9bc12e24da096884",
+  "cylon_binary_sha256": "833a9779824369e5fb8da4f18c317e2ea9295d25098c24eef76409b080b63163",
+  "environment": {
+    "device": {
+      "bdev_offset": 687194767360,
+      "blk_er_lat": 2000000,
+      "blks_per_pl": 1536,
+      "buffer_way": 4,
+      "bufsz_mb": 4915,
+      "cxl-stats-map-digest": false,
+      "cxl_skip_ftl": 0,
+      "devsz_mb": 98304,
+      "femu_mode": 6,
+      "hpa_base": 687194767360,
+      "luns_per_ch": 8,
+      "multipoller_enabled": 1,
+      "nchs": 8,
+      "pg_rd_lat": 40000,
+      "pg_wr_lat": 200000,
+      "pgs_per_blk": 256,
+      "pls_per_lun": 1,
+      "prefetch_degree": 0,
+      "replacement": 2,
+      "secs_per_pg": 8,
+      "secsz": 512
+    },
+    "guest_kernel": "6.12.7-iva",
+    "guest_to_host_cpu": {
+      "0": 10
+    },
+    "host_kernel": "6.4.6-cylon-dualslot-fix",
+    "memory": {
+      "base-memory": 103079215104,
+      "plugged-memory": 0
+    }
+  },
+  "first_pass_input_reference": "artifacts/iv-h-combined-2026-12-05/first-pass/provenance.json",
+  "historical_device_configuration": {
+    "cache_mib": 4915,
+    "cache_policy": "FIFO",
+    "cache_ways": 16,
+    "channels": 8,
+    "device_mib": 98304,
+    "engine": "v2",
+    "luns_per_channel": 8,
+    "nand_read_us": 40,
+    "next_n": 0,
+    "page_bytes": 4096
+  },
+  "historical_input_reference": "artifacts/iv-a-deferred-2026-12-04/ssd/provenance.json",
+  "historical_metrics_scope": "graph-accounted CMM-H",
+  "host_cpu": "Intel(R) Xeon(R) Gold 6426Y",
+  "input_hashes": {
+    "bigann360m-gt.bin": {
+      "bytes": 8000008,
+      "sha256": "c4edb213365eb82752493f794a3d62c1e8fd6fe490d11069f8ade064324f70de"
+    },
+    "diskann/bigann360m_disk.index": {
+      "bytes": 92160004096,
+      "sha256": "43bd8a4caebc343ab760eb0b3f26ad0b19a54f8a8c542f2e4dfee032ace8f56f"
+    },
+    "diskann/bigann360m_pq_compressed.bin": {
+      "bytes": 11520000008,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "diskann/bigann360m_pq_pivots.bin": {
+      "bytes": 136356,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    },
+    "margo/bigann360m_disk.index": {
+      "bytes": 92160004096,
+      "sha256": "ee51b3e52348c892bfc449152f41175ec44fd9a5005aa3f17d6ce4f0c44d97b0"
+    },
+    "margo/bigann360m_partition.bin": {
+      "bytes": 2970000024,
+      "sha256": "74df4d4953e875faae168485022b64281ad26db9d89da0945386b7139b9bf514"
+    },
+    "margo/bigann360m_pq_compressed.bin": {
+      "bytes": 11520000008,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "margo/bigann360m_pq_pivots.bin": {
+      "bytes": 136356,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    },
+    "query.public.10K.u8bin": {
+      "bytes": 1280008,
+      "sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552"
+    },
+    "starling/bigann360m_disk.index": {
+      "bytes": 92160004096,
+      "sha256": "12953bb58552ff85f645f09d4a6396d42763dc72b1f87e39445624fcd52f5e42"
+    },
+    "starling/bigann360m_partition.bin": {
+      "bytes": 2970000024,
+      "sha256": "3fe25b2985f4c245a61c2398b5a1121e52559bc9ec065e4b4ad252054bddb0a3"
+    },
+    "starling/bigann360m_pq_compressed.bin": {
+      "bytes": 11520000008,
+      "sha256": "8b54f21b9a053d44a817cfe5eb3eb318418484c7f4040191e40dbfea612d249f"
+    },
+    "starling/bigann360m_pq_pivots.bin": {
+      "bytes": 136356,
+      "sha256": "155a2dd8fa03e8a9e51ccca6b78e8d8a58b903573a98d037346832a43cd1075e"
+    }
+  },
+  "order": [
+    [
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "page",
+        "case_id": "original-s1",
+        "cell_id": "smoke-page-k0-h0-r1-graph",
+        "detailed": true,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 0,
+        "kind": "smoke",
+        "layout": "starling",
+        "page_mode": "late-load",
+        "queries": 32,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 32
+      },
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "deferred",
+        "case_id": "deferred-k15",
+        "cell_id": "smoke-deferred-k15-h0-r1-graph",
+        "detailed": true,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 15,
+        "kind": "smoke",
+        "layout": "starling",
+        "page_mode": "late-load",
+        "queries": 32,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 32
+      },
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "page",
+        "case_id": "original-s1",
+        "cell_id": "performance-page-k0-h0-r1-graph",
+        "detailed": false,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 0,
+        "kind": "performance",
+        "layout": "starling",
+        "page_mode": "late-load",
+        "queries": 10000,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 0
+      },
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "deferred",
+        "case_id": "deferred-k15",
+        "cell_id": "performance-deferred-k15-h0-r1-graph",
+        "detailed": false,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 15,
+        "kind": "performance",
+        "layout": "starling",
+        "page_mode": "late-load",
+        "queries": 10000,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 0
+      }
+    ],
+    [
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "deferred",
+        "case_id": "deferred-k15",
+        "cell_id": "smoke-deferred-k15-h0-r1-graph",
+        "detailed": true,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 15,
+        "kind": "smoke",
+        "layout": "margo",
+        "page_mode": "late-load",
+        "queries": 32,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 32
+      },
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "page",
+        "case_id": "original-s1",
+        "cell_id": "smoke-page-k0-h0-r1-graph",
+        "detailed": true,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 0,
+        "kind": "smoke",
+        "layout": "margo",
+        "page_mode": "late-load",
+        "queries": 32,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 32
+      },
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "deferred",
+        "case_id": "deferred-k15",
+        "cell_id": "performance-deferred-k15-h0-r1-graph",
+        "detailed": false,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 15,
+        "kind": "performance",
+        "layout": "margo",
+        "page_mode": "late-load",
+        "queries": 10000,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 0
+      },
+      {
+        "H": 0,
+        "K": 10,
+        "L": 300,
+        "T": 1,
+        "W": 4,
+        "algorithm": "page",
+        "case_id": "original-s1",
+        "cell_id": "performance-page-k0-h0-r1-graph",
+        "detailed": false,
+        "device_trace": false,
+        "graph": true,
+        "graph_access_stats": true,
+        "helpers": 0,
+        "k": 0,
+        "kind": "performance",
+        "layout": "margo",
+        "page_mode": "late-load",
+        "queries": 10000,
+        "repeat": 1,
+        "timing_only": false,
+        "trace_count": 0
+      }
+    ]
+  ],
+  "page_search_binary_revision": "e0a3d3e",
+  "page_search_binary_sha256": "c3fda37dfd1cace7c7a3193b1b1e96bf30fd6de9aa8b87a9fe8e8ff18eb2dcaa",
+  "repository_main_at_start": "af19743ee8f664e55ed3a31a3fa07e0e638a3bc2",
+  "source_csv_sha256": {
+    "artifacts/iv-a-cmmh-diskann-deferred-k8-k15-2026-12-04/iv-a-diskann-w4-l300-combined.csv": "55bdf44592108e0f1330c8513d215f2f6a7087ab7679c9deee604b43c6b66dea",
+    "artifacts/iv-a-deferred-2026-12-04/cmmh/results.csv": "d9afe8f2f3e38529477495529721bcf5b7b9f741099fc53cbe6c5fb263a9768c",
+    "artifacts/iv-a-deferred-2026-12-04/ssd/results.csv": "78004367c6b448605126bb691c83e3a6ef7244ce508a0aae59b6ec3cddeb20f4"
+  }
+}

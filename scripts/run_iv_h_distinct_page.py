@@ -20,7 +20,6 @@ METHODS = {
     'deferred-k15-node': ('deferred', 15, 'node'), 'deferred-k15-dp': ('deferred', 15, 'distinct-page'),
 }
 NODE, DP = 'deferred-k15-node', 'deferred-k15-dp'
-PRACTICAL_MARGIN_PERCENT = 2.0
 FRONTIER_WORK = ('round_count_all', 'frontier_candidates_scanned', 'frontier_duplicates_skipped',
                  'frontier_cursor_checks', 'deferred_attempted', 'deferred_inserted_count', 'deferred_expanded_count')
 
@@ -44,12 +43,6 @@ def first_pass(layout):
             + [cell_for(layout, 'smoke', m) for m in METHODS]
             + [cell_for(layout, 'graph', DP, h=0)]
             + [cell_for(layout, kind, m) for kind in ('timing', 'diagnostic') for m in order])
-
-
-def extra_passes(layout):
-    first_methods = [condition(c) for c in first_pass(layout) if c.kind == 'timing' and condition(c) in (NODE, DP)]
-    return [cell_for(layout, 'timing', m, repeat=repeat) for repeat, order in
-            ((2, reversed(first_methods)), (3, first_methods)) for m in order]
 
 
 def locate(root, cell):
@@ -193,28 +186,12 @@ def main():
                           qemu_sha256=env['qemu_sha256'], controller_sha256=sha(Path(__file__)),
                           prior_h4_reference=OLD_ARTIFACT, environment=settings, inputs=checked,
                           first_pass_plan={layout: [c.describe() for c in first_pass(layout)] for layout in LAYOUTS},
-                          practical_margin_percent=PRACTICAL_MARGIN_PERCENT)
+                          timing_repeats_per_condition=1)
         save(previous, provenance)
         for layout in LAYOUTS:
             save(status, {'status': 'RUNNING', 'stage': 'first-pass', 'layout': layout})
             run_group(args, host, Stream, refs, layout, first_pass(layout))
-        selected = {}
-        for layout in LAYOUTS:
-            units = [locate(args.output, cell_for(layout, 'timing', method)) for method in (NODE, DP)]
-            a, b = (read(unit / 'summary.json')['latency_mean_ms'] for unit in units)
-            delta = (1-b/a)*100
-            if abs(delta) < PRACTICAL_MARGIN_PERCENT:
-                selected[layout] = delta
-        provenance['repeat_decisions'] = {
-            'first_run_abs_latency_change_below_percent': PRACTICAL_MARGIN_PERCENT,
-            'selected_layouts': selected, 'plan': {layout: [c.describe() for c in extra_passes(layout)]
-                                                   for layout in selected}}
-        save(previous, provenance)
-        for layout in selected:
-            save(status, {'status': 'RUNNING', 'stage': 'paired-repeats', 'layout': layout})
-            run_group(args, host, Stream, refs, layout, extra_passes(layout))
-        save(status, {'status': 'MEASURED', 'timing': 12+4*len(selected), 'graph': 3, 'diagnostic': 12, 'smoke': 18,
-                      'repeat_layouts': list(selected)})
+        save(status, {'status': 'MEASURED', 'timing': 12, 'graph': 3, 'diagnostic': 12, 'smoke': 18})
     except BaseException as error:
         save(status, {'status': 'INCOMPLETE', 'error': repr(error)})
         raise

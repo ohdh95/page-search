@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Report the matched IV-H Selective-DP experiment and its diagnostic traces."""
 import argparse
-from collections import defaultdict
 from pathlib import Path
-from statistics import mean, stdev
+from statistics import mean
 
 from report_iv_h import LAYOUT_LABEL, table
 from report_iv_h_h4_comparison import diagnostic_row, timing_row
 from run_iv_h import LAYOUTS, read, require, rows, save, sha
-from run_iv_h_distinct_page import BASE, DP, METHODS, NODE, OLD_ARTIFACT, REPO, condition, extra_passes, first_pass, locate
+from run_iv_h_distinct_page import BASE, DP, METHODS, NODE, OLD_ARTIFACT, REPO, condition, first_pass, locate
 
 LABEL = {
     'beam': 'Beam', 'original-s1': 'Original σ=1',
@@ -86,12 +85,9 @@ def measured_diagnostic(root, unit, cell):
 
 
 def collect(root, status, payload):
-    timing, diagnostics, frontier, verification = defaultdict(list), {}, [], []
+    timing, diagnostics, frontier, verification = {}, {}, [], []
     for layout in LAYOUTS:
-        planned = first_pass(layout)
-        if layout in status['repeat_layouts']:
-            planned += extra_passes(layout)
-        for cell in planned:
+        for cell in first_pass(layout):
             unit = locate(root, cell)
             require(unit is not None, f'awaiting valid result: {layout}/{cell.name}')
             proof = read(unit / 'equivalence.json')
@@ -104,11 +100,12 @@ def collect(root, status, payload):
                                      proof=proof))
             key = layout, condition(cell)
             if cell.kind == 'timing':
-                timing[key].append(measured_timing(root, unit, cell, payload[key]))
+                require(key not in timing and cell.repeat == 1, 'unexpected extra timing repeat')
+                timing[key] = measured_timing(root, unit, cell, payload[key])
             if cell.kind == 'diagnostic':
                 diagnostics[key], counts = measured_diagnostic(root, unit, cell)
                 frontier.append(counts)
-    require(len(diagnostics) == 12 and sum(map(len,timing.values())) == status['timing'], 'wrong completed cell counts')
+    require(len(diagnostics) == 12 and len(timing) == status['timing'] == 12, 'wrong completed cell counts')
     return timing, diagnostics, frontier, verification
 
 
@@ -116,48 +113,32 @@ def measurements(timing, diagnostic):
     def reduce(a, b):
         return 100*(1-b/a) if a else None
 
-    def pair(kind, left, right, paired=False):
-        aa, bb = timing[left], timing[right]
-        if not paired:
-            aa, bb = aa[:1], bb[:1]
-        require(len(aa) == len(bb), 'paired comparisons have unequal repeat counts')
-        a, b = (mean(r['recall_percent'] for r in m) for m in (aa, bb))
+    def pair(kind, left, right):
+        a, b = timing[left], timing[right]
         da, db = diagnostic[left], diagnostic[right]
         result = dict(comparison=kind, baseline_layout=left[0], baseline_search=left[1],
                       candidate_layout=right[0], candidate_search=right[1],
-                      timing_repeats=len(aa), timing_basis='matched repeat means' if paired else 'first repeat',
-                      recall_difference_pp=b-a, baseline_diagnostic_overlap=da['mean_active'],
+                      timing_repeats=1,
+                      recall_difference_pp=b['recall_percent']-a['recall_percent'],
+                      baseline_diagnostic_overlap=da['mean_active'],
                       candidate_diagnostic_overlap=db['mean_active'],
                       diagnostic_overlap_reduction_pct=reduce(da['mean_active'], db['mean_active']),
                       baseline_diagnostic_nand_reads_per_batch=da['nand_reads_per_batch'],
                       candidate_diagnostic_nand_reads_per_batch=db['nand_reads_per_batch'],
                       diagnostic_queries=200)
         for field in REDUCTIONS:
-            v, w = (mean(r[field] for r in group) for group in (aa, bb))
+            v, w = a[field], b[field]
             result[field+'_baseline'] = v
             result[field+'_candidate'] = w
             result[field+'_reduction_pct'] = reduce(v,w)
-        individual = [reduce(x['latency_mean_ms'], y['latency_mean_ms']) for x, y in zip(aa,bb,strict=True)]
-        result['paired_latency_reduction_min_pct'] = min(individual)
-        result['paired_latency_reduction_max_pct'] = max(individual)
-        result['paired_latency_reduction_sample_sd_pct'] = stdev(individual) if len(individual)>1 else None
         return result
 
-    return ([pair('dp_vs_node', (layout, NODE), (layout, DP), paired=True) for layout in LAYOUTS]
+    return ([pair('dp_vs_node', (layout, NODE), (layout, DP)) for layout in LAYOUTS]
             + [pair('layout_vs_diskann', ('diskann', m), (layout, m)) for layout in LAYOUTS[1:] for m in METHODS]
             + [pair('policy_within_layout', (layout, base), (layout, other))
                for layout in LAYOUTS for base, other in
                (('beam', NODE), ('beam', DP), ('beam', 'original-s1'), ('original-s1', NODE), ('original-s1', DP))]
             + [pair('combined_h4', ('diskann','beam'), (layout, DP)) for layout in LAYOUTS[1:]])
-
-
-def repeat_rows(timing):
-    for (layout, method), values in timing.items():
-        times = [row['latency_mean_ms'] for row in values]
-        yield dict(layout=layout, search=method, repeats=len(times), H=4, W=4, L=300, K=10,
-                   latency_mean_ms=mean(times), latency_min_ms=min(times), latency_max_ms=max(times),
-                   latency_sample_sd_ms=stdev(times) if len(times)>1 else None,
-                   nand_reads_mean_per_query=mean(r['nand_reads_per_query'] for r in values))
 
 
 def figure(timing, diagnosis, path):
@@ -171,10 +152,7 @@ def figure(timing, diagnosis, path):
               (diagnosis, 'mean_active', 'Active NAND concurrency\n(cold first 200 queries)'))
     for ax, (data, metric, label) in zip(axes, panels, strict=True):
         for index, (m, color) in enumerate(zip(METHODS, ('#325976', '#ae6d30', '#37917e', '#7567aa'), strict=True)):
-            values = []
-            for layout in LAYOUTS:
-                group = data[layout, m]
-                values.append(group[0][metric] if isinstance(group, list) else group[metric])
+            values = [data[layout, m][metric] for layout in LAYOUTS]
             ax.bar([j+(index-1.5)*.19 for j in range(3)], values, width=.175, color=color, label=LABEL[m])
         ax.set_xticks(range(3), [LAYOUT_LABEL[layout] for layout in LAYOUTS])
         ax.set_ylabel(label)
@@ -207,7 +185,7 @@ def paper_paragraphs(pairs):
     return '\n'.join(lines)+'\n'
 
 
-def markdown(timing, diagnostic, pairs, status):
+def markdown(timing, diagnostic, pairs):
     lines = [
         '# IV-H Selective-DP', '',
         'BIGANN360M의 DiskANN, Starling BNF, MARGO에서 Beam, Original σ=1, Selective node 및 Selective-DP를 '
@@ -216,13 +194,13 @@ def markdown(timing, diagnostic, pairs, status):
         'Selective-DP는 현재 빔에서 같은 페이지의 후순위 후보를 건너뛰고 다른 페이지의 후보를 선택합니다. '
         '건너뛴 후보의 확장 여부는 그대로 두므로 다음 빔에서도 선택될 수 있습니다. '
         'Deferred의 페이지 후보 삽입과 이후 target 확장 규칙은 기존과 같습니다.', '',
-        '## 첫 10,000쿼리 본 측정', '',
+        '## 10,000쿼리 본 측정', '',
         '| 레이아웃 | 검색 | 지연 (ms/query) | NAND reads/query | Recall@10 (%) | H0 Graph Payload (KiB/query) | 활성 NAND 동시성 |',
         '|---|---|---:|---:|---:|---:|---:|',
     ]
     for layout in LAYOUTS:
         for m in METHODS:
-            a, b = timing[layout,m][0], diagnostic[layout,m]
+            a, b = timing[layout,m], diagnostic[layout,m]
             lines.append(f'| {LAYOUT_LABEL[layout]} | {LABEL[m]} | {a["latency_mean_ms"]:.3f} | '
                          f'{a["nand_reads_per_query"]:.3f} | {a["recall_percent"]:.3f} | '
                          f'{a["graph_payload_kib_per_query"]:.3f} | {b["mean_active"]:.3f} |')
@@ -236,9 +214,7 @@ def markdown(timing, diagnostic, pairs, status):
                      f'{row["latency_mean_ms_reduction_pct"]:+.2f}% | {row["nand_reads_per_query_reduction_pct"]:+.2f}% | '
                      f'{row["graph_payload_kib_per_query_reduction_pct"]:+.2f}% | {row["recall_difference_pp"]:+.3f} | '
                      f'{row["baseline_diagnostic_nand_reads_per_batch"]:.3f} → {row["candidate_diagnostic_nand_reads_per_batch"]:.3f} |')
-    lines.extend(['', '동일 레이아웃의 node·DP 지연은 같은 횟수의 반복 평균으로, 레이아웃과 다른 방식의 비교는 '
-                   '모든 조건에 공통으로 존재하는 첫 반복으로 계산했습니다. '
-                   '1차 지연 차이 절댓값이 2% 미만인 레이아웃에서 node·DP 각 2회를 추가하고 순서를 교차했습니다.', '',
+    lines.extend(['', '모든 본 측정 비교는 조건당 10,000쿼리 1회에 기반합니다. 반복 표준편차는 미계측입니다.', '',
                    '## 검증과 해석', '',
                    '- 기존 정책의 Top-K, 거리, 검색 작업량과 표본 확장 순서를 이전 H4 원본과 대조했습니다. '
                    'Selective-DP는 새 H0 계측과 H4 본 측정에서 10,000쿼리의 Top-K·거리와 쿼리별 검색 작업량을 대조했습니다.',
@@ -251,7 +227,7 @@ def markdown(timing, diagnostic, pairs, status):
                    '게스트와 장치의 시계는 별도로 분석했습니다. Recall 차이는 고정 L에서 관측한 값입니다.',
                    '- 원본 보존 위치와 해시는 raw manifest에 있습니다. 서버에서는 이 manifest와 같은 이름의 디렉터리에서 '
                    '원본을 확인할 수 있습니다. 해당 디렉터리의 work/run.sh가 검증된 VM, 바이너리 및 기존 원본을 인자로 넘깁니다.',
-                   '', '[전체 본 측정](timing-summary.csv) · [반복 집계](repeat-summary.csv) · [조건별 비교](comparisons.csv) · '
+                   '', '[전체 본 측정](timing-summary.csv) · [조건별 비교](comparisons.csv) · '
                    '[NAND 진단](nand-overlap-summary.csv) · [frontier 진단](frontier-summary.csv)', '',
                    '[Graph Payload 출처](graph-payload-reference.csv) · [검증](verification.json) · '
                    '[실행 출처](provenance.json) · [원본 manifest](raw-manifest.json) · [그림](figures/latency-nand-overlap.pdf)'])
@@ -267,19 +243,26 @@ def report(root, output):
     timing, diagnosis, frontier, verification = collect(root, status, payload)
     pairs = measurements(timing, diagnosis)
     tables = {
-        'timing-summary.csv': [r for group in timing.values() for r in group],
-        'comparisons.csv': pairs, 'repeat-summary.csv': list(repeat_rows(timing)),
+        'timing-summary.csv': [timing[layout,m] for layout in LAYOUTS for m in METHODS],
+        'comparisons.csv': pairs,
         'graph-payload-reference.csv': list(payload.values()),
         'nand-overlap-summary.csv': list(diagnosis.values()), 'frontier-summary.csv': frontier,
     }
     for name, records in tables.items():
         table(output / name, records, lineterminator='\n')
-    (output / 'README.md').write_text(markdown(timing, diagnosis, pairs, status))
+    (output / 'README.md').write_text(markdown(timing, diagnosis, pairs))
     (output / 'paper-paragraphs.tex').write_text(paper_paragraphs(
         [r for r in pairs if r['comparison'] == 'dp_vs_node']))
     figure(timing, diagnosis, output / 'figures/latency-nand-overlap.pdf')
     save(output / 'verification.json', dict(status='PASS', runs=verification, counts=status))
-    save(output / 'provenance.json', read(root / 'provenance.json'))
+    provenance = read(root / 'provenance.json')
+    provenance['cylon_source_refs'] = (root / 'inputs/cylon-revisions.txt').read_text().splitlines()
+    provenance['prior_artifacts_sha256'] = {
+        name: sha(REPO / OLD_ARTIFACT / name) for name in
+        ('timing-summary.csv', 'nand-overlap-summary.csv', 'graph-payload-reference.csv', 'verification.json',
+         'provenance.json', 'raw-manifest.json')
+    }
+    save(output / 'provenance.json', provenance)
     raw = [root / p for p in ('work/run.sh', 'environment-raw.json', 'provenance.json', 'status.json')]
     raw += sorted(p for group in ('runs', 'inputs', 'logs') for p in (root / group).rglob('*')
                   if p.is_file() and p.name not in ('report.log','publish.log'))

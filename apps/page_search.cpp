@@ -665,12 +665,15 @@ int main(int argc, char** argv) {
   backend.extra_policy = page_extra_policy(search_mode);
   const bool page_extras = backend.extra_policy != PageExtraPolicy::None;
   const bool ivh_session = !backend.ivh_session_plan.empty();
-  const bool ivh_algorithm = search_mode=="beam" || search_mode=="deferred";
+  const bool ivh_algorithm = search_mode=="beam" || search_mode=="deferred" ||
+      (search_mode=="page" && backend.page_mode=="parallel-load" && use_ratio==1.f &&
+       search_io_limit==UINT32_MAX);
   if (backend.timing_only &&
       (!ivh_algorithm || backend.storage!="cmmh" || backend.graph_access_stats ||
        (backend.page_mode!="late-load" && backend.page_mode!="parallel-load") ||
        !backend.session_plan.empty() || ivh_session)) {
-    std::cerr << "timing_only requires non-session CMM-H Beam/Deferred late-load or parallel-load and excludes graph accounting\n";
+    std::cerr << "timing_only requires CMM-H Beam/Deferred late-load or parallel-load, or "
+                 "Original Page Search (sigma=1) parallel-load with unlimited I/O, without graph accounting or a plan\n";
     return -1;
   }
   if (ivh_session && (!backend.session_plan.empty() || backend.graph_access_stats ||
@@ -854,11 +857,13 @@ int main(int argc, char** argv) {
         if (ivh_session) {
           std::string accounting;
           if (!(fields>>c.algorithm>>c.extra_k>>c.sigma>>accounting) || fields>>extra ||
-              (c.algorithm!="beam" && c.algorithm!="deferred") ||
-              (c.algorithm=="beam" && c.extra_k) || c.sigma!=1.f || search_io_limit!=UINT32_MAX ||
+              (c.algorithm!="beam" && c.algorithm!="deferred" && c.algorithm!="page") ||
+              (c.algorithm!="deferred" && c.extra_k) || c.sigma!=1.f || search_io_limit!=UINT32_MAX ||
               (accounting!="graph" && accounting!="timing") ||
+              (c.algorithm=="page" && !(accounting=="timing" && c.mode=="parallel-load")) ||
               (c.mode!="late-load" && !(accounting=="timing" && c.mode=="parallel-load")))
-            throw std::invalid_argument("invalid IV-H cell: Beam/Deferred, unit ratio, and supported preparation/accounting policy required");
+            throw std::invalid_argument("invalid IV-H cell: use unit ratio and a supported accounting/preparation policy; "
+                                        "Original Page Search requires parallel-load timing");
           c.timing=accounting=="timing";
         } else if (fields>>c.algorithm) {
           c.extended=true;

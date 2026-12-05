@@ -167,7 +167,7 @@ def shape_metadata(unit, cell, revision):
     m = read(unit / 'metadata.json')
     expected = dict(backend='cmmh', L=300, K=10, W=4, H=cell.helpers, T=1,
                     graph_access_stats=cell.graph, page_mode=cell.mode, extra_k=cell.k,
-                    page_pipeline=int(cell.algorithm == 'page'), use_ratio=1,
+                    page_pipeline=int(cell.algorithm == 'page' and cell.mode == 'late-load'), use_ratio=1,
                     search_mode=cell.algorithm, query_count=cell.queries,
                     trace_enabled=cell.detailed, trace_count=cell.queries if cell.detailed else 0,
                     num_nodes_to_cache=0, mem_L=0, record_bytes=256, nodes_per_page=16,
@@ -371,6 +371,8 @@ def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
                 count += 1
         starts = [e for e in events if e['event'] == 'helper_read_start']
         ends = [e for e in events if e['event'] == 'helper_read_end']
+        if cell.algorithm == 'page':
+            require(count == len(first_by_page), 'Original Page Search selected a duplicate frontier page')
         if not cell.helpers or not first_by_page:
             require(not starts and not ends, 'unexpected preparation in H0 or an empty frontier')
             continue
@@ -388,15 +390,18 @@ def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
         require(len(seq) == 1 and int(next(iter(seq))) > 0, 'helper markers have different batch generations')
         start = {(target(e), e['vcpu'], e['thread_id']): int(e['timestamp_ns']) for e in starts}
         end = {(target(e), e['vcpu'], e['thread_id']): int(e['timestamp_ns']) for e in ends}
-        expand = [int(e['timestamp_ns']) for e in events if e['event'] in ('seed_start', 'seed_expand', 'wait_end')]
-        require(expand and start.keys() == end.keys()
-                and all(start[key] <= end[key] <= min(expand) for key in start),
+        barrier = [int(e['timestamp_ns']) for e in events if e['event'] == 'wait_end']
+        compute = [int(e['timestamp_ns']) for e in events if e['event'] in ('seed_start', 'seed_expand')
+                   or (cell.algorithm == 'page' and e['event'] == 'previous_start')]
+        require(len(barrier) == 1 and compute and barrier[0] <= min(compute)
+                and start.keys() == end.keys() and all(start[key] <= end[key] <= barrier[0] for key in start),
                 f'helper barrier violated in query {query}, beam {beam}')
     for row in rows(unit / 'queries.csv'):
         require(int(row['page_touch_count']) == per_query[int(row['query_id'])], 'helper touch count differs from trace')
     require(not cell.helpers or batches > 0, 'no helper batches observed')
     return dict(status='PASS', batches=batches, coalesced_targets=duplicates, partial_batches=partial,
-                prep_pages=total, clock_scope='guest steady clock', barrier_before_expansion=True)
+                prep_pages=total, clock_scope='guest steady clock', barrier_before_expansion=True,
+                barrier_before_previous_page=cell.algorithm == 'page' and bool(cell.helpers))
 
 
 def compare(first, second, prefix, *, canonical=False):

@@ -166,7 +166,8 @@ def verify_placement(host, stream, binary, graph, backing):
 def shape_metadata(unit, cell, revision):
     m = read(unit / 'metadata.json')
     expected = dict(backend='cmmh', L=300, K=10, W=4, H=cell.helpers, T=1,
-                    graph_access_stats=cell.graph, page_mode=cell.mode, extra_k=cell.k, page_pipeline=0,
+                    graph_access_stats=cell.graph, page_mode=cell.mode, extra_k=cell.k,
+                    page_pipeline=int(cell.algorithm == 'page'), use_ratio=1,
                     search_mode=cell.algorithm, query_count=cell.queries,
                     trace_enabled=cell.detailed, trace_count=cell.queries if cell.detailed else 0,
                     num_nodes_to_cache=0, mem_L=0, record_bytes=256, nodes_per_page=16,
@@ -223,7 +224,8 @@ def summarize(unit, cell, revision, nand, gate, placement):
                 distances_sha256=sha(unit / 'distances.bin'), placement=placement)
 
 
-def run_cohort(host, Stream, args, layout, cells, revision, attempt):
+def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
+               iv_a_graph_session=False, validate_cell=None):
     worker_source = (HERE / 'verify_page_cpu_map.py').read_text()
     directory = f'/var/tmp/ivh-{int(time.time())}-{layout}-{attempt.name}'
     binary = directory + '/page_search'
@@ -231,7 +233,8 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt):
     host.guest.upload(args.binary, binary)
     host.remote(['chmod', '500', binary])
     plan = attempt / 'plan.tsv'
-    plan.write_text('\n'.join(c.line() for c in cells) + '\n')
+    plan.write_text('\n'.join(c.line().rsplit(' ', 1)[0] if iv_a_graph_session else c.line()
+                              for c in cells) + '\n')
     host.guest.upload(plan, directory + '/plan.tsv')
     guest_inputs = read(args.output / 'inputs/input_manifest.json')['guest_path']
     prefix = f'{guest_inputs}/{layout}/bigann360m'
@@ -244,10 +247,14 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt):
         '--index_path_prefix', prefix, '--disk_file_path', graph, '--query_file',
         guest_inputs + '/query.public.10K.u8bin', '--gt_file', guest_inputs + '/bigann360m-gt.bin',
         '--search_mode', 'beam', '--page_mode', 'late-load', '--dist_fn', 'l2', '--data_type', 'uint8',
-        '-T', '1', '-W', '4', '-K', '10', '-L', '300', '--iv_h_session_plan', directory + '/plan.tsv',
+        '-T', '1', '-W', '4', '-K', '10', '-L', '300',
+        '--iv_a_session_plan' if iv_a_graph_session else '--iv_h_session_plan', directory + '/plan.tsv',
         '--measurement_wait_for_go', '--measurement_wait_for_save', '--retain_pq_data',
         '--result_path', directory + '/run',
     ]
+    if iv_a_graph_session:
+        require(all(c.graph and not c.helpers for c in cells), 'IV-A Graph session requires H0 accounting cells')
+        command.append('--graph_access_stats')
     save(attempt / 'command.json', dict(argv=command, binary_sha256=sha(args.binary), source_revision=revision))
     stream = Stream(host.guest, command, binary, attempt)
     gate = Gates(stream)
@@ -307,7 +314,9 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt):
             if cell.detailed:
                 artifacts['trace.csv'] = 'trace.csv'
             if cell.graph:
-                artifacts.update({'graph_access.csv': 'graph_access.csv', 'graph_ranges.csv': 'graph_ranges.csv'})
+                artifacts['graph_access.csv'] = 'graph_access.csv'
+                if cell.detailed:
+                    artifacts['graph_ranges.csv'] = 'graph_ranges.csv'
             run_prefix = f'{directory}/run_{cell.name}_300_'
             for local, remote in artifacts.items():
                 host.guest.fetch(run_prefix + remote, unit / local)
@@ -319,6 +328,8 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt):
                 save(unit / 'nand-overlap.json', metrics)
             if cell.detailed:
                 save(unit / 'guest-trace-validation.json', validate_guest_trace(unit, cell))
+            if validate_cell is not None:
+                validate_cell(unit, cell, summary)
             summary['verified'] = True
             save(unit / 'summary.json', summary)
             print(f'PASS {layout} {cell.name}: {summary["latency_mean_ms"]:.3f} ms, '

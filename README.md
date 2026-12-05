@@ -171,6 +171,11 @@ Original은 `--search_mode page --use_ratio 1 --page_mode parallel-load --page_p
 `--iv_h_session_plan`은 `label page_mode W L query_count trace_first trace_count algorithm extra_k sigma accounting`
 형식의 세션을 받습니다. `accounting`에 `timing` 또는 H0에서 `graph`를 지정합니다.
 Original 행은 `algorithm=page`, `extra_k=0`, `sigma=1`, `parallel-load`, `timing`을 사용합니다.
+`--frontier_policy distinct-page`는 `--search_mode deferred --extra_k 15`처럼
+추가 후보를 사용하는 CMM-H Deferred에서 지원합니다. 한 빔에서 페이지마다 target을
+하나만 선택하며, 건너뛴 같은 페이지의 후보는 이후 빔에서 선택될 수 있습니다.
+기본 정책은 `node`입니다. IV-H 계획에는 마지막 열로 `node` 또는 `distinct-page`를
+지정할 수 있으며, 생략하면 기존 형식으로 실행됩니다.
 `scripts/run_iv_h.py`는 Cylon+에서 같은 layout의 graph와 PQ를 유지한 채 각 측정 구간의
 장치 캐시와 카운터를 초기화합니다. `scripts/report_iv_h.py`는 전체 쿼리의 지연과 별도
 진단 구간의 NAND 서비스 동시성을 집계합니다.

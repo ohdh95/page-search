@@ -168,8 +168,9 @@ def main():
         require(checked == read(args.output / 'inputs/fresh-sha256.json') == baseline['inputs'], 'input hash mismatch')
         sha_binary = sha(args.binary)
         previous = args.output / 'provenance.json'
+        prior = read(previous) if previous.exists() else {}
         if previous.exists():
-            require(read(previous)['binary_sha256'] == sha_binary, 'resume would mix search binaries')
+            require(prior['binary_sha256'] == sha_binary, 'resume would mix search binaries')
         stage_original_archive(args.output)
         refs = {(layout, alg): reference(args, layout, alg) for layout in LAYOUTS for alg in ('beam', 'page', 'deferred')}
         host = Host(args.runtime, args.output)
@@ -182,8 +183,10 @@ def main():
         settings['input_mount_read_only'] = True
         save(args.output / 'environment-raw.json', env)
         source = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', args.revision], text=True).strip()
+        controller = sha(Path(__file__))
         provenance = dict(base_commit=BASE, binary_commit=source, binary_sha256=sha_binary,
-                          qemu_sha256=env['qemu_sha256'], controller_sha256=sha(Path(__file__)),
+                          qemu_sha256=env['qemu_sha256'], controller_sha256=prior.get('controller_sha256', controller),
+                          finalizing_controller_sha256=controller,
                           prior_h4_reference=OLD_ARTIFACT, environment=settings, inputs=checked,
                           first_pass_plan={layout: [c.describe() for c in first_pass(layout)] for layout in LAYOUTS},
                           timing_repeats_per_condition=1)

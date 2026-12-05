@@ -39,10 +39,12 @@ def collected(root, cell):
     return unit, summary
 
 
-def timings(root):
+def timings(root, first_only=False):
     individual, groups = [], {}
     for layout in LAYOUTS:
         for cell in cohort(layout, 'timing'):
+            if first_only and cell.repeat != 1:
+                continue
             unit, row = collected(root, cell)
             q = rows(unit / 'queries.csv')
             helper, main = (row[k] for k in ('helper_cpu_mean_us', 'main_cpu_mean_us'))
@@ -86,13 +88,12 @@ def diagnostics(root):
     return result
 
 
-def comparisons(aggregate, diagnostic):
+def comparisons(aggregate, diagnostic=None):
     conditions = []
 
     def pair(kind, baseline, candidate):
         a, b = (aggregate[key] for key in (baseline, candidate))
-        d0, d1 = (diagnostic[key] for key in (baseline, candidate))
-        return dict(comparison=kind, baseline_layout=a['layout'], baseline_algorithm=a['algorithm'], baseline_H=a['H'],
+        result = dict(comparison=kind, baseline_layout=a['layout'], baseline_algorithm=a['algorithm'], baseline_H=a['H'],
                     candidate_layout=b['layout'], candidate_algorithm=b['algorithm'], candidate_H=b['H'],
                     baseline_latency_ms=a['latency_mean_ms'], candidate_latency_ms=b['latency_mean_ms'],
                     latency_reduction_percent=100 * (1 - b['latency_mean_ms'] / a['latency_mean_ms']),
@@ -101,9 +102,11 @@ def comparisons(aggregate, diagnostic):
                     baseline_recall_percent=a['recall_percent'], candidate_recall_percent=b['recall_percent'],
                     recall_difference_pp=b['recall_percent'] - a['recall_percent'],
                     baseline_guest_cpu_us=a['guest_cpu_mean_us'], candidate_guest_cpu_us=b['guest_cpu_mean_us'],
-                    guest_cpu_difference_us=b['guest_cpu_mean_us'] - a['guest_cpu_mean_us'],
-                    baseline_diagnostic_active_overlap=d0['mean_service_concurrency_active'],
-                    candidate_diagnostic_active_overlap=d1['mean_service_concurrency_active'])
+                    guest_cpu_difference_us=b['guest_cpu_mean_us'] - a['guest_cpu_mean_us'])
+        if diagnostic is not None:
+            result['baseline_diagnostic_active_overlap'] = diagnostic[baseline]['mean_service_concurrency_active']
+            result['candidate_diagnostic_active_overlap'] = diagnostic[candidate]['mean_service_concurrency_active']
+        return result
 
     for layout in LAYOUTS:
         for alg in ('beam', 'deferred'):
@@ -153,8 +156,9 @@ def figure(source, output):
         ordered = [next(row for row in data if (row['layout'], row['algorithm'], row['H']) == (layout, alg, workers))
                    for layout in LAYOUTS]
         positions = [i + (j - 1.5) * .18 for i in range(3)]
+        errors = [row['latency_mean_ms_sample_sd'] for row in ordered]
         ax.bar(positions, [float(row['latency_mean_ms']) for row in ordered], width=.17, label=label, color=color,
-               yerr=[float(row['latency_mean_ms_sample_sd']) for row in ordered],
+               yerr=[float(value) for value in errors] if all(errors) else None,
                error_kw={'capsize': 2, 'elinewidth': .9})
     ax.set_xticks(range(3), [LAYOUT_LABEL[layout] for layout in LAYOUTS])
     ax.set_ylabel('Mean search latency (ms/query)')
@@ -208,6 +212,79 @@ def make_paper_numbers(path, historical, aggregate, overlap, comparisons_):
                   'Guest trace intervals establish preparation order on the guest clock. Device and guest clocks '
                   'were collected independently.'])
     path.write_text('\n'.join(lines) + '\n')
+
+
+def generate_first(root, out):
+    status = read(root / 'first-status.json')
+    require(status['status'] == 'FIRST_COMPLETE', 'first timing repeat required for all layouts')
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'figures').mkdir(exist_ok=True)
+    _, aggregate = timings(root, first_only=True)
+    require(len(aggregate) == 12 and all(r['repeats'] == 1 for r in aggregate.values()),
+            'initial report requires twelve first repeats')
+    for layout in LAYOUTS:
+        for phase in ('smoke', 'first'):
+            proof = read(root / 'runs' / layout / phase / 'verification.json')
+            require(proof['status'] == 'PASS', f'missing {phase} verification for {layout}')
+    aggregate_rows = list(aggregate.values())
+    table(out / 'timing-summary.csv', aggregate_rows)
+    pairs = comparisons(aggregate)
+    table(out / 'comparisons.csv', pairs)
+    figure(out / 'timing-summary.csv', out / 'figures' / 'latency.pdf')
+    old = read(root / 'inputs/reuse-manifest.json')
+    table(out / 'iv-a-graph-payload.csv', [
+        {k: row[k] for k in ('layout', 'W', 'L', 'case_id', 'sigma', 'queries', 'recall_percent',
+                            'nand_reads_per_query', 'graph_payload_kib_per_query')}
+        for row in old['anchors']
+    ])
+    plan = read(root / 'experiment-plan.json')
+    env = read(root / 'environment.json')
+    save(out / 'provenance.json', {
+        'page_search_build_revision': plan['source_revision'], 'page_search_binary_sha256': status['binary_sha256'],
+        'qemu_binary_sha256': env['qemu_sha256'], 'host_cpu_model': env.get('host_cpu_model'),
+        'inputs': {name: {'bytes': info['bytes'], 'sha256': info['sha256']}
+                   for name, info in read(root / 'inputs/input_manifest.json')['files'].items()},
+        'iv_a_revision': old['source_revision'], 'iv_a_csv_sha256': old['source_sha256'],
+        'probe_status': read(root / 'parallel-probe' / 'status.json'),
+        'timing_order': [[{k: cell[k] for k in ('layout', 'algorithm', 'k', 'H', 'repeat', 'queries')}
+                          for cell in group] for group in plan['schedule']['first']],
+    })
+    lines = [
+        '# IV-H Cylon+ 1차 측정', '',
+        'BIGANN360M의 DiskANN, Starling, MARGO에서 Beam과 Deferred(k=1)를 H0와 H4로 '
+        '각각 한 번씩 실행했습니다. 모든 조건에서 W=4, L=300, K=10, T=1로 처음부터 '
+        '동일한 10,000쿼리를 측정했습니다.', '',
+        '같은 레이아웃에서는 그래프와 PQ를 유지하고 조건마다 장치 캐시와 카운터를 초기화했습니다. '
+        '본 측정에서는 Graph Payload 계측과 상세 trace를 비활성화했습니다. 다음 두 반복과 '
+        '200쿼리 NAND 서비스 동시성 진단 결과가 모이면 조건별 반복 편차를 계산할 수 있습니다.', '',
+        '| 레이아웃 | 검색 | H | 평균 지연 (ms) | NAND reads/query | Recall@10 (%) |',
+        '|---|---|---:|---:|---:|---:|',
+    ]
+    for layout in LAYOUTS:
+        for algorithm in ('beam', 'deferred'):
+            label = 'Beam' if algorithm == 'beam' else 'Deferred k=1'
+            for h in (0, 4):
+                row = aggregate[layout, algorithm, h]
+                lines.append(f'| {LAYOUT_LABEL[layout]} | {label} | {h} | {row["latency_mean_ms"]:.3f} | '
+                             f'{row["nand_reads_per_query"]:.2f} | {row["recall_percent"]:.3f} |')
+    lines.extend(['', '## 결합 조건', ''])
+    for row in pairs:
+        if row['comparison'] != 'combined':
+            continue
+        change = row['latency_reduction_percent']
+        lines.append(f'- {LAYOUT_LABEL[row["candidate_layout"]]} Deferred H4의 평균 지연은 '
+                     f'DiskANN Beam H0 대비 {abs(change):.2f}% {"감소" if change >= 0 else "증가"}했습니다. '
+                     f'Recall 차이는 {row["recall_difference_pp"]:+.3f}%p입니다.')
+    lines.extend(['', '32쿼리 Cylon+ 검증에서 H0/H4의 Top-K ID, 거리와 검색 작업량이 일치했습니다. '
+                  'IV-A의 Graph Payload는 기존 계측 결과를 그대로 보존했습니다.', '',
+                  '- [타이밍과 NAND 카운터](timing-summary.csv)',
+                  '- [조건별 비교](comparisons.csv)',
+                  '- [지연 비교 그림](figures/latency.pdf)',
+                  '- [기존 IV-A Graph Payload](iv-a-graph-payload.csv)',
+                  '- [실험 설정과 입력 해시](provenance.json)'])
+    (out / 'README.md').write_text('\n'.join(lines) + '\n')
+    (out / 'checksums.sha256').write_text(''.join(f'{sha(p)}  {p.relative_to(out)}\n' for p in
+        sorted(out.rglob('*')) if p.is_file() and p.name != 'checksums.sha256'))
 
 
 def generate(root, out):
@@ -304,11 +381,13 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--figure', type=Path)
     parser.add_argument('--pdf', type=Path)
+    parser.add_argument('--first', action='store_true')
     args = parser.parse_args()
     if args.figure and args.pdf:
         figure(args.figure, args.pdf)
     elif args.raw and args.output:
-        generate(args.raw.resolve(), args.output.resolve())
+        maker = generate_first if args.first else generate
+        maker(args.raw.resolve(), args.output.resolve())
     else:
         parser.error('supply --raw and --output, or --figure and --pdf')
 

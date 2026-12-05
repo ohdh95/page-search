@@ -410,7 +410,8 @@ def locate(root, cell):
     folder = root / 'runs' / cell.layout
     matches = sorted((folder / cell.kind).glob(f'attempt-*/{cell.name}/summary.json'))
     if cell.kind in ('timing', 'diagnostic'):
-        matches.extend(sorted((folder / 'measurement').glob(f'attempt-*/{cell.name}/summary.json')))
+        for segment in ('measurement', 'first', 'remaining'):
+            matches.extend(sorted((folder / segment).glob(f'attempt-*/{cell.name}/summary.json')))
     require(len(matches) <= 1, f'multiple accepted attempts for {cell.layout} {cell.name}')
     return matches[-1].parent if matches else None
 
@@ -440,7 +441,7 @@ def verify_cohort(args, layout, kind, cells):
                         f'{layout} {alg} differs from historical {old}')
             checks.append(dict(reason='historical IV-A Top-K and distances', left=str(raw), right=str(h0), queries=32))
         elif kind == 'timing':
-            for rep in (2, 3):
+            for rep in sorted({c.repeat for c in cells} - {1}):
                 for h, reference in ((0, h0), (4, h4)):
                     pair(reference, index[alg, k, h, rep, False], 'repeat reproduced Top-K and search work', 10000)
         elif kind == 'diagnostic':
@@ -486,7 +487,7 @@ def main():
     for key in ('runtime', 'output', 'binary', 'ivb-scripts', 'history'):
         parser.add_argument('--' + key, required=True, type=Path)
     parser.add_argument('--revision', required=True)
-    parser.add_argument('--kind', choices=('all','smoke','timing','diagnostic'), default='all')
+    parser.add_argument('--kind', choices=('all','smoke','timing','diagnostic','first','remaining'), default='all')
     parser.add_argument('--trace-capacity', type=int, default=2_000_000)
     args = parser.parse_args()
     args.output = args.output.resolve()
@@ -502,11 +503,18 @@ def main():
     timing_layouts = [cohort(layout, 'timing') for layout in LAYOUTS]
     diagnostic_layouts = [cohort(layout, 'diagnostic') for layout in LAYOUTS]
     measurement_layouts = [timing + diagnostic for timing, diagnostic in zip(timing_layouts, diagnostic_layouts)]
+    first_layouts = [[c for c in cells if c.repeat == 1] for cells in timing_layouts]
+    remaining_layouts = [[c for c in timing if c.repeat > 1] + diagnostic
+                         for timing, diagnostic in zip(timing_layouts, diagnostic_layouts)]
     stages = {
         'smoke': smoke_layouts, 'timing': timing_layouts, 'diagnostic': diagnostic_layouts,
-        'measurement': measurement_layouts,
+        'measurement': measurement_layouts, 'first': first_layouts, 'remaining': remaining_layouts,
     }
-    selected = ('smoke', 'measurement') if args.kind == 'all' else (args.kind,)
+    selected = {'all': ('smoke', 'measurement'), 'first': ('smoke', 'first')}.get(args.kind, (args.kind,))
+    if args.kind == 'remaining':
+        publication = read(args.output / 'first-publication.json')
+        require(publication.get('github_commit') and publication.get('slack_delivered') is True,
+                'first results must be published and acknowledged by Slack before the remaining repeats')
     binary_hash = sha(args.binary)
     plan_path = args.output / 'experiment-plan.json'
     if plan_path.exists():
@@ -519,7 +527,9 @@ def main():
     save(plan_path, {
         'schema': 'ivh-combined-v1', 'dataset': 'BIGANN360M', 'source_revision': args.revision,
         'binary_sha256': binary_hash, 'controller_sha256': sha(Path(__file__)),
-        'schedule': {kind: [[c.describe() for c in cells] for cells in stages[kind]] for kind in selected},
+        'stages': selected,
+        'schedule': {kind: [[c.describe() for c in cells] for cells in stages[kind]]
+                     for kind in ('smoke', 'first', 'remaining', 'measurement')},
     })
     host = None
     try:
@@ -560,15 +570,19 @@ def main():
                             raise
                         host.validate()
                         time.sleep(3)
-                if kind == 'measurement':
+                if kind in ('measurement', 'remaining'):
                     for pair_kind in ('timing', 'diagnostic'):
-                        verify_cohort(args, layout, pair_kind, [c for c in cells if c.kind == pair_kind])
+                        verify_cohort(args, layout, pair_kind, cohort(layout, pair_kind))
                 else:
                     verify_cohort(args, layout, kind, cells)
             if kind == 'smoke':
                 notify('ivh-smoke-passed', '[IV-H] 실제 Cylon+에서 세 레이아웃의 결과 동등성과 준비 단계 검증을 통과했습니다.')
-        save(args.output / 'status.json', dict(status='COMPLETE' if args.kind == 'all' else 'STAGE_COMPLETE',
-                                              scope=args.kind, binary_sha256=binary_hash))
+        status = {'all': 'COMPLETE', 'first': 'FIRST_COMPLETE', 'remaining': 'COMPLETE'}.get(
+            args.kind, 'STAGE_COMPLETE')
+        record = dict(status=status, scope=args.kind, binary_sha256=binary_hash)
+        save(args.output / 'status.json', record)
+        if args.kind == 'first':
+            save(args.output / 'first-status.json', record)
     except BaseException as error:
         save(args.output / 'status.json', {'status': 'INCOMPLETE', 'error': repr(error)})
         notify('ivh-run-stopped', f'[IV-H] 측정이 중단되었습니다. 로그와 완료된 셀을 보존했습니다.\n{error}')

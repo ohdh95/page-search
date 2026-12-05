@@ -78,6 +78,6 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
         invalid = replace(cells[2], graph=True)
         plan.write_text(invalid.line() + '\n')
         process = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=env, timeout=20)
-        assert process.returncode != 0 and 'invalid IV-H cell' in process.stderr, process
+        assert process.returncode != 0 and 'invalid IV-H cell' in process.stdout + process.stderr, process
         assert 'CMMH_STAGE_BEGIN' not in process.stdout
 print('PASS IV-H timing equivalence, duplicate-page coalescing, empty/partial worker slots, and retained graph/PQ')

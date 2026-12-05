@@ -80,11 +80,14 @@ def make_comparisons(timing, diagnoses):
                            f'{name}_reduction_pct': 100*(1-y/x) if x else None})
         return result
 
-    return [pair('layout_vs_diskann', ('diskann', alg), (layout, alg))
-            for layout in LAYOUTS[1:] for alg in METHODS] + [
-                pair('search_policy', (layout, baseline), (layout, candidate))
-                for layout in LAYOUTS for baseline, candidate in
-                (('page', 'deferred'), ('beam', 'page'), ('beam', 'deferred'))]
+    layout_pairs = [pair('layout_vs_diskann', ('diskann', alg), (layout, alg))
+                    for layout in LAYOUTS[1:] for alg in METHODS]
+    policy_pairs = [pair('search_policy', (layout, baseline), (layout, candidate))
+                    for layout in LAYOUTS for baseline, candidate in
+                    (('page', 'deferred'), ('beam', 'page'), ('beam', 'deferred'))]
+    combined = [pair('combined_layout_and_policy_h4', ('diskann', 'beam'), (layout, 'deferred'))
+                for layout in LAYOUTS[1:]]
+    return layout_pairs + policy_pairs + combined
 
 
 def figure(timing, diagnostic, path):
@@ -145,6 +148,21 @@ def markdown(timing, diagnostic, pairs):
                          f'지연 {row["latency_reduction_pct"]:+.2f}%, NAND 읽기 {row["nand_reads_reduction_pct"]:+.2f}%, '
                          f'Graph Payload {row["payload_reduction_pct"]:+.2f}%였습니다. '
                          f'Recall 차이는 {row["recall_difference_pp"]:+.3f}%p였습니다.')
+    lines.extend(['', '## 준비 시간과 NAND 서비스', ''])
+    for layout in LAYOUTS:
+        original, deferred = (timing[layout, alg] for alg in ('page', 'deferred'))
+        overlap0, overlap1 = (diagnostic[layout, alg]['mean_active'] for alg in ('page', 'deferred'))
+        lines.append(f'- {LAYOUT_LABEL[layout]}에서 Original과 Deferred의 준비·대기 시간은 각각 '
+                     f'{original["prepare_plus_wait_us"]:.0f}µs와 {deferred["prepare_plus_wait_us"]:.0f}µs, '
+                     f'검색 스레드 CPU 시간은 {original["main_cpu_us"]:.0f}µs와 {deferred["main_cpu_us"]:.0f}µs였습니다. '
+                     f'별도 진단에서 NAND 서비스 동시성은 {overlap0:.2f}와 {overlap1:.2f}였습니다.')
+    lines.extend(['', '## H4에서 레이아웃과 검색 정책의 결합', ''])
+    for row in pairs:
+        if row['comparison'] == 'combined_layout_and_policy_h4':
+            lines.append(f'- DiskANN Beam H4 대비 {LAYOUT_LABEL[row["candidate_layout"]]} Deferred H4의 '
+                         f'NAND 읽기 감소율은 {row["nand_reads_reduction_pct"]:+.2f}%, '
+                         f'지연 감소율은 {row["latency_reduction_pct"]:+.2f}%였습니다. '
+                         f'Recall 차이는 {row["recall_difference_pp"]:+.3f}%p였습니다.')
     lines.extend([
         '', '## 검증과 측정 범위', '',
         '- 전체 10,000쿼리의 Top-K ID·거리와 쿼리별 검색 작업량을 H0 원본과 대조했습니다. '
@@ -181,9 +199,12 @@ def paper(timing, diagnosis, comparisons):
         'On the independent cold first-200-query traces, active NAND service concurrency for Selective was '
         f'{diagnosis["starling","deferred"]["mean_active"]:.2f} on Starling and '
         f'{diagnosis["margo","deferred"]["mean_active"]:.2f} on MARGO. '
-        'The matched full-stream timing gave mean search latencies of '
+        'The matched full-stream timing gave Selective mean search latencies of '
         f'{timing["starling","deferred"]["latency_mean_ms"]:.2f} and '
         f'{timing["margo","deferred"]["latency_mean_ms"]:.2f} ms/query. '
+        f'Compared with Original, these correspond to latency reductions of {star["latency_reduction_pct"]:.2f}\\% '
+        f'and {mar["latency_reduction_pct"]:.2f}\\%. Search-thread CPU time and the page-preparation wait '
+        'were recorded per query, while service concurrency was measured on the device model clock in separate passes. '
         'Each latency is from one 10,000-query pass at fixed worker count and search depth.\n'
     )
 

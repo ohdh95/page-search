@@ -310,7 +310,12 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
             save(unit / 'placement-after.json', after)
             stream.send('SAVE')
             gate.wait('SESSION_SAVED', 240, **{'pass': cell.name})
-            if cell.helpers and i + 1 < len(cells):
+            last = i + 1 == len(cells)
+            if last:
+                stream.close(False)
+            if cell.helpers and last:
+                save(unit / 'workers-joined.json', {'status': 'PASS', 'boundary': 'successful process exit'})
+            elif cell.helpers:
                 drain_check = """
 import sys
 from pathlib import Path
@@ -346,8 +351,6 @@ if any(name.startswith('ps-read-') for name in names):
             print(f'PASS {layout} {cell.name}: {summary["latency_mean_ms"]:.3f} ms, '
                   f'{summary["nand_reads_per_query"]:.2f} NAND/query', flush=True)
         stream.close(False)
-        if cells and cells[-1].helpers:
-            save(unit / 'workers-joined.json', {'status': 'PASS', 'boundary': 'successful process exit'})
         failed = False
     finally:
         if failed:

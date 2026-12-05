@@ -13,10 +13,10 @@ import sys
 import tarfile
 
 from run_iv_h import (
-    ALGORITHM_EVENTS, Cell, LAYOUTS, check_inputs, check_probe, compare, read, require, run_cohort, save, sha,
+    ALGORITHM_EVENTS, Cell, LAYOUTS, check_inputs, check_probe, compare, read, require, rows,
+    run_cohort, save, sha, topk,
 )
 from run_iv_h_sigma1_k15 import CMMH_CSV, ORIGINAL, REPO, verify_inputs
-from run_iv_h import rows
 
 BASE_COMMIT = '789132969610b678077d38fb2c47b0e5d086bd2e'
 PAYLOAD = 'artifacts/iv-h-sigma1-k15-2026-12-05'
@@ -125,6 +125,15 @@ def reference(args, layout, alg):
             path.symlink_to(origin.resolve())
     dest = target / 'trace.csv'
     require(trace.is_file(), f'missing H0 algorithm trace for {layout}/{name}')
+    trace_prefix = 'run_' if trace.name == 'run_trace.csv' else ''
+    metadata = read(trace.parent / (trace_prefix + 'metadata.json'))
+    require(metadata['trace_first'] == 0 and metadata['trace_count'] == 32 and metadata['query_count'] == 32,
+            f'H0 trace does not cover the exactly matched prefix: {layout}/{name}')
+    for alias in ('ids.bin', 'distances.bin'):
+        smoke = trace.parent / (trace_prefix + RUN_FILES[alias] if trace_prefix else alias)
+        _, prior = topk(target / alias)
+        count, observed = topk(smoke)
+        require(count == 32 and observed == prior[:32 * 40], f'H0 smoke does not match the full run: {layout}/{name}')
     if dest.is_symlink():
         require(dest.resolve() == trace.resolve(), 'archived H0 trace changed')
     else:
@@ -225,6 +234,7 @@ def main():
                        'guest_to_host_cpu': env['guest_to_host_cpu'], 'input_mount_read_only': True}
         origin = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', args.revision], text=True).strip()
         save(prior, {'base_commit': BASE_COMMIT, 'page_search_binary_commit': origin, 'binary_sha256': binary,
+                     'controller_sha256': sha(Path(__file__)),
                      'qemu_sha256': env['qemu_sha256'], 'environment': environment, 'inputs': inputs,
                      'beam_origin': 'remeasured', 'beam_reason': 'historical CPU-frequency policy was not recorded',
                      'schedule': {layout: [cell.describe() for cell in cells(layout)] for layout in LAYOUTS},

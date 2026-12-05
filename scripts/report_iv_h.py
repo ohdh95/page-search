@@ -261,34 +261,32 @@ def generate(root, out):
                                       source_ref_iv_a=historical['source_revision'], probe_status=read(
                                           root / 'parallel-probe' / 'status.json'), raw_directory=str(root)))
     notes = [
-        '# IV-H combined Cylon+ experiment', '',
-        'This experiment combines graph layouts, Deferred Page Search and parallel frontier preparation at '
-        'BIGANN360M W=4, L=300, K=10 and T=1. H4 issues one demand byte load per distinct current frontier page '
-        'using four pinned helpers and waits for the batch before seed expansion. H0 expands with demand loads on the main thread.', '',
-        '- Three layouts, two search algorithms and two helper settings. Timing uses all 10,000 queries, three repeats per cell.',
-        '- Each independently cold cell drains outstanding NAND work and clears device cache, EPT state and the counter baseline. '
-        'The graph mapping and PQ data remain resident across cells in the same layout session.',
-        '- Timing disables graph accounting and detailed traces. The 200-query diagnostic sessions collect full device PPA intervals.',
-        '- Counter windows verify zero pending fills, prefetch reads, bypasses, unmapped allocations, and writes. '
-        'The device counters do not expose a separate garbage-collection count in this run.',
-        '- Graph Payload and Original Page Search at σ=0.3 come from the nine earlier IV-A H0 cells with accounting enabled.',
-        '- Fixed-L comparisons retain the observed recall differences. The H0/H4 comparison includes helper execution and page-cache behavior.',
-        'The independent microbenchmark verifies model NAND overlap on the active QEMU binary. Earlier IV-H-only measurements '
-        'were not needed for these numerical comparisons.',
-        '- The timing and diagnostic cohorts retain raw commands, counter windows, Top-K, per-query measurements, and placement '
-        'records in the directory recorded in provenance. Historical IV-A artifacts are retained.',
-        '', '## Reproduction', '',
-        'From the workspace, the versioned controller is `scripts/run_iv_h.py`. '
-        'Use the runtime, IV-B Python support scripts, verified input manifest, and prior IV-A raw directory '
-        'from provenance and the stored command. The server-specific launcher is `work/run.sh` under the raw directory.',
-        '', 'Use `scripts/report_iv_h.py --figure <timing-aggregate.csv> --pdf <output.pdf>` to regenerate the figure. '
-        'The full report is reproducible with `scripts/report_iv_h.py --raw <run-directory> --output <artifact-directory>`.',
-        '', 'See [paper-numbers.md](paper-numbers.md) for the measured values and [comparisons.csv](comparisons.csv) '
-        'for paired reductions. Query-level data can be found from the relative raw-directory fields.']
+        '# IV-H Cylon+ 결합 실험', '',
+        'BIGANN360M의 세 레이아웃에 Beam과 Deferred Page Search(k=1)를 적용했습니다. '
+        'W=4, L=300, K=10, T=1을 고정했습니다. H4는 현재 frontier의 서로 다른 페이지에서 '
+        '워커 4개로 바이트를 한 번씩 읽고, 준비가 끝나면 seed를 확장합니다. '
+        'H0는 검색 스레드가 확장 중에 페이지를 읽습니다.', '',
+        '- 12개 조건을 각각 10,000쿼리로 3회 측정했습니다. 각 측정 전에 남은 NAND 작업을 확인하고 장치 캐시, '
+        'EPT, 카운터를 초기화했습니다. 같은 레이아웃 세션에서는 그래프와 PQ를 유지했습니다.',
+        '- 타이밍 측정에서는 그래프 계측과 상세 trace를 껐습니다. NAND 서비스 동시성은 각 조건에서 처음 200쿼리를 '
+        '콜드 상태로 따로 실행해 full PPA를 검증한 장치 trace로 계산했습니다.',
+        '- 측정 구간에서 pending fill, prefetch, bypass, 미매핑 할당, 쓰기 카운터가 모두 0임을 확인했습니다. '
+        '장치 카운터에는 별도 GC 항목이 없습니다.',
+        '- Graph Payload와 Original Page Search(σ=0.3)의 수치는 그래프 계측이 켜진 기존 IV-A H0 9개 조건에서 가져왔습니다. '
+        'NAND 서비스 병렬성은 같은 QEMU 바이너리로 독립 검증했습니다.',
+        '- 고정 L에서 Recall 차이를 그대로 기록했습니다. H0/H4 비교에는 워커 실행과 장치 캐시의 효과가 포함됩니다.',
+        '- 실험 명령, 장치 카운터, Top-K, 쿼리별 수치, 메모리 배치 검증은 provenance에 적힌 원본 디렉터리에 보존했습니다.',
+        '', '## 재현', '',
+        '`scripts/run_iv_h.py`가 측정을 실행합니다. 원본 디렉터리의 `work/run.sh`에 실제 VM, IV-B 스크립트, '
+        '검증된 입력 경로 및 기존 IV-A 원본 경로가 기록돼 있습니다.',
+        '', '`scripts/report_iv_h.py --raw <run-directory> --output <artifact-directory>`로 전체 보고서를 재생성할 수 있습니다. '
+        '그림은 `scripts/report_iv_h.py --figure <timing-aggregate.csv> --pdf <output.pdf>`로 다시 그릴 수 있습니다.',
+        '', '측정값은 [paper-numbers.md](paper-numbers.md), 쌍별 감소율은 [comparisons.csv](comparisons.csv)에 있습니다. '
+        '각 CSV의 `raw_directory`가 쿼리별 원본의 상대 경로입니다.']
     failures = sorted(root.glob('runs/*/*/attempt-*/error.json'))
     if failures:
-        notes.extend(['', '## Recoveries', '', *[
-            f'- {path.relative_to(root)} recorded a controller failure and preserves its raw log.' for path in failures]])
+        notes.extend(['', '## 오류와 재실행', '', *[
+            f'- `{path.relative_to(root)}`에 실행 오류와 원본 로그를 남겼습니다.' for path in failures]])
     (out / 'README.md').write_text('\n'.join(notes) + '\n')
     raw_files = sorted(path for subdir in ('runs', 'parallel-probe', 'inputs', 'logs')
                        for path in (root / subdir).rglob('*')

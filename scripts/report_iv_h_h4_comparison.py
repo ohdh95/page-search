@@ -246,18 +246,22 @@ def report(root, target):
                 diagnoses[layout, cell.algorithm] = dict(diagnostic_row(unit), raw_path=raw_path)
             checked.append(evidence)
     require(len(timing) == len(diagnoses) == 9 and len(checked) == 30, 'unexpected completed cell counts')
+    keys = [(layout, alg) for layout in LAYOUTS for alg in METHODS]
+    timing = {key: timing[key] for key in keys}
+    diagnoses = {key: diagnoses[key] for key in keys}
     comparison = make_comparisons(timing, diagnoses)
-    table(target / 'timing-summary.csv', list(timing.values()))
-    table(target / 'nand-overlap-summary.csv', list(diagnoses.values()))
-    table(target / 'graph-payload-reference.csv', list(payload.values()))
-    table(target / 'comparisons.csv', comparison)
+    tables = {'timing-summary.csv': list(timing.values()), 'nand-overlap-summary.csv': list(diagnoses.values()),
+              'graph-payload-reference.csv': list(payload.values()), 'comparisons.csv': comparison}
+    for name, records in tables.items():
+        table(target / name, records, lineterminator='\n')
     figure(timing, diagnoses, target / 'figures/latency-nand-overlap.pdf')
     (target / 'README.md').write_text(markdown(timing, diagnoses, comparison))
     (target / 'paper-paragraphs.tex').write_text(paper(timing, diagnoses, comparison))
     save(target / 'verification.json', {'status': 'PASS', 'timing': 9, 'diagnostic': 9, 'smoke': 12, 'runs': checked})
     save(target / 'provenance.json', read(root / 'provenance.json'))
-    paths = sorted(p for group in ('runs', 'inputs', 'logs') for p in (root / group).rglob('*') if p.is_file()
-                   and p.name != 'report.log')
+    paths = [root / name for name in ('environment-raw.json', 'provenance.json', 'status.json', 'work/run.sh')]
+    paths += sorted(p for group in ('runs', 'inputs', 'logs') for p in (root / group).rglob('*') if p.is_file()
+                    and p.name != 'report.log')
     save(target / 'raw-manifest.json', {
         'directory': root.name, 'storage': 'experiment server',
         'files': [{'path': str(p.relative_to(root)), 'bytes': p.stat().st_size, 'sha256': sha(p)} for p in paths],

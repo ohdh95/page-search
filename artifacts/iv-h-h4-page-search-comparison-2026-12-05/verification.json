@@ -1,0 +1,857 @@
+{
+  "diagnostic": 9,
+  "runs": [
+    {
+      "cell": "smoke-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "per_query_search_work_identical": true,
+        "reference": "diskann/beam",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2667,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 2,
+        "partial_batches": 75,
+        "prep_pages": 10488,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "per_query_search_work_identical": true,
+        "reference": "diskann/original-s1",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": true,
+        "batches": 2639,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 0,
+        "partial_batches": 69,
+        "prep_pages": 10384,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "deferred": {
+          "insertions": 3855,
+          "later_target_expansions": 116,
+          "max_attempts_per_page": 15
+        },
+        "per_query_search_work_identical": true,
+        "reference": "diskann/deferred-k15",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2676,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 26,
+        "partial_batches": 91,
+        "prep_pages": 10497,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-deferred-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "deferred": {
+          "insertions": 0,
+          "later_target_expansions": 0,
+          "max_attempts_per_page": 0
+        },
+        "deferred_k0_equals_beam_h4": true,
+        "per_query_search_work_identical": true,
+        "reference": "diskann/beam",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2667,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 2,
+        "partial_batches": 75,
+        "prep_pages": 10488,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "diskann/beam",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "diskann/original-s1",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "diskann/deferred-k15",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "diskann/beam",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 16672,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 18,
+        "partial_batches": 476,
+        "prep_pages": 65513,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "diskann/original-s1",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": true,
+        "batches": 16555,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 0,
+        "partial_batches": 447,
+        "prep_pages": 65099,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "deferred": {
+          "insertions": 22937,
+          "later_target_expansions": 708,
+          "max_attempts_per_page": 15
+        },
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "diskann/deferred-k15",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 16718,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 216,
+        "partial_batches": 588,
+        "prep_pages": 65496,
+        "status": "PASS"
+      },
+      "layout": "diskann",
+      "pfns_stable": true,
+      "raw_path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "successful process exit",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "per_query_search_work_identical": true,
+        "reference": "starling/beam",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2667,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 79,
+        "partial_batches": 149,
+        "prep_pages": 10411,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "per_query_search_work_identical": true,
+        "reference": "starling/original-s1",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": true,
+        "batches": 2047,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 0,
+        "partial_batches": 77,
+        "prep_pages": 7994,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "deferred": {
+          "insertions": 9241,
+          "later_target_expansions": 837,
+          "max_attempts_per_page": 15
+        },
+        "per_query_search_work_identical": true,
+        "reference": "starling/deferred-k15",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2656,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 185,
+        "partial_batches": 212,
+        "prep_pages": 10264,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-deferred-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "deferred": {
+          "insertions": 0,
+          "later_target_expansions": 0,
+          "max_attempts_per_page": 0
+        },
+        "deferred_k0_equals_beam_h4": true,
+        "per_query_search_work_identical": true,
+        "reference": "starling/beam",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2667,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 79,
+        "partial_batches": 149,
+        "prep_pages": 10411,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "starling/deferred-k15",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "starling/beam",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "starling/original-s1",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "deferred": {
+          "insertions": 57898,
+          "later_target_expansions": 5028,
+          "max_attempts_per_page": 15
+        },
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "starling/deferred-k15",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 16582,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 1018,
+        "partial_batches": 1228,
+        "prep_pages": 64177,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "starling/beam",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 16672,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 419,
+        "partial_batches": 863,
+        "prep_pages": 65112,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "starling/original-s1",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": true,
+        "batches": 12966,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 0,
+        "partial_batches": 459,
+        "prep_pages": 50674,
+        "status": "PASS"
+      },
+      "layout": "starling",
+      "pfns_stable": true,
+      "raw_path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1",
+      "workers": {
+        "boundary": "successful process exit",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "per_query_search_work_identical": true,
+        "reference": "margo/beam",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2667,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 102,
+        "partial_batches": 166,
+        "prep_pages": 10388,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "per_query_search_work_identical": true,
+        "reference": "margo/original-s1",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": true,
+        "batches": 2070,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 0,
+        "partial_batches": 75,
+        "prep_pages": 8081,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "deferred": {
+          "insertions": 7369,
+          "later_target_expansions": 731,
+          "max_attempts_per_page": 15
+        },
+        "per_query_search_work_identical": true,
+        "reference": "margo/deferred-k15",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2657,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 169,
+        "partial_batches": 207,
+        "prep_pages": 10274,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "smoke-deferred-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "canonical_search_order_identical_to_h0": true,
+        "deferred": {
+          "insertions": 0,
+          "later_target_expansions": 0,
+          "max_attempts_per_page": 0
+        },
+        "deferred_k0_equals_beam_h4": true,
+        "per_query_search_work_identical": true,
+        "reference": "margo/beam",
+        "reference_queries_compared": 32,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "smoke",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 2667,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 102,
+        "partial_batches": 166,
+        "prep_pages": 10388,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "margo/original-s1",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "margo/deferred-k15",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "timing-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "per_query_search_work_identical": true,
+        "reference": "margo/beam",
+        "reference_queries_compared": 10000,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "timing",
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-page-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "margo/original-s1",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": true,
+        "batches": 12979,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 0,
+        "partial_batches": 450,
+        "prep_pages": 50745,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-deferred-k15-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "deferred": {
+          "insertions": 46077,
+          "later_target_expansions": 4668,
+          "max_attempts_per_page": 15
+        },
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "margo/deferred-k15",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 16587,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 1130,
+        "partial_batches": 1339,
+        "prep_pages": 64135,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1",
+      "workers": {
+        "boundary": "SESSION_SAVED",
+        "status": "PASS"
+      }
+    },
+    {
+      "cell": "diagnostic-beam-k0-h4-r1",
+      "cold_counter_zero": true,
+      "equivalence": {
+        "new_timing_prefix_identical": true,
+        "per_query_search_work_identical": true,
+        "reference": "margo/beam",
+        "reference_queries_compared": 200,
+        "status": "PASS",
+        "topk_and_distances_bitwise": true
+      },
+      "group": "diagnostic",
+      "guest_trace": {
+        "barrier_before_expansion": true,
+        "barrier_before_previous_page": false,
+        "batches": 16672,
+        "clock_scope": "guest steady clock",
+        "coalesced_targets": 608,
+        "partial_batches": 1024,
+        "prep_pages": 64923,
+        "status": "PASS"
+      },
+      "layout": "margo",
+      "pfns_stable": true,
+      "raw_path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1",
+      "workers": {
+        "boundary": "successful process exit",
+        "status": "PASS"
+      }
+    }
+  ],
+  "smoke": 12,
+  "status": "PASS",
+  "timing": 9
+}

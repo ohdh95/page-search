@@ -1,0 +1,3366 @@
+{
+  "directory": "iv-h-h4-page-search-comparison-2026-12-05",
+  "files": [
+    {
+      "bytes": 6680,
+      "path": "environment-raw.json",
+      "sha256": "225242a1913409f5ff3582c5e47582b33a68a6f6508e683e08a9c1bd0b539b15"
+    },
+    {
+      "bytes": 26180,
+      "path": "provenance.json",
+      "sha256": "413ca53a4d0a4e37b08e6d819f1e38f458b4447c2109ed627ea710f6df0da908"
+    },
+    {
+      "bytes": 76,
+      "path": "status.json",
+      "sha256": "9ad833073f7ec1eea9e0b1f723e1881b8e11f178ce6c74096c618a34a4c70115"
+    },
+    {
+      "bytes": 880,
+      "path": "work/run.sh",
+      "sha256": "f0bbef45f11d1414a8374ef35f680518134c3ca0383c3b61b6ed655ed884fdb5"
+    },
+    {
+      "bytes": 222,
+      "path": "inputs/cylon-revisions.txt",
+      "sha256": "0f1ea4026ca4efeafa99833db0fa6dee72f81ac25b50149da3bd0ed6e39e145c"
+    },
+    {
+      "bytes": 1928,
+      "path": "inputs/fresh-sha256.json",
+      "sha256": "96f99d77051ece5d2082fc282f3e593e4a21ddaa4494aa9237254a5bf94b6a4c"
+    },
+    {
+      "bytes": 5246,
+      "path": "inputs/input_manifest.json",
+      "sha256": "db9c99f9cd2fb2818e0016bf1dc0c4a0a0773fd93181c49cb75c9a8ddba6a6ab"
+    },
+    {
+      "bytes": 2330,
+      "path": "logs/benchmark.log",
+      "sha256": "30acf4268b6fa7228aa04f22f8fc85e2726b747f42b1e61a0261370e6153483a"
+    },
+    {
+      "bytes": 15515,
+      "path": "logs/build.log",
+      "sha256": "023db33ed0e5501830859f1ade553b5af8f3eb5226de6157825b243f8c165d5a"
+    },
+    {
+      "bytes": 2045,
+      "path": "logs/ctest-final.log",
+      "sha256": "4533a30055fdd10cd1569f62b9753ffaeb1b688795ceb1bc8ab860f7031052e5"
+    },
+    {
+      "bytes": 1248,
+      "path": "logs/input-hashes.log",
+      "sha256": "331a183d7994d70aa0c1f75d9de2e634fd8169c89e2f3116dcefb11f1a3027da"
+    },
+    {
+      "bytes": 1409,
+      "path": "runs/diskann/attempt-01/command.json",
+      "sha256": "bc492de13f23a32359e0a7db1638f5e5a44c485ce12732c79187263b38b95923"
+    },
+    {
+      "bytes": 224,
+      "path": "runs/diskann/attempt-01/error.json",
+      "sha256": "f3e117a485ed319e316fbd775a2adfc9a3347ed94bc70fc468e6524ff151cfb7"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/diskann/attempt-01/guest-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7259,
+      "path": "runs/diskann/attempt-01/guest-stdout.log",
+      "sha256": "d0414b410581222eb52b872d393d9c395ebc717a5b8e09650d6a7574259c75d3"
+    },
+    {
+      "bytes": 708,
+      "path": "runs/diskann/attempt-01/plan.tsv",
+      "sha256": "8261ac1ecaf5ee643ae74799a65729cf68d5a3790f306f6dda9ab41325bc8191"
+    },
+    {
+      "bytes": 192,
+      "path": "runs/diskann/attempt-01/search-timing.json",
+      "sha256": "6d0f204542aca3c924709cf4ce73e9829df8d0eb24d4acb257e007f4cb245402"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/affinity.json",
+      "sha256": "e0798b2d0a8362aa4ca2e525491df25bfa677253789faab44bada4c7dc505101"
+    },
+    {
+      "bytes": 5663,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/before_clear.json",
+      "sha256": "cee57fbe64eef15b0ac492838ebfbc8c68d5ddda4a7ae4874e926c96bddf2bb4"
+    },
+    {
+      "bytes": 2994,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "0dd7974c3c08247d31315d3f168de76986f5334810338d1e8005b3a1470edb7f"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 385,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/cell.json",
+      "sha256": "329ff45a59d3ecae7a9ff8e88eb7752982c59301f96e1dbf29e4f3930615c84b"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "f1b984fe1947186b3547ef5e335da29f163afe0c8a22ed77bec081fdff0ecfef"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "5dcc7eb0869b1d39a577afa83da87fa04fc4d4e177bd84027f3cc219bc18b59c"
+    },
+    {
+      "bytes": 1614,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "8a0511a2b8c0015304becd74adca57ac322ca00e8f71e6636ea1c51f946d28fb"
+    },
+    {
+      "bytes": 742,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "3e9abd2086f53f2243714176425e5bdf69f2541531a94d35cca81d8850fd3144"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 221,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/equivalence.json",
+      "sha256": "5568eff21d08a68958ff562c5e4bfc7aa5716818e12fadff118e085b4b32b72e"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "75088f801390ffa4e56c4a96ee79d9de6c4777be5dfc7353f1a44183529dbdf5"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3073,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/metadata.json",
+      "sha256": "d8d5ab41fb52af308fe6a4f77401215af7dfb864daaa5ca2dae02274d2223e27"
+    },
+    {
+      "bytes": 15563,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/placement-after.json",
+      "sha256": "444f5c1ffddf1b35fafd4383961979b54cffddbf86a58432e5b594b74881b745"
+    },
+    {
+      "bytes": 15563,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/placement-before.json",
+      "sha256": "dccd323aafe6e435651ad5a3724b8b16d844a56fab7fed8d36bd1f2f63493065"
+    },
+    {
+      "bytes": 6311,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/queries.csv",
+      "sha256": "7226b97e1561895d50a5c339df326847a8678b9f60abec5aa15511adf721a7e2"
+    },
+    {
+      "bytes": 1214,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/summary.json",
+      "sha256": "08f5ef4b13a9777be7b07ac3c7de9718634eb03ad3ac742719f1507b20595925"
+    },
+    {
+      "bytes": 10161276,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/trace.csv",
+      "sha256": "4652f9646ccaa9261e5cc60af781faa1abb185571ad90743daea41d860c98e38"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-01/smoke/smoke-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/affinity.json",
+      "sha256": "7d518811f2c526453c2367d1a9b72b2b1fd34cb9998c2ae469ebbf1888e607c0"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/before_clear.json",
+      "sha256": "c1b80be33387077039fa069574ed30d28fedc0c756f8a1247055ad4179272a98"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/before_clear.txt",
+      "sha256": "84ee5f712c7f8b02b602fc0c297faccd8e5e4826b3fee7ff629680065e485f77"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 385,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/cell.json",
+      "sha256": "ec545880cf3c4fc516ccf5fcc4b9d98e8b1c2a029d1c739feb99b6b7d2c382b5"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/counter_zero.json",
+      "sha256": "545cf405467d6c710dc398f7a4b1a308bb7bfe263baccc602b260b99703e8e46"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "a5b51660b8b11b4e49d4c3e4bbc0f7d2f3bbea1ba278ea2e40651c47edff0402"
+    },
+    {
+      "bytes": 1614,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "33a4ac02d214287a9e2354d297302a372d4735d0223c0a42030e8b44d1948241"
+    },
+    {
+      "bytes": 742,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "d04bccdf8aad9c7b3f7d69e64ba67c2c47f070979a8901754242093819e437a9"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/distances.bin",
+      "sha256": "55243a4b4ed31eb0fe4de5812864d7c9a3ad52f3260e5177171cef46e42662af"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "f8513b33dff561a36d6f9df5628ffa4e398f279d2c27050e93cfc34cc1873fb0"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/ids.bin",
+      "sha256": "83ce2554cdead61e822a730bc28bff6974f36fdb30e463c2b78acebf6950f3d7"
+    },
+    {
+      "bytes": 3056,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/metadata.json",
+      "sha256": "aa9798e256ca3734194de75baf3526039ed85dd0d47006954f69507a257da56f"
+    },
+    {
+      "bytes": 15563,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/placement-after.json",
+      "sha256": "c4849654c3fe7165b7422512df18b7cb8fd20427d477f0e0bf4d0b544644df39"
+    },
+    {
+      "bytes": 15563,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/placement-before.json",
+      "sha256": "b1e9a65a4c5ea1682bdcc67a18134e280a357dde1167cf0b9e3ed740753bec7e"
+    },
+    {
+      "bytes": 6847,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/queries.csv",
+      "sha256": "0a6b0d239ff40bd9e3f4d4a414a0f37b2500b80af3b72ed16171ffbf7770738a"
+    },
+    {
+      "bytes": 28282571,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/trace.csv",
+      "sha256": "780ba350f50e6409579399bd6aac68713b42d55aaf12b0cd6fa1a24d2e61ae62"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-01/smoke/smoke-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 194,
+      "path": "runs/diskann/attempt-01/staging-timing.json",
+      "sha256": "758c10bef03b1f30aaacb36aeff7b8722bfe99d430e5e14230c0634fd82ec7a6"
+    },
+    {
+      "bytes": 1409,
+      "path": "runs/diskann/attempt-02/command.json",
+      "sha256": "ac4ceb90a5101da7cbf462efba10f2334bb96225539f7049288be11e875c79b7"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/affinity.json",
+      "sha256": "b9dfac1c686ae98bc55c36dce80cd535e28b3100e062f661548f2ac1509569ee"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/before_clear.json",
+      "sha256": "03e6aebcfb3a8ae57717425a049fe6d297cfd82ae09d589a3b55473da0303391"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "ce1c8d69f65c21afc6e143d70b76b916a7860cb46781fbee62c954584f486cfb"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 396,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/cell.json",
+      "sha256": "abe423782006c47f4cb83895b4b09e4678205211055e1fcd5f3925ed9145f3f1"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "80b674502d7150d7c0c8123501412c7c02bda92783ae93f8eef00d0ecce6940d"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "2a07f9df5081bcb3322e41b7f1a01bf71b1a477e51972954d0ea7a0ccdd402bf"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "546b4a3573e46fbfbe222c6c23fbc6ec0067ab10d37d2f0ced1cc2f55abec5b2"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "060e3a3a9de4d6961697bc6c6a04019320fa8aa90239f2e4f2e6171dfbbbc6ca"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/distances.bin",
+      "sha256": "ed00f77ac15345b90b958c2031415c2a8d5c8bc5f660b4075ccce06402dc26fd"
+    },
+    {
+      "bytes": 211,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/equivalence.json",
+      "sha256": "26ae9b936ce8b3975501fcc9f620cfe9d2c476974d20cd8ac5167b369152ac0e"
+    },
+    {
+      "bytes": 235,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "c3e24cb48628fca3a521463fb6481bcdcdbe87060d45ce8c95ed457bca27a592"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/ids.bin",
+      "sha256": "5f91e90be7005e931ebd3b18e6e3a3916cbbc239f3601a109756af95b987ec84"
+    },
+    {
+      "bytes": 3081,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/metadata.json",
+      "sha256": "cc4f878b2459235d3e05aac66bd2d976a0a8c96311e326bf28612149211eb5e9"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/nand-overlap.json",
+      "sha256": "5a1e055a29d8ac8eabc44f634e026f7ba0abb82238036886f3a7a418cca66136"
+    },
+    {
+      "bytes": 296135711,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/nand_trace.csv",
+      "sha256": "cc617eaf0540eb14d51d92b6d92a1b16dcbcbf8f1476f45792196035970d05f9"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/placement-after.json",
+      "sha256": "d9016f46cf5c8a1c759e4f29addd8e295e416fd864c9bd34b37380d541a34e5a"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/placement-before.json",
+      "sha256": "61d072edb8e177e9bad898fe98def235f4f33e53eddf9674bb2cf460a4c8c2bb"
+    },
+    {
+      "bytes": 36802,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/queries.csv",
+      "sha256": "4fe79fdb564045fd2c3a88d4ae942fbe25480dafa295dacb7971acd1c97ab5a0"
+    },
+    {
+      "bytes": 1213,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/summary.json",
+      "sha256": "d36dce09a74cab6588d71bb46dd992426f44d17b731b1dc47f324816459e504c"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/trace-start.json",
+      "sha256": "c83909c7211791531b68b583655741fa92b31290ddb27a751d01812e93fca4d6"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/trace-stop.json",
+      "sha256": "9762411c5a6dc33d47ba008aeb5b2d8d30acefb7db4b7c0f83f849dfa5cde894"
+    },
+    {
+      "bytes": 64610491,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/trace.csv",
+      "sha256": "9c52c2a6a2018fbbf3f0439b7f2f360fd7d060202403ba7d9dd7da3fa43ae595"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/affinity.json",
+      "sha256": "ad69acd63645b521871c23fb4e304a0d0b30c9dfdebb915d317ce86be4e80311"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "64e4fd3cb5f1eade2efed82a3da37225e3bc52029109f6304bb77ef39a01bb3e"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "2d1b4f069220734152ac685b45411e53074e1a0600babf0a3a4e7cd2b3ab657f"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 406,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/cell.json",
+      "sha256": "7ab62e431a316628bfd90baf202351f3631e251a520733a1bd02404f8cdb654b"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "848a1f770c355db2a7a485d28929f4ccbea151b0573998e3099abea86ed20419"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "5e4cb7c848570d04a78de1d4f6b7e3b6b4d859996c48f38fe97ee30c2ebeba76"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "f0f5aa42685b2d0f38caa4019d9fc088c19b89fa9d291ab3d489c53c99057643"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "57c0909594f2ba71855687126de05b72441960f0e7e48abf01f39d0a0a83ef71"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/distances.bin",
+      "sha256": "2361ae4415e1cbbef9ff2c4ace307caa3956a23868ab602366f5f2ea352adca7"
+    },
+    {
+      "bytes": 333,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "a3b0cd29129773819fb25490ae0ea5dc2a57165a6fc5c5166b7743f330084b2d"
+    },
+    {
+      "bytes": 236,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/guest-trace-validation.json",
+      "sha256": "885a52c1eea451f69193d7ffa2a728a45eceb6f98d81d9e588ccf0c2ae215fd3"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/ids.bin",
+      "sha256": "9cd8be1feee910a7ef27a410f7b56184c8fa34d9f95f0762098c1d9d537ad1ba"
+    },
+    {
+      "bytes": 3086,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/metadata.json",
+      "sha256": "dbbb36797b9ecf0854c62966409cbbc57319f720a782822d9c0644889281b1e0"
+    },
+    {
+      "bytes": 1177,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/nand-overlap.json",
+      "sha256": "0aa4415bcdcec13481a63904ba1fb3347659c4585ecc0ef4979526d5fc23afa1"
+    },
+    {
+      "bytes": 296523740,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/nand_trace.csv",
+      "sha256": "8565c7ca7ddaa6394f8e8f5f7678f06675fe24bf5ba2c88781eab039f1b7ad9e"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "36aac818666ca2ecbccabfac257c45950197b5ede8c7e202a18fda65b719f38c"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "84ae6348c88c59b480b7cccdab23afbac5f5cb447138db07be48f844dae909ab"
+    },
+    {
+      "bytes": 36828,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/queries.csv",
+      "sha256": "cd798a24f3eb9f03ab78c4af7302a18916f93208961c08fdaf5c0e6e7d5d22c6"
+    },
+    {
+      "bytes": 1219,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/summary.json",
+      "sha256": "2b51ba66f9296783d0654d7bdfca0fe17c62f67fb548d54fe0af8c5416825d5a"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/trace-start.json",
+      "sha256": "fe06df73945a7f829bf27251404db71b1292b1eedb72c863cd9650c59299bcb9"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/trace-stop.json",
+      "sha256": "eca0acf0f4cf7f3009db584ffd8e60ff2d09a74e412b46457ab1164bdee2377e"
+    },
+    {
+      "bytes": 141054227,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/trace.csv",
+      "sha256": "852e763f5b23e935a4f5c42695acc6976408afe000ccd78be9a3885d4e597100"
+    },
+    {
+      "bytes": 64,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "ecd1b150a119cab183569ecde27257b8ca9ecdf94961436de456c3edad3d397d"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/affinity.json",
+      "sha256": "898aa842b572f55484ba1574b86edc056c70cfc3f9b28ba00adb79d87e5e2e61"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/before_clear.json",
+      "sha256": "b61f764d61a2401186fdac5ba248a49191d59b8f47d9d5c9ab619e76041d07cb"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/before_clear.txt",
+      "sha256": "feae3a121a1008d93a2ccdd9392baf79e1cf5e5b9e9f78895b7fadb989343820"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 396,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/cell.json",
+      "sha256": "01929b86018af7f84a408c196d2b48c3151934cea4256f4bb158745d188842fe"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/counter_zero.json",
+      "sha256": "cc19cd7f3ec8697240ef2bb93f62cc67178849da115fcd6b95d05cc5f27784d4"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "7348cab17d0d91bd954cfebb55fa1fab53e1348d8883588799532276fd3f766e"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "f18dfbeabaf287eb064ed0cfbe85129e22ffd9d613a927e9ce7c489f777948f3"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "edc2a75f1c66e35ab0b422ffd8f78d37119e7cccf4efcd74f971b47aa5f9f6c7"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/distances.bin",
+      "sha256": "27e1d5eb19eb39410ab8fc82a9d72c4a0843c51304cecd2acec4a6adec591c45"
+    },
+    {
+      "bytes": 218,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/equivalence.json",
+      "sha256": "82b26fbb83f9bf8bdc10aedc33e60d4535d0f67e35df37a02ae989c765226645"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "dbee0e74b6c5ddd1e9e843742096b7223f1f875bc9e01c64290455a80c2c23c7"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/ids.bin",
+      "sha256": "6dc8c752985d56f770fc1ba1df5f225ee5065dd85e1aa1dd1e3eac0c76243cbc"
+    },
+    {
+      "bytes": 3066,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/metadata.json",
+      "sha256": "aff58f170e973c44bc603f2a3e8766ff6dd45bbcf513a57aae96465e759c4c47"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/nand-overlap.json",
+      "sha256": "27df1e6f7ce853c782b1e5baaf8f2803a6f01ee5a59aeb547cd589b701e375fe"
+    },
+    {
+      "bytes": 296435453,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/nand_trace.csv",
+      "sha256": "53248c2a14d94d468ccc141db71da4ec180f5bd494a0c611af65cc7b3b15bfcc"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/placement-after.json",
+      "sha256": "84ae6348c88c59b480b7cccdab23afbac5f5cb447138db07be48f844dae909ab"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/placement-before.json",
+      "sha256": "ec56b326936e943cd59859e7c945cf05c7b7a849add7e2524e3d58b1280a8009"
+    },
+    {
+      "bytes": 40168,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/queries.csv",
+      "sha256": "79ad64928bf10ed039e6347bd2c0d00e98fd767971b0583fab63e9dfd629a361"
+    },
+    {
+      "bytes": 1211,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/summary.json",
+      "sha256": "0ba1e11898b6b74fe72a8a0f85d1c7326b96152c05408e506addd60fda23ee10"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/trace-start.json",
+      "sha256": "a6fc4a813df693aae299ca27b61c8412beb1e66c2ec3fe77dcdccd9e56d4e11e"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/trace-stop.json",
+      "sha256": "b11672628298a6114ad1d0db462b3253263f1fb1857486e655857941d3caaaa7"
+    },
+    {
+      "bytes": 179351352,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/trace.csv",
+      "sha256": "92a5c45b9e6bcd21a775ba9393af5f6945b118891f154779d54edf79bf048e51"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/diagnostic/diagnostic-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/diskann/attempt-02/guest-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 25239,
+      "path": "runs/diskann/attempt-02/guest-stdout.log",
+      "sha256": "f4e9d9672ce4dbee26b6942541b3c9680930dabeaa7ad442b2d225c6149fccf0"
+    },
+    {
+      "bytes": 644,
+      "path": "runs/diskann/attempt-02/plan.tsv",
+      "sha256": "bd2368353e43e66e6916c4b49a4851d9fd05ccf4ca5b7a17222624a5946ad166"
+    },
+    {
+      "bytes": 192,
+      "path": "runs/diskann/attempt-02/search-timing.json",
+      "sha256": "6d0f204542aca3c924709cf4ce73e9829df8d0eb24d4acb257e007f4cb245402"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/affinity.json",
+      "sha256": "f5252e2e4ebce82224cae69582909c0058d64d960f97249a7c149a7f35856abe"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/before_clear.json",
+      "sha256": "1926d9f51eb3a7a0439b24ba1c4157509302cd3157f8aeb931936b12671203ca"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/before_clear.txt",
+      "sha256": "d55fe7526a644addcb7b818470089de13fdcfb9db1b7b413838e2cf39991c928"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 393,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/cell.json",
+      "sha256": "eac250cdd9e7c13da318109a22b9f9939e2a5a382ec88cd76654187fa847b1c5"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/counter_zero.json",
+      "sha256": "17b03e5c84f1577a2ffe44e77ed89be6adfc83cdf3ae8754f7c727a0987b8b53"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/counter_zero.txt",
+      "sha256": "38942a0db1746184a1c83e937b2e6899d75537be4f2258f0eafe39de388c8393"
+    },
+    {
+      "bytes": 1614,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/cylon_stats.json",
+      "sha256": "4841f160786dfec8308acb5b94691528e7a9d99761ec597620892f50c8c40c9c"
+    },
+    {
+      "bytes": 742,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/cylon_stats.txt",
+      "sha256": "e7e0d119a5250862b5f495268b25b810ca04f2971eb915e904057517313c7c63"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 366,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/equivalence.json",
+      "sha256": "e4ab29095fbb86b6d7304715dbc533dbdbaf805739a3096a2dd22b5e66d84253"
+    },
+    {
+      "bytes": 232,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "75088f801390ffa4e56c4a96ee79d9de6c4777be5dfc7353f1a44183529dbdf5"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3077,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/metadata.json",
+      "sha256": "1dd6270e9973d12dd5be959ce7b963c13e0caddb420682b66d018e11a7803135"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/placement-after.json",
+      "sha256": "482b5dbbefe98362c97e50a02a9d7aca395574ab839b6c4b436c8525a31551d4"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/placement-before.json",
+      "sha256": "f49106fb0c8ca30bae8c5d6f2761d60aa0a07fc674674b9424c896d4359f23cb"
+    },
+    {
+      "bytes": 6306,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/queries.csv",
+      "sha256": "35bcec7d2b5caaf81b703312f4f31e82ed6bc77f8bc4d5bab1a8fd236e40d0f5"
+    },
+    {
+      "bytes": 1221,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/summary.json",
+      "sha256": "311e3229b1b61a7caf371e0936deac9a9cca810f2013d20d6441173b81428f54"
+    },
+    {
+      "bytes": 10161276,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/trace.csv",
+      "sha256": "7deb8805db06254b1b124bd4e19838aaafaae7ee28a6281c28dec8be6ce1bb2e"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/affinity.json",
+      "sha256": "08a6ada2ab9dd93797c11b2d3071861483fa75e34c581244103ce6b5ad037264"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "e2bec056c3536369fad7ae351d152302f64c0fb31b7ae3da26d44e1bdceb6f02"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "9b76cc2e57eef57be530c04934575c77658bfcef7d56c4aa3f0deec6e2bc226d"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 395,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/cell.json",
+      "sha256": "8b8ba1f56ea3a61b46c965d60312a7b9912788d55465b5c349848fcab0cb13c0"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "c5411875ef30cb9716c1a9c6c57e93ec098947d8151b0f3d2d925f489ec0aaec"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "b1b2672aa843a3994153105d28de348a596017a142f9ad3b5ccb851025c25da3"
+    },
+    {
+      "bytes": 1614,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "8f1f5304d8b1d97195e2f9fcde99b836930ee992b5305a1d66a48b18737c9e40"
+    },
+    {
+      "bytes": 742,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "b6cbe3ce68554a694f9c91a33909b92c7c80bfbde98eca85627f645dfc768e47"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 342,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "b46ab72f12cd44a1c4d95261fbb18c3255c902ac579c4a92b87960dc50244040"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/guest-trace-validation.json",
+      "sha256": "42d22a8967dabbe07a45bd32ee3bec23ac88971816848e345d6ede706193d2de"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3078,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/metadata.json",
+      "sha256": "0921e0eff163a20eb271613b8d4614c06d77d691088802c0a4da359ab57d0c09"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "b17b130ed9c3bcb52ab71a7d6d16e79e558148dc3c1a6d2e2990559e16b194d2"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "b8a25676f1a0027e798e7577b16035f2056af145bed5c691453503a4a35de6aa"
+    },
+    {
+      "bytes": 6314,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/queries.csv",
+      "sha256": "17c4120a2acfe595cdc659b3141ea30086ce2fbf4ddb5726bc9ef5bb3f6a6211"
+    },
+    {
+      "bytes": 1222,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/summary.json",
+      "sha256": "e50e1131ab697337ded5295d183b98aaa978366594a7e09336daad1fa1ccb97f"
+    },
+    {
+      "bytes": 22281209,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/trace.csv",
+      "sha256": "f739423f8b345cebdc21881c896d1a522f2fd789169ff90d5761b808893f1977"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/smoke/smoke-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/affinity.json",
+      "sha256": "962b368f479e8936b5996c25b3c26dcfe65d96744e299b2edf1228a93adbf519"
+    },
+    {
+      "bytes": 5619,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/before_clear.json",
+      "sha256": "fba35d2b5effcf45df9fab7cc44f229fd0a84092f5d09a00d8cbe80a28389274"
+    },
+    {
+      "bytes": 2950,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/before_clear.txt",
+      "sha256": "264e75ce350eb15ad5d49d7f127a23d444efcacb7f64d4435b01e887c3fd4e86"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 385,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/cell.json",
+      "sha256": "ec545880cf3c4fc516ccf5fcc4b9d98e8b1c2a029d1c739feb99b6b7d2c382b5"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/counter_zero.json",
+      "sha256": "7171a01aefcc0337e8aa61f1e1165167e2771f1f375b06636002e79077d168b7"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "ea0bbe79fa3c9c74b1dc7b07d35d042add7c6b20760de1fc46e245082eaad49e"
+    },
+    {
+      "bytes": 1614,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "c631f1a554df38dda58e53a4cfdac948f23349467b454f08f19601662edc099c"
+    },
+    {
+      "bytes": 742,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "dd94bd2c605f4365527e2a904039094a7bf30c802b36f55ca97bb75c3acb35e1"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/distances.bin",
+      "sha256": "55243a4b4ed31eb0fe4de5812864d7c9a3ad52f3260e5177171cef46e42662af"
+    },
+    {
+      "bytes": 228,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/equivalence.json",
+      "sha256": "069ead5a984b2e3f97bdd23c5770b45f1e4b325c57b864546a57d3100cf789f3"
+    },
+    {
+      "bytes": 231,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "f8513b33dff561a36d6f9df5628ffa4e398f279d2c27050e93cfc34cc1873fb0"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/ids.bin",
+      "sha256": "83ce2554cdead61e822a730bc28bff6974f36fdb30e463c2b78acebf6950f3d7"
+    },
+    {
+      "bytes": 3056,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/metadata.json",
+      "sha256": "aa9798e256ca3734194de75baf3526039ed85dd0d47006954f69507a257da56f"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/placement-after.json",
+      "sha256": "7309aef488f448ecf48db49eb37e51d0142e1bc126c6993643c011238b3bac30"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/placement-before.json",
+      "sha256": "996f35f8fdeb5568a834a60ddbba1b9b7813df8a803fc14babc115e18f27ec8d"
+    },
+    {
+      "bytes": 6869,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/queries.csv",
+      "sha256": "296d4a4cab044e92862e6cbd6984d8489bc735502bc657d918c470d15efa9c56"
+    },
+    {
+      "bytes": 1222,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/summary.json",
+      "sha256": "9a0687e64845650451de7a999f15c41af9561986a8d73de337d59ade82d507ab"
+    },
+    {
+      "bytes": 28282571,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/trace.csv",
+      "sha256": "b19d7d72d9663786abf2951661f8fd3970f711fb9a113b543e0e17e3123a86e7"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/smoke/smoke-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 194,
+      "path": "runs/diskann/attempt-02/staging-timing.json",
+      "sha256": "758c10bef03b1f30aaacb36aeff7b8722bfe99d430e5e14230c0634fd82ec7a6"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/affinity.json",
+      "sha256": "66ff689760c8f6e40bcca1d37294c0a0a1a826d83498ecafee08a2098eccc7dd"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/before_clear.json",
+      "sha256": "0efb983744b753fd6e6c361647a8c2cbc36ced9e833e3fd082004277638869a9"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "6a25ee21a428156f08fc11e46a52e39655e6a2169aa881ce2570e17a208fbe3a"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 390,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/cell.json",
+      "sha256": "628d0d75c2c899fb250c86b240e8bb98885800aef2a65bac38c8de38a9da257a"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "1eeb429d7b6e71c1f5f7593da5c2bb7046c364eb23e94f651e1319f543d4c542"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "2e0ff9996545a8088f59dd0a5e5db50362cf7a5573a4df34e0a67c41425b1f7e"
+    },
+    {
+      "bytes": 5658,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "f3e9ffe7d4a1ac02a04aefa17129fa20532cb0ffa40bea2053cd05523916489a"
+    },
+    {
+      "bytes": 2990,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "2fa58d9e27345fe456fd355df751ba60dbed46b1a1adc672e139767d0b234045"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/distances.bin",
+      "sha256": "2dd5af4657cfbd60776f32f7384f00ad5d6a96fafb0c40c34ce33b329a96efd7"
+    },
+    {
+      "bytes": 174,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/equivalence.json",
+      "sha256": "4fe78a0f4fbb66e94d16b1b823e70b0ca85f8a4850c262279846cc399aadf4e5"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/ids.bin",
+      "sha256": "e93cd42b9eb2566745047b576fed9569ee885932036c842d7ff51f1ce1f8295e"
+    },
+    {
+      "bytes": 3082,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/metadata.json",
+      "sha256": "1b8c3145f35d958a2dca3cbff4147002d742a210174678a31dd29530a5c70b5e"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/placement-after.json",
+      "sha256": "f63f6ada1c1897fb2a8a4b5dc9ce4ec3cb390391ad8359622656530a01569fbd"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/placement-before.json",
+      "sha256": "07f69597cdecc841197f7f55f6acd6b85c7f1f2846d80e2ecc8d9e86aa8d82f3"
+    },
+    {
+      "bytes": 1814711,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/queries.csv",
+      "sha256": "3b0615b632e8a80b1882e709b6da42d5b38af3a68eb662d946c3736db9f40ffd"
+    },
+    {
+      "bytes": 1217,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/summary.json",
+      "sha256": "52144408a6afa79ff5601ab62ace41aabd7a5fd22965a82a9566bb1cb0e19c3b"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/timing/timing-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/affinity.json",
+      "sha256": "34ef3ac8b1626c893e98a29887bcf4a7a9d8e090bcf9f734588248bd8a2908c2"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "3043c2a80b529a6bfff74688cae49e876a8cbc0eeb0e58671c90fa71e8d021c9"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "1e5202f7a22335ac86768597f6905ca5ec63727557e5682c911de46a9166b969"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 400,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/cell.json",
+      "sha256": "759a45fc09853c8a82b5204aaf684520d57fafd6eb0b002611e0133e84a92c38"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "dfe199e2ccb436e19f746ca320cf681ff50d2198d2215a911676e45ba493bebe"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "17f9e988c407878ff2235d2f452d5bbecd32b72584402a27350a54980d0e8027"
+    },
+    {
+      "bytes": 5650,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "2d2b3f178a6e5121537d273f86bd3357ec05736e37487f7c8916638e21d0e852"
+    },
+    {
+      "bytes": 2982,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "b6b26a3940b1b1f11fc5f4aa2e517dbfe517a43feafc5e0219c638a0b8ce2b3c"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/distances.bin",
+      "sha256": "2698afc263213e310848fa33f09a01ba4453e662f36a3b3a26658edffb686e91"
+    },
+    {
+      "bytes": 182,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "3eafed3db98cead03028f42108b9739fde14afda6db6c4cc7e6708228a07c0b2"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/ids.bin",
+      "sha256": "3852e2117f810a44cb6da848ef263ec67dfd376101249cb35bca75370a3a0158"
+    },
+    {
+      "bytes": 3087,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/metadata.json",
+      "sha256": "1e8e3de2be691674d9b5ce59a546822434fe22c3191143b6b8b87207c7bd410b"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "61d072edb8e177e9bad898fe98def235f4f33e53eddf9674bb2cf460a4c8c2bb"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "61d072edb8e177e9bad898fe98def235f4f33e53eddf9674bb2cf460a4c8c2bb"
+    },
+    {
+      "bytes": 1826523,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/queries.csv",
+      "sha256": "cd1c0d1f7656c622d975d24638cdba7de84060cc58d4a09c0b25c28d41ecac5a"
+    },
+    {
+      "bytes": 1232,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/summary.json",
+      "sha256": "cc34a3e07e8e029a292705a1c95cc04da0fde925a1215536cb4e07faf18681f8"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/timing/timing-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/affinity.json",
+      "sha256": "7fb5646fd27ee8938c1e43c0fd30218e2d8294fa2117c0fdd3c7ef997694ea8e"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/before_clear.json",
+      "sha256": "d0c34535ff12401162fed7d9dd274e02ffcebcdc97eda6ad772e55c94415d402"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/before_clear.txt",
+      "sha256": "f6fb8d6160e0b8b1e8e68c77a70a69515b5ac42edd607743659ba1bc58726caf"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 390,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/cell.json",
+      "sha256": "988dae6391c7dcb1f84db001713db57cf6814772b0e5269266e370ea88a4e957"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/counter_zero.json",
+      "sha256": "101762bd70d75c6476e01201388ff782b6d4e35035e653fc896aa87d910988a2"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "fa2e9e305f0246812bcad960ff7a29e80569f706bdc28eeba0622a528268af29"
+    },
+    {
+      "bytes": 5648,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "c7d0e6b42d221b819ba5874f45d3f390c31cc644a2cd46f110a1c2394e12a087"
+    },
+    {
+      "bytes": 2980,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "b6abbffbbfa449a383f88a5dca9f01c9806517db756b6be1ab15dd283c55cb42"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/distances.bin",
+      "sha256": "77f4d273d4189b2efe589f6a32fd1a28095a988a214d11e97a78757f6b5b5632"
+    },
+    {
+      "bytes": 181,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/equivalence.json",
+      "sha256": "b3e61b2e97e2f872665293eb8c621be2926a4be514aa409efc807d03e0a4da83"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/ids.bin",
+      "sha256": "c8b1e71d8b20b9e0bb02fad5be6d0ed322469fad15dae8c2bfbf38567a6d7389"
+    },
+    {
+      "bytes": 3067,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/metadata.json",
+      "sha256": "cf544fae9f7286d9fd8e7d37e41ffff8dd7aa656c63c30f2e785873dfb1717a6"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/placement-after.json",
+      "sha256": "61d072edb8e177e9bad898fe98def235f4f33e53eddf9674bb2cf460a4c8c2bb"
+    },
+    {
+      "bytes": 15646,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/placement-before.json",
+      "sha256": "f63f6ada1c1897fb2a8a4b5dc9ce4ec3cb390391ad8359622656530a01569fbd"
+    },
+    {
+      "bytes": 1991520,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/queries.csv",
+      "sha256": "b7f265b0ef482b50e45230bfb8ea827f3506cc1a205adad7512e157a8f227491"
+    },
+    {
+      "bytes": 1225,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/summary.json",
+      "sha256": "22513173b4ba1cc4e4dfaaa882955737723ef35ca1910298be18bd6637edfb84"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/diskann/attempt-02/timing/timing-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 1400,
+      "path": "runs/margo/attempt-01/command.json",
+      "sha256": "1ec14c65ed8fad16b3c9527ab23b0d4d7cbc55849c5053be26a65c22b51d0e2b"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/affinity.json",
+      "sha256": "bd09bc7b4f791140c5e2da9dd2606364d21763bc851f5b9600fb9d0bae2546a5"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/before_clear.json",
+      "sha256": "ffb87694b0f2f84a054049a88bb7db19266b70664de2e233559342a4fac2fd81"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "c6fbbb34f5fe3c0359aa337b111c776b45940713db3b662c7bf1e8a8d7ea4491"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 394,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cell.json",
+      "sha256": "76594ad4fe877f6a31a9df5cd754ec6bda23d1e2185ac7921d64f2621d3d43e9"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "259e6b0535c0d54bd55d3394c7fb6f217a79dd3701c908731dedb7b323a8807e"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "cdf03e37ae56d4a647371c745e3318b78a005ef73e2f421a7a84be3a419981d1"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "f155b84218d07989134449898855ccc7be2241ab95351fc1abc38ab4cb12979d"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "8c77e2485227a50ca4e7116b25a90b21283eb4ae8d570917262f064b45e5b074"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/distances.bin",
+      "sha256": "ed00f77ac15345b90b958c2031415c2a8d5c8bc5f660b4075ccce06402dc26fd"
+    },
+    {
+      "bytes": 209,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/equivalence.json",
+      "sha256": "2282ef0efe82deeffb5bc2d66ca15c5d64c3ccb76090d2e203e6292cb4f0f515"
+    },
+    {
+      "bytes": 237,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "dba7895d24461136786729a8ee46fb4e11ea639eb1cd5a09acf40e4d42688713"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/ids.bin",
+      "sha256": "5f91e90be7005e931ebd3b18e6e3a3916cbbc239f3601a109756af95b987ec84"
+    },
+    {
+      "bytes": 3087,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/metadata.json",
+      "sha256": "bda0dc48d5106180c65d6464efe8f2c3a271050d5da9a7a80a23b99c8ee1ea88"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/nand-overlap.json",
+      "sha256": "c9adb2501736e332381ab1d4844a1149533f0b1dd563e84a1f100329c4d7ca83"
+    },
+    {
+      "bytes": 227429368,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/nand_trace.csv",
+      "sha256": "cb21c7cfa3e539073bf5296a89e28458d57e5e37a58447dd7a1ee82a50b2d7cb"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/placement-after.json",
+      "sha256": "ef9c0a0e656c001d9f4367ff1c53017ab07610db198f76861e10b5885c511b30"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/placement-before.json",
+      "sha256": "ef9c0a0e656c001d9f4367ff1c53017ab07610db198f76861e10b5885c511b30"
+    },
+    {
+      "bytes": 36806,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/queries.csv",
+      "sha256": "52b79a08e935b55f5dfb9eef5d4fb034af5fef66e16cdd9b0c4db8a6ef75cab9"
+    },
+    {
+      "bytes": 1202,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/summary.json",
+      "sha256": "90788b5fab8680797795940be593732086d09d8124024eb5be2ef646a3a38d5b"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/trace-start.json",
+      "sha256": "d9bee621fe85cb8127155c02cc1b49ab8a91fcdc1341ced7eb6f0e2898aeef1b"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/trace-stop.json",
+      "sha256": "fa39e957394c267f0fd3e702006f953d49fbc168fded58e750c9c3b679b21c47"
+    },
+    {
+      "bytes": 64431877,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/trace.csv",
+      "sha256": "b23a6a5ecfcc8229c2c34652066ed8dfa2f6bdb4f5f830e43894c0a29f5c86b5"
+    },
+    {
+      "bytes": 64,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "ecd1b150a119cab183569ecde27257b8ca9ecdf94961436de456c3edad3d397d"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/affinity.json",
+      "sha256": "c22a468d2bb32148e7d04445f2961199caf90ae9e66187157b2ec1df2cb44f7a"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "7d649cac307109cc4ff1064524afd1d4eb3161ac1ec13189aa61e2dc2f0f2c0c"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "72f33b73d7ab8ee4b9cc5b35ba240b32daffed25fa8a3f8a3d0e88ab0cffb740"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 404,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cell.json",
+      "sha256": "b1d0f3256927a1a350df15a4aea5c05d7e03737847f8e12101a4a330d47ae27c"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "fb042d158f3ecddb5b2e1410f8756de71eb807ec0792929ca78d6a6bf5e82c37"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "933451c2deab60359c022d970f9473106c03fee03a46f500ca7fe0228f47b003"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "db5a4ff9fae83703a7f53384f2a30a1d5c325f073db1aa40019059efb15b465a"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "039b083405d394a3bf219e9a9537e9d95d2a976ff45c8f812ad657c69f07d1bf"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/distances.bin",
+      "sha256": "4c007bd671282de9d2614fa3ddece88aae42eca9463a26b5554c3e856c413ef5"
+    },
+    {
+      "bytes": 332,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "72531ece62e07ac3a7898c40bb5eb5107736da7402c00173bcae81dbb9822a9d"
+    },
+    {
+      "bytes": 238,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/guest-trace-validation.json",
+      "sha256": "aa042b5863a9e645537e3f189c71669bb3b7dc52a69ce6850ff3d8e8bee47076"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/ids.bin",
+      "sha256": "222caf5850f0e4a6c9c76eaccbed4fcfa642b51bb07a18459051f8c2d4df0e45"
+    },
+    {
+      "bytes": 3092,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/metadata.json",
+      "sha256": "fcebb2f923c8cdf12971dc4c47be7d906a24376c3e5d352309b1d2bbde9892a5"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/nand-overlap.json",
+      "sha256": "d60943b47b16e01b793409788b9ea70eca31092db9ad077d03cf622c64407e1d"
+    },
+    {
+      "bytes": 222369865,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/nand_trace.csv",
+      "sha256": "0e5b00f26080c20e51ae4d4c0aa2ede62e27324eceb9b020e7d7b509e1903c92"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "ef9c0a0e656c001d9f4367ff1c53017ab07610db198f76861e10b5885c511b30"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "81c6d78a7b6f716144c0848286d3b95b6decbf33d4e1fee8c85b9e77d3bcff15"
+    },
+    {
+      "bytes": 36854,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/queries.csv",
+      "sha256": "d8a10622d49f79c94bce1e3d5854f082f2c67e8c31eda0112941c47271f7786d"
+    },
+    {
+      "bytes": 1214,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/summary.json",
+      "sha256": "7f3317dc9cd2211229dd92bb5ff9b6771f71aa3db4471944bd3d728998e5cbab"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/trace-start.json",
+      "sha256": "16dfa9f33224e91b7c55e2cd07687a32c68f985b2838a776040afad0a9d78833"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/trace-stop.json",
+      "sha256": "4d291084b586bffb689df6112a3f0d8790951f2768a6eb8702094c6abd266f3f"
+    },
+    {
+      "bytes": 109403755,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/trace.csv",
+      "sha256": "2d859402dd3d43c07b6aa0f8928ba26a7d8a6fd4593dcf76c1a3cff11245720e"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/affinity.json",
+      "sha256": "7c4b71d379fa6956e5a40ef2fe91dcac3b68e26742c89f10339aacc0b225bcce"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/before_clear.json",
+      "sha256": "dd1b56661cb9d1837550d929391607be19e08df376437fe70a17b4e7b1b03907"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/before_clear.txt",
+      "sha256": "568d5b5f86b5402af3a1fd34245b5c8e6e51c989c3aa01003419adb7ff39d270"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 394,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cell.json",
+      "sha256": "0c9c3699a8cb7d2d200a49e85c8654aef4d5364827e017a870b6c385d44f5daa"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/counter_zero.json",
+      "sha256": "aa2b20dff1c0e1849a338c9f75276cc4f6f438110ffd16a66d7a43c43e19db71"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "8dd05f24364ab077dc9d09258824fcf271bafb5d21b5320bd016203543a13938"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "e95e00c711342e2f7c4cefddc18d7a9c6ef1405228ea708cff8413bddbe8eb21"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "e34f21149fae598b9f082cc52fd272b1a7bf895c0c4f113d29db88e9c6b8d4ec"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/distances.bin",
+      "sha256": "34536527611a98f542ff92ec09dc1f119955f6f4a97fc2ca9b12e820e96575ae"
+    },
+    {
+      "bytes": 216,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/equivalence.json",
+      "sha256": "f5591cc958e37721a6fb8a846ac3f7bd690c06c22d473b210f4c78e11192c667"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "5cdc58c12d76e94184a595555f797d50b8bd191c8fa13801f7f40b12eb01187a"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/ids.bin",
+      "sha256": "02f777d572b7c7734b63f542dc1695780ef6f907a6da47387c0f0440f3f895ae"
+    },
+    {
+      "bytes": 3055,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/metadata.json",
+      "sha256": "e95a24222f6ceecdc36cc2f49d3bedcc8b625de1540cdfb7534125da594996d8"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/nand-overlap.json",
+      "sha256": "05e49a8e35730d2f9ea5bf9898e97ebff2bcde6375157a6802c21f3ad6f1a777"
+    },
+    {
+      "bytes": 228781119,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/nand_trace.csv",
+      "sha256": "47eabe7be8db3286df1b82b3af90bd624a2bcf65db2cab295888bc3e89eeecc9"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/placement-after.json",
+      "sha256": "81083aefecc24650ec38fdf09ab827ece37b21489126530ce2dac2ef89bfb7b3"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/placement-before.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 39880,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/queries.csv",
+      "sha256": "98355d19fb9f7a3507c2f27a331d5db6f9e8d28d95ccf3fb32a035192da6765b"
+    },
+    {
+      "bytes": 1214,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/summary.json",
+      "sha256": "2586a823bb8a5677705970b57e4be1f53e54fd47ae9e0723922bc6fff4058b48"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/trace-start.json",
+      "sha256": "906931bad2aa69bbbfd6f1d6a498e73cd156781d6d291e7862d5425d65f0d114"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/trace-stop.json",
+      "sha256": "4454b72520b8a46d8a873ff9049fa40c4162c35e54ef31c9bbe412c5a7cae035"
+    },
+    {
+      "bytes": 143530764,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/trace.csv",
+      "sha256": "91bc26022116f985fbb3f3f24c4e1b34273b82cccfe167406d099cd0abd88bcd"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/margo/attempt-01/guest-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28227,
+      "path": "runs/margo/attempt-01/guest-stdout.log",
+      "sha256": "355bef251d7307ee7f26a42220411e343fbdefa26215f0c96d618258ec5b0d9c"
+    },
+    {
+      "bytes": 708,
+      "path": "runs/margo/attempt-01/plan.tsv",
+      "sha256": "034c077becaeca51612d4ef2845f115ed7983b0f3d1bd3e1050a418fedea3f06"
+    },
+    {
+      "bytes": 192,
+      "path": "runs/margo/attempt-01/search-timing.json",
+      "sha256": "6d0f204542aca3c924709cf4ce73e9829df8d0eb24d4acb257e007f4cb245402"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/affinity.json",
+      "sha256": "d0f5e1a0a74cbd387eb27900d80e0dce6fd43c46938b3f885870d48fc53e6dbc"
+    },
+    {
+      "bytes": 5681,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/before_clear.json",
+      "sha256": "2cbb5ea6140a80476a822c9c3759822fd6ed895fdd3390ead3208f6abaabfff3"
+    },
+    {
+      "bytes": 3012,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "e1a3b76e2eff6cbed3bba308c369b22021300021d1bc13f889f02c3fc019ee86"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 383,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/cell.json",
+      "sha256": "2d377cbb18fe80ceabf03e0203b7dfc414f2be1bd03d7fd4e96c361e019ce093"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "92dd29aefc196653e363b5085f7d3654a6537108db639e281f51f6a4eb2626b5"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "c0314b3abaded8072c3c9332cd1f6d73d6060615565a21d16f0ba167ecc7ecc8"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "875cfd0d36d726de35059953f5478afaf1a0458a2d4e54cc6f24b930884e243f"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "c5476e917387dde0096dee5dd714a0ef68e0b80235e3a886ac2b73566b025684"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 219,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/equivalence.json",
+      "sha256": "b7cd297cd2b3fe74abb403cc0c935f8be2fb04593443171a39afd63f94b8c14b"
+    },
+    {
+      "bytes": 235,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "c62657e3a8602e747acac3d82706a35071971cc538ac9ddb827720d47e7e80e4"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3079,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/metadata.json",
+      "sha256": "d004419815a18a4a792523838f496ca6e12a3d35f21aa72001321735e3b0ae78"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/placement-after.json",
+      "sha256": "eb21d13dc08abdd1d26ddb7b74133fdc47974f000aaa8fb4a1621b03f433b567"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/placement-before.json",
+      "sha256": "b1efdef6e7dc88f8478021fba89a960b30af9819a9e4afedd3c12dea69b045f4"
+    },
+    {
+      "bytes": 6325,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/queries.csv",
+      "sha256": "ded94697b0fe9d0d7b7c4410e062b6cab02b1d60c6885cd451b07c9eede71451"
+    },
+    {
+      "bytes": 1217,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/summary.json",
+      "sha256": "030769f8f7bd3a0349ee87f1ab0131b6ed90164ad5cc63408792c3f656ae29c2"
+    },
+    {
+      "bytes": 10133555,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/trace.csv",
+      "sha256": "9349560138bdcd9b9b629565397401ffe1b9f366e5c17bec5fa80f15b013779c"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/smoke/smoke-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/affinity.json",
+      "sha256": "2db4d8216c50a600d3a9a843e3847a58e082e5eda85b63c951ea951f361e0c63"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/before_clear.json",
+      "sha256": "862a88b0f7efbb5667a16ac44fadf13c2e920f87ec537a89660b3e33eb4b3036"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/before_clear.txt",
+      "sha256": "76035b3ca4e4fb684239b29c4571d9b8c21e478af4caf582af50adc22ee2ce05"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 391,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/cell.json",
+      "sha256": "7c596d7ada4a1a54a23f5d31d564141e19944cc4724a570000c67c8a84c78582"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/counter_zero.json",
+      "sha256": "254b41b6e475dc639379f7dcf3626c09ce514ba74db35f78e2f6074f40c8e7cd"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/counter_zero.txt",
+      "sha256": "a0fcebc36babeef3f57ec570d4745cb2a918fd6736a875e1022657e0c8a13620"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/cylon_stats.json",
+      "sha256": "287ab77e5106819b949322cfdeffb18b538db95a3985485d4c663ea89e19c144"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/cylon_stats.txt",
+      "sha256": "32787de5192331c9096bf8d1ef83342ef0ba4bf9cfc438d03e014a470112a2a8"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 364,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/equivalence.json",
+      "sha256": "a92555ec04be31606851cb75c3d5ee904af016f5bdbdf2bdcf8af46772ff2d9b"
+    },
+    {
+      "bytes": 235,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "c62657e3a8602e747acac3d82706a35071971cc538ac9ddb827720d47e7e80e4"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3083,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/metadata.json",
+      "sha256": "1c2f5ca97213b33a7c43ada1d790cfae42909609fd40b003c68d20cfa8f17c5b"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/placement-after.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/placement-before.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 6330,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/queries.csv",
+      "sha256": "01fd1bd7abc367524dc13814ddb5e5aa90f1539009228647461a90893bf5f63d"
+    },
+    {
+      "bytes": 1223,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/summary.json",
+      "sha256": "61ef42d9c35335a6985f559237b302e50542a846461faaa42b9d9d55aff48171"
+    },
+    {
+      "bytes": 10133555,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/trace.csv",
+      "sha256": "e42415a6938acef3ed37742a234b7f414b31cf7210efb0b1c6fabbaf7ee09b26"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/affinity.json",
+      "sha256": "c685a98bc26bf9da51fda719090f0cefb49389220375fac17b1933b3d37276c9"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "7332d18b346ec5f669c67987dfdeb0e89dbdc69a534e30163e45882448e9c53a"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "af0ced55db8a1fe93e2a43a46d7a90d8c9bbdf0f99c9588d7962f77a36500dcf"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 393,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/cell.json",
+      "sha256": "37277126d1ebadd5ee447ef438ded998a3c7272b4ef623bc164419c737cee0c1"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "4b1b088a5a7e250a2d6227b4700a3b2d54b1347e1da75ba9fc022210f7034d2b"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "afede60d56a4e4626bf765cdb32b62fddf35afe3060edfa5b768ebca7212c486"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "e67a68a4b14e5ec335519b6edbdc29c3302fd55c29c035251e6941191f9077f9"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "a4677e148d1129a6d3a462275ba0b029cd8b75e20363a50bceb37b3fb4970540"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/distances.bin",
+      "sha256": "73e452c258afcf4998ec41dbc2cf50650d7e6bfbc391f961dbe9130253545bf7"
+    },
+    {
+      "bytes": 340,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "59066b446dfc98d0ab731d0512f52ec79cd95350391fbbf22b78913197f60591"
+    },
+    {
+      "bytes": 235,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/guest-trace-validation.json",
+      "sha256": "f6e4ce21e50d1f5eb74942143b012f4b548fcc80323bf60c273e00a989823ce5"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/ids.bin",
+      "sha256": "b7cf111f017494056fdc5dd5f16c1e8edfee11aca10c7ccea20f1cfaee2bc3d1"
+    },
+    {
+      "bytes": 3083,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/metadata.json",
+      "sha256": "77e89b2703440b43b0e163b9c0760e3d94c461bd4ba814a00d3cf0b18a982024"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "9be72413e26c1b50981309d097be4e50427e702ecb7e42ff457a73f7dcd17e28"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "9683b6f8186a0273fc1c987f3a5b8a6cfe9d670fcf05e8b48cd5c5f36fbef40a"
+    },
+    {
+      "bytes": 6313,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/queries.csv",
+      "sha256": "57d67047b24f4d6cbe1f2091120978d42da1406952646f26cb1b93ceb29a38c1"
+    },
+    {
+      "bytes": 1228,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/summary.json",
+      "sha256": "9d5b5b361ed49af86e19e9ae21d9c6ccdc0ae171d069bc319d13bb7bd251fe58"
+    },
+    {
+      "bytes": 17243098,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/trace.csv",
+      "sha256": "9f3187df4e07935d8c179ebed867aa7eb05ccbb73eaf93e38f6fcf001dd857b9"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/smoke/smoke-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/affinity.json",
+      "sha256": "ef446d932f94e0294367aa142d300c6f0b69aa375136bb3bd2281d74ac64939d"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/before_clear.json",
+      "sha256": "6cb6aa53ab495852c997cd4a2252ecb07a2e1ac172927facce5816dd277804a7"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/before_clear.txt",
+      "sha256": "f2cecad540dbf830232694cb8e8cda5a3bce2981d19b6c9584bac83436b4891e"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 383,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/cell.json",
+      "sha256": "06e69e9930df505a33d074fb79fed217b371010b106cab862683d0c0c3ab5b13"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/counter_zero.json",
+      "sha256": "1b6c131546294cd63ec3d35801b802dc0751f503b9f83cfdaea2f9d019b4fa69"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "3331b292c389d00062623d7da453adcaa8c09a3498c2881730104e14e10b3871"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "1a897924a314dff58d9d967dc799371e67c5f178ef03b433a2339246efea6e95"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "e1d6ff1138eb2118a86e9ca4bd70d023f319118abaef203222a865332813e6b2"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/distances.bin",
+      "sha256": "0732fbf560d43e45d1c9a4fde20fb5b8905f1c1aaaf77b1eb2063223afcb0a63"
+    },
+    {
+      "bytes": 226,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/equivalence.json",
+      "sha256": "71acd52dc5d4dcf6e437c5d62467fb9a0d5f4b0b250b3e49152175b22d56eafa"
+    },
+    {
+      "bytes": 230,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "a23b04e35483064edaa47eaea772c06d88eebaf1c744fcad0a5c8a20421d42b3"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/ids.bin",
+      "sha256": "4d9a9071081503de05a6f814c0bb4a4698db8cf06c6d630e442e0dcbb261586d"
+    },
+    {
+      "bytes": 3055,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/metadata.json",
+      "sha256": "9a96068aa80e60c5b5ab38d9217855f5d8f1aa9f5456a03cfb8f4d763e9d535c"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/placement-after.json",
+      "sha256": "9683b6f8186a0273fc1c987f3a5b8a6cfe9d670fcf05e8b48cd5c5f36fbef40a"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/placement-before.json",
+      "sha256": "86795f802834d2db891660bb282030963ab8e2846810a34195bb20dd85ba1342"
+    },
+    {
+      "bytes": 6817,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/queries.csv",
+      "sha256": "9e19cc927db0a8dc4f33a81c6bf6bce1213b050f42e4bf65b49bb3f1a8b792e7"
+    },
+    {
+      "bytes": 1211,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/summary.json",
+      "sha256": "ef0583017f575a61a3d885cb685a9cc076a4eb4ea200d3d7b13f6c0cf5e24f36"
+    },
+    {
+      "bytes": 22621705,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/trace.csv",
+      "sha256": "14233f5f40510fa2ecc62b937e1eb6ea2de7b885f7d3d9330599f88d1056b7fa"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/smoke/smoke-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 194,
+      "path": "runs/margo/attempt-01/staging-timing.json",
+      "sha256": "758c10bef03b1f30aaacb36aeff7b8722bfe99d430e5e14230c0634fd82ec7a6"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/affinity.json",
+      "sha256": "248eedd81a5a3d612272bb1d2c58d99fb43531c91abbc6a2b71a509e230601c4"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/before_clear.json",
+      "sha256": "8d37fbf57ff8585a2ee59983aff86e2d7e9a5c63563326e22b28b2a08bc9aa6d"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "4d0927198d31b5a16499a45e9dfad89564e7f53eea0e9cf88a3825fc7cc53262"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 388,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/cell.json",
+      "sha256": "25a267ab55568b3aa166e5c3f7a1ce47ce0d9c2543c0023674ccdfb4ea98fa06"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "51d5f32477682cbd42bc43f50f76a8d912f9eef2b4527999f7523795159ad749"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "f4b8ecc43f1874d2f39555414f6d12ed4f5dcf1491ef873c8603bbfc54b2c844"
+    },
+    {
+      "bytes": 5673,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "8248cab0010ea327d5fb6ec868c818d07d354dde80751022b0b92fa924a2dfa7"
+    },
+    {
+      "bytes": 3005,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "a32fa2001a6aecf41061fbf9418c2478c068d3074095bc00108f02870d188f15"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/distances.bin",
+      "sha256": "2dd5af4657cfbd60776f32f7384f00ad5d6a96fafb0c40c34ce33b329a96efd7"
+    },
+    {
+      "bytes": 172,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/equivalence.json",
+      "sha256": "ce52ea4df979ebf1811d03954fac569398e0c5660ab54c1cd86ca84c6dc05eb7"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/ids.bin",
+      "sha256": "e93cd42b9eb2566745047b576fed9569ee885932036c842d7ff51f1ce1f8295e"
+    },
+    {
+      "bytes": 3088,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/metadata.json",
+      "sha256": "510f581b47951d868b79bd0787cb38707c66bcac12fb92a7bcf21c301e1c3036"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/placement-after.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/placement-before.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 1814976,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/queries.csv",
+      "sha256": "4b799e96dfac2502db06686fb51e4153fd9524e71bc95ca8392feed6ce999316"
+    },
+    {
+      "bytes": 1212,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/summary.json",
+      "sha256": "ffb062865233aba5a3f35035053bdee197b5252c842b57dbcfb5c66b75721fe8"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/timing/timing-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/affinity.json",
+      "sha256": "c017290033b750aa1aa51281fd411bc6803995f8da5a3f5435e7cc193b15039c"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "9efdcb64dc2210bfebbe359ac8dab34c9c03f08b0a2064e382f2b03ad99fb10b"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "b83ba57be602213846321313ad77687a002f5a55973e57fac46978ddc01e6ad0"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 398,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/cell.json",
+      "sha256": "ae3d0acec7f6108c0f0d87bc87e55932a0e854f00f8cbc055e42482dd3c13949"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "d8c2585ca5f38c6816be648da0438a76ba228eb51176acf6d4cd9f9e8467fd1f"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "a07b4a4ab0dc682b7c07738dad4a95ef28cb27e7c2868c7a053b3424179c37a2"
+    },
+    {
+      "bytes": 5669,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "d3df5621a8653cb68a2cb7364463bf1e80b51db151a53a6fda88c2c93fc484b1"
+    },
+    {
+      "bytes": 3001,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "ba5133e0c95a502afa79e20815d7c21bdc2e4417ef1add13e599b546f8a56aa8"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/distances.bin",
+      "sha256": "c827a9c97713548cac82dc71c62b2e97f5701d55b0348a14e16efed44c765360"
+    },
+    {
+      "bytes": 180,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "d74f859c06b28b656af141e298ac95812e970077ac183bdca3bfc2d7a475efb7"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/ids.bin",
+      "sha256": "d8b9afdf49a7ff1210554c6222f35f9b24bb6c0c77ec6305a113ac606e2b905c"
+    },
+    {
+      "bytes": 3085,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/metadata.json",
+      "sha256": "1eceddb0a34ae307dc98d184775ff5f8fd6aac4fa67fbd3f76b9abc858e2fc08"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 1825822,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/queries.csv",
+      "sha256": "f4d07e35b52c93ecb1c132f9c0d678c08bb07581a3bfccc148cf768d974c4741"
+    },
+    {
+      "bytes": 1224,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/summary.json",
+      "sha256": "ff380172260ae34c146a873e095caebc0f49d8583c6fe5a774076ac7b558ef38"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/timing/timing-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/affinity.json",
+      "sha256": "0ed8140e553f6656e358b3272687bed44446502dd7bae25c14929cf9e2d74687"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/before_clear.json",
+      "sha256": "e548b57d0940b3978def88b971be3dccac5b32689528fc1dc02888e8ccdc765c"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/before_clear.txt",
+      "sha256": "32c9f6925b9e6bca6b1c970149311883abfc38e9926506c727618456f64a0bbb"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 388,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/cell.json",
+      "sha256": "9653063e7985842c621fb3ba6392fb6f7c8f1510d4895e70bb4c10bf7cb77d44"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/counter_zero.json",
+      "sha256": "c3553226ec4e9f687f6c7c6e2081c3b5ae6a001cd036588b313754bf58ba51fc"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "51f266cecc99731542c5b15303f58aa4660118766542d7b80e78092bfd19a642"
+    },
+    {
+      "bytes": 5681,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "d285144bd49de4bc88efca2259429e80537ff9989c6a1b4da641716802067b1f"
+    },
+    {
+      "bytes": 3013,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "ab5c0a2e39fec8f273f36671d4d55df043159fe3c052ae2be4c9b54db2bc9f10"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/distances.bin",
+      "sha256": "56846d408ba2225329507100101a77143cfb94444adfc64ebe038e255aa8c97f"
+    },
+    {
+      "bytes": 179,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/equivalence.json",
+      "sha256": "0ffadc158c044a337362747537033faf3edefb740ff39606b573c79cb0d4b2cb"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/ids.bin",
+      "sha256": "55f07da26062b1c328b2eee979f4d71058f4f996d1ac72d775d99bc7863fe13c"
+    },
+    {
+      "bytes": 3064,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/metadata.json",
+      "sha256": "4f7f347c01ff468bd92cac4302a24985eaf2f0540c518de42572e9a2a365ff64"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/placement-after.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 15632,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/placement-before.json",
+      "sha256": "e7bf54c20e4370460f1755f6004d1a92e2fceaf2bb66656f6b5556fbf66d8a0f"
+    },
+    {
+      "bytes": 1969979,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/queries.csv",
+      "sha256": "79208112a7b1c511ca85976aca3a9d33aff0f2bd9cd755227bb5a7bd66fbb90e"
+    },
+    {
+      "bytes": 1220,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/summary.json",
+      "sha256": "b5b3acd50010e639c800c4e1256189bb21a8e4dacd595d8428b79b5f86f447cf"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/margo/attempt-01/timing/timing-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 1415,
+      "path": "runs/starling/attempt-01/command.json",
+      "sha256": "112956ee29bbfd87ccd6f9a111cadb83b3249c3c8201987ce4c5110ba9aadb98"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/affinity.json",
+      "sha256": "194a5373e3023930eb6f7de7a6de08421cc5bdd0fa08c54035078ac4cf55c8aa"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/before_clear.json",
+      "sha256": "b997c4bea583df48740c418521d30544b6b3b69d99301c3743f8d21b1e613bde"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "b5348ba18e2a4129c954145c823b91c1044dfe3958ea634b1437d5dc28a20fb9"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 397,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cell.json",
+      "sha256": "138e5d18a8b835fa74cc0b108c40a7a1bcca8a7ee2b43d8a7d9b631854980668"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "099f7c4be07b6cd6c2a4f5b44856ff21535912abd74d5227db49bdb5fbac8e2e"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "8a602f96bbfc20d7e9692f5bf2955ca20e891eac5282fc78989711b08d7d735e"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "b60871fe7379c591c30d48a89f2dd1ca6f6c22cad51ea9a4540de7c4a00c5d29"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "0724e1765d75b2a9ed38c1fbcee52bea41a5d33d48219abfe7bb661d90577c2a"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/distances.bin",
+      "sha256": "ed00f77ac15345b90b958c2031415c2a8d5c8bc5f660b4075ccce06402dc26fd"
+    },
+    {
+      "bytes": 212,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/equivalence.json",
+      "sha256": "ae0fa93121b59760054be35dde476b107384c7377fff82a89c63817ce20c3941"
+    },
+    {
+      "bytes": 236,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "f7499cbb3c02eaed1def212e0a52f9bb85b7b3e005dc51b904de7fb7602f636c"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/ids.bin",
+      "sha256": "5f91e90be7005e931ebd3b18e6e3a3916cbbc239f3601a109756af95b987ec84"
+    },
+    {
+      "bytes": 3093,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/metadata.json",
+      "sha256": "8f34028c4154109510d99267c5882bfbfd685ac97875a578c4a64e85c9a1b462"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/nand-overlap.json",
+      "sha256": "c42bd1c98fb84577ef9b0e69b079ab7756a2fa7cbb987cb0769aa6e91984feb7"
+    },
+    {
+      "bytes": 227318531,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/nand_trace.csv",
+      "sha256": "77caa425b6a1db34a7cd1caebf23d9c3de1e18a31c357b73db19167364ee5c7f"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/placement-after.json",
+      "sha256": "82c213eb8e6f39929259fa8a2de08f593e06fc6d26f3a62aac1f378ffa00bac3"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/placement-before.json",
+      "sha256": "c68cd06804efee1134df395e1f0e2f8414091ea5220960f0b0b452b7ffd1a566"
+    },
+    {
+      "bytes": 36843,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/queries.csv",
+      "sha256": "102f29871046a8c996fa8aa05bbeba0cd44ad9332543087edd292ca1629fabcd"
+    },
+    {
+      "bytes": 1223,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/summary.json",
+      "sha256": "43356398ef4ed608f6eca288c9ff6e22f05bd57690444cfb94d78af48c426ca4"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/trace-start.json",
+      "sha256": "8c38e80c370872b4f73d6c3e912c50f7e3abcff27d1d10d69a441174bb4c0225"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/trace-stop.json",
+      "sha256": "17c534009ed6fff203d12c06999d5ffcb9565f7241d98fabb4fbae52e258c566"
+    },
+    {
+      "bytes": 64527133,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/trace.csv",
+      "sha256": "bab150a1e64970dc8a0461876eff82d150197a08445fb88c71e772f57c18661c"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/affinity.json",
+      "sha256": "b91526fd533633768fa60a8af34d0d8d9123dc9160615e921ac0f785afd68653"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "1973991bd6ad05f73ed22e32001db2f8192a5a8a1109deb6f0b7fd6dedb94f1a"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "5f68aa7049afceda8bd1efdcb6970d25d290b2c00d2d2ef479337e08bf892165"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 407,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cell.json",
+      "sha256": "5ede6a35c0d532f96def376d29da606e4ea510fe78ebdf37221b2dba245d4173"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "3b330b486eda383ffdc5da924911024ef4b6d41cd986bc9e4b1af110e58139e8"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "e3ad7d9050c9c76bf572c1887917bb0c61cfc5f37d479568536391845edd8d18"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "b3a7d98a360b9467e3d5e95ab939ff4deef05cfb94acec048dee51cacb4d937c"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "0a35f0e80ee76fc21d6101066c459de79f106315d582929b1d970a6ada3b7619"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/distances.bin",
+      "sha256": "c8aef692b1b86ebe88f9b7a31fe7a0684783a974916c11d776979040a4ed4017"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "046077f429e28a7e34eea6476052a34de0b80486961b9d31c7cf6212de5a3e78"
+    },
+    {
+      "bytes": 238,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/guest-trace-validation.json",
+      "sha256": "432465fe9a5520b868bde0d9b6be1466a3b892448dde12cabc1edba7f18f8208"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/ids.bin",
+      "sha256": "9b58d8a63eaea93e4731f56065d5af57ea63b68f74ecccdc735d4da25504b71b"
+    },
+    {
+      "bytes": 3098,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/metadata.json",
+      "sha256": "849782ad921d122c3c8fadc1b7fef03cb05ec0ab7ab837aba99eff5ed2402544"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/nand-overlap.json",
+      "sha256": "ade8a0850c839fb78b4b42da330cb1d277d0d157e10466baca8589b5b2c7353d"
+    },
+    {
+      "bytes": 222326076,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/nand_trace.csv",
+      "sha256": "b28e340826f3324241134513538e2e4569ef6ad5c1e0bc2778a0184d6e8c69f1"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "4d9e5f25612730d99c31877b98edb7d233d9954926160a97bb30e81070668fd0"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 36863,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/queries.csv",
+      "sha256": "68ae901b88776b1fa305f85d4a3f25835c0fe43dcad41fadb879f0143db3901a"
+    },
+    {
+      "bytes": 1224,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/summary.json",
+      "sha256": "00ecc0212a9f174427a620d4162746b41713dace08d40647262c18e74c882f86"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/trace-start.json",
+      "sha256": "a4c2341c5909130670f9c6dbe46d5da930db297b729602adb330fb1728dd05ff"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/trace-stop.json",
+      "sha256": "f49e779323dc888de4fe24fb7901370880736b9706f69d59f3ae6ce475c0df17"
+    },
+    {
+      "bytes": 107480778,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/trace.csv",
+      "sha256": "29f8897a4734d842d07617316bfb4a98f6227dc842c494c9ccc61e35217a1ca9"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/affinity.json",
+      "sha256": "64ba08777f2b39f519d68d6783e6af6ac2bd933c00daa9e49bee30fc91ef7f1c"
+    },
+    {
+      "bytes": 1582,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/before_clear.json",
+      "sha256": "17acb52480059e624f33c0ed0adc45228b8d61a1dcd3b41296089915aa11ba88"
+    },
+    {
+      "bytes": 714,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/before_clear.txt",
+      "sha256": "61a12de4722758b2b57c506d4178cfa5fc694e14a5aaab617fc2e7e6e1c53da3"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 397,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cell.json",
+      "sha256": "56113d822fbb301cb5550c5a25ff5dab4edf7d40c1c962f502554dc38a856463"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/counter_zero.json",
+      "sha256": "e8d4ee28a0e506b1c680445516fd954cbbc6d429677e932c7ecb210b54e0f10f"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "74d6676f895690c0906b45ef18f8e8aeaaea6d7c49f0f4013b90aff0f9036f2d"
+    },
+    {
+      "bytes": 1615,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "3243d2bf8a88a4d8b2169f8e378e75fcd8b21e41b1094ef0d1c11244f03f2f92"
+    },
+    {
+      "bytes": 743,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "ece3f18348b77609362c2ac9d93176ad1b59d961d9b493a609290783b876f7b7"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/distances.bin",
+      "sha256": "15097be4d8b478d53e3b469cdacc9912ffd048e2bded6087d106bcb98f6df86a"
+    },
+    {
+      "bytes": 219,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/equivalence.json",
+      "sha256": "e73c7eaebbacd2166aef15d0dc0b32d2f6ba44a830270d1e88b98815b75fdac8"
+    },
+    {
+      "bytes": 233,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "424a98d63d23ab612e32d513a7b5d8b17cb2e1a18acdcae8507be9807edad534"
+    },
+    {
+      "bytes": 8008,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/ids.bin",
+      "sha256": "d1c57e893c1324b5a5c9d9d7add44e9b327d15e92d64b86d01ec0ab3782e1cca"
+    },
+    {
+      "bytes": 3060,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/metadata.json",
+      "sha256": "fd10c88400476c71f84d8a94074372e629858e1b598cec1afedc09448fe73c01"
+    },
+    {
+      "bytes": 1179,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/nand-overlap.json",
+      "sha256": "ba12759561ed7a91390068e06aaefec6cfa8635d8eea49020762b384611d856d"
+    },
+    {
+      "bytes": 229289502,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/nand_trace.csv",
+      "sha256": "91230bded466c9b9bff27cb4ac7f50aad4cdb4f1c0446c5cd43b6508f15a900b"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/placement-after.json",
+      "sha256": "fa5bebc40db7ae2ab2b635f9832ddd8b94e7f704e2b8b0bec16f0de1f1aec17a"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/placement-before.json",
+      "sha256": "82c213eb8e6f39929259fa8a2de08f593e06fc6d26f3a62aac1f378ffa00bac3"
+    },
+    {
+      "bytes": 39879,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/queries.csv",
+      "sha256": "f3e1b5886a09a759f4346bd5f992e62f79a7066afe5de4985ad6a747a76c9c62"
+    },
+    {
+      "bytes": 1204,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/summary.json",
+      "sha256": "609acbd9e3bc3991dd1a30f865f0011618261ddaa9ca0e93dc3e3ea3bbec25aa"
+    },
+    {
+      "bytes": 250,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/trace-start.json",
+      "sha256": "bab30a238cc728a049ac2f2527a3329534ab4340672fffcfd38446be68c284b2"
+    },
+    {
+      "bytes": 256,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/trace-stop.json",
+      "sha256": "a1a95ae555413f1728e3b8046cc40ac5c6faf6ee0c36a9012e2e504ee6488620"
+    },
+    {
+      "bytes": 143494618,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/trace.csv",
+      "sha256": "492867546f46d9ca4b47816d779277773d869ff6c68af6e066845cdcc998b13c"
+    },
+    {
+      "bytes": 64,
+      "path": "runs/starling/attempt-01/diagnostic/diagnostic-page-k0-h4-r1/workers-joined.json",
+      "sha256": "ecd1b150a119cab183569ecde27257b8ca9ecdf94961436de456c3edad3d397d"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/starling/attempt-01/guest-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28353,
+      "path": "runs/starling/attempt-01/guest-stdout.log",
+      "sha256": "70e8b3b0488d2e75904a99a665b906f212e5abbbd2aa6c4358b816ebc3596e53"
+    },
+    {
+      "bytes": 708,
+      "path": "runs/starling/attempt-01/plan.tsv",
+      "sha256": "636812ca8d02a55de4ddd384730dc90019ff5fb94daf2dfbe40449e4891c1fc0"
+    },
+    {
+      "bytes": 192,
+      "path": "runs/starling/attempt-01/search-timing.json",
+      "sha256": "6d0f204542aca3c924709cf4ce73e9829df8d0eb24d4acb257e007f4cb245402"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/affinity.json",
+      "sha256": "e2af1a77a0c4ad7870f367ac14cfb8806d56dc495a079eb3fe11a0c8b6d9af68"
+    },
+    {
+      "bytes": 5700,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/before_clear.json",
+      "sha256": "8525db4b79f501983809a337306da418ccab18de7bc62e6c0fcf07a299c56576"
+    },
+    {
+      "bytes": 3031,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "71ce1db57b2d12277f2678777014f76fa876f7732efeebd03b1a6b565ad4ef32"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 386,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/cell.json",
+      "sha256": "7ab3a5d16e1f45d4893a757f3e23b828db8865365335ffc6922bd6ca2b773ebf"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "5a83809d7a3b2475f307047eeed2dfbcd587439bdae5f4dccc5150e8b927a229"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "4af32624ae2118714fc6e83bb53a11ca19be8260722f97fec093b2b819677e41"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "cac42ef260972aa98bb24fa5c0fbf682dfe6d4466f854cf7f8c75e6bdd3787ee"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "a1a2982cb41e48fadd0ba3733780cacfaa2fdca22905ec36e673c5269ea2b254"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 222,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/equivalence.json",
+      "sha256": "eaf9f248ee485e574ed692e14961e920f2db651c3127e5a26901db853c6b9b82"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "3345d6a5ead374f62df892a1133df0dc1d89eaf7cabf532115802252b74283da"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3085,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/metadata.json",
+      "sha256": "939cc7d4e1c3b08957d98ca0bd6c434f3870d8ae6b863dc47c2e703caa7cdce6"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/placement-after.json",
+      "sha256": "073c9e73ed2ca07c47788c7f26d885d0dbc1609c5b5d2647ef15948266447d51"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/placement-before.json",
+      "sha256": "cba29b76fda48172cf4ed74efcbc1abae5279ed7e6b569c66b06cbcc5989525b"
+    },
+    {
+      "bytes": 6314,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/queries.csv",
+      "sha256": "409d1accd8a8066f1a9870eb4c77f15779cbe3880bf0742862d61b005d4041bb"
+    },
+    {
+      "bytes": 1229,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/summary.json",
+      "sha256": "1aeded9b43dbbcc2a6a350eaff12cf30332f2f2dc5e9f3b4f2bf8022d1e0e552"
+    },
+    {
+      "bytes": 10146883,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/trace.csv",
+      "sha256": "8882431ac0c212ccc87846e8894a53096628787c71cbf1b5962fdfdb429835f4"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/smoke/smoke-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/affinity.json",
+      "sha256": "a22b3e63cab12ace18c92d481692a0056a3266813d59220e62ce72055617425a"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/before_clear.json",
+      "sha256": "afdd6c8c9dc02e95d81986188cc967725fbc26dd18718ce92483ed63ef65f5e3"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/before_clear.txt",
+      "sha256": "be27d0990460501ccf8cf4f28f232cd9383f32f266e98092202303a8b98bb07d"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 394,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/cell.json",
+      "sha256": "3c22f3f9b6ce55e3521a361cf9887544e12e5ffe6a73f3502cef0c16ca1b6925"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/counter_zero.json",
+      "sha256": "6688439aa5a230da02364eeec3ff947771e79f483c23ea3413efa2d820e28bae"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/counter_zero.txt",
+      "sha256": "b0d5c28f1397e59d8481d4de7c2843e8fb17a1b186750e1d38f79c495303c9c8"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/cylon_stats.json",
+      "sha256": "70e96bd438f0d3266f7ea97ee11813301635867af68334513390c507b33b43b1"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/cylon_stats.txt",
+      "sha256": "bbc2645ee9fcbd31a2b9cbae79fbcb0153c900dcbaf3fc4906a404ae52a3bd34"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/distances.bin",
+      "sha256": "96f9f487e3c2432c07fb7649bc23a0398d9d727a26b8b582dc38726dbad96ea4"
+    },
+    {
+      "bytes": 367,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/equivalence.json",
+      "sha256": "c6166d7b58dfefae059d4cf64615d7a0177d1cd463b81d03e6318034e5c4ac22"
+    },
+    {
+      "bytes": 234,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "3345d6a5ead374f62df892a1133df0dc1d89eaf7cabf532115802252b74283da"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/ids.bin",
+      "sha256": "b28f0cf5209b800719e64ee792ee6fc2263c5546c97383cafcef7f9c5f84cfe7"
+    },
+    {
+      "bytes": 3089,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/metadata.json",
+      "sha256": "a4938b6b366bf0ac4d331119b9dd951d891da7f26a9931e070dc7ee76e634658"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/placement-after.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/placement-before.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 6313,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/queries.csv",
+      "sha256": "9bc0a7c9bcad869f6fa01f1d2279e90fac4b90ed74c7ddaba3c203b96608db47"
+    },
+    {
+      "bytes": 1237,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/summary.json",
+      "sha256": "d7d7f2da0ac00cc285b159a890c1c67e8b3fa8b7f5d2ce2c04f73993356e7c98"
+    },
+    {
+      "bytes": 10146883,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/trace.csv",
+      "sha256": "348c765dbe9624f25de8baea5790fb0ffe87ec2bc1bd0d8bdabbb1ae9ce0b399"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/affinity.json",
+      "sha256": "64e819757906a4d2505a4e402bbd97633f1af32e32104b28e42bacceac589ff2"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "deb8d1e70f97227dd5c0a8ddef8f03f277e4444b341ad4c35512c807ff15237c"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "60d683f38819af3dc4c1f3d4017489fe781030410ae2d61256d1e985cac6f051"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 396,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/cell.json",
+      "sha256": "f6dea17478a25ab7355ddb65515d6c30e0a89a55de763ebac706579fcc344b4e"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "645f34111b04a7fac1cc9cb2b624666e603413b9fd4bdf6ec7e3faab49886f54"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "4bc98ca0f70e785b77a00f8b35f5363d78fdd193cfff3a1e979011289144dc28"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "ee747cb85989ed64df2510a33a5df86f7f816b6620a83823cea3d5fa78cde251"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "b840046891653a40e34f92f605715454bd124225c4bcac8fc5d830270899fd20"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/distances.bin",
+      "sha256": "0affca1880f939fccb8849f56d104f4de648e4840e476db019e4f595feea2288"
+    },
+    {
+      "bytes": 343,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "aea0d985fb98c8027aa2b1854006ced814407fe65d8b3342cfa469b4b9d08f74"
+    },
+    {
+      "bytes": 235,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/guest-trace-validation.json",
+      "sha256": "8027312f5f304244a8d459212a10f966162e87d7dacf41cabc4b0a5c4932670f"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/ids.bin",
+      "sha256": "e1c16342298807c8b32b366622296062dded170e700f597b4d3b5a7800e2b295"
+    },
+    {
+      "bytes": 3090,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/metadata.json",
+      "sha256": "e9aa482a6502fe54a5b85222526c2a3c741638949f9319acc943df00abcbaba7"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "511a8433de10ca4ff40e380ebf43a072866fea9765aa9f011a4e963a582d1935"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "e749b164c968ef588beda033deafd6316c4624192c9246e7726efcaa1f8d22eb"
+    },
+    {
+      "bytes": 6317,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/queries.csv",
+      "sha256": "8959e7b452ae628550c528c35eac4ad923160945b2aaa3b75211fa32374adea2"
+    },
+    {
+      "bytes": 1225,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/summary.json",
+      "sha256": "3f248854a84484dd1db0e7ff06efbbde39e5179c906cf13f76bd50431daa1f69"
+    },
+    {
+      "bytes": 16907835,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/trace.csv",
+      "sha256": "f9db687dc882e9ebc0d641418abdeab24a41a95257b232fc1991cb876ffe236f"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/smoke/smoke-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/affinity.json",
+      "sha256": "1f3093060430c4bf166c8151b734ad8af4d2d14b784e2dfbf2006b110204a61e"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/before_clear.json",
+      "sha256": "61998203c9fdef380c1ddf0cb2177c27a2f31e69ccb270d3bcff7b76cf095749"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/before_clear.txt",
+      "sha256": "11de918c1501374ddf8f844059309289d726fd5fc4314e2cf0c867bec5aa1388"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 386,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/cell.json",
+      "sha256": "481918ee5df09cdf5dcd70de10ee336fc24d8039b8369120d073b24e0b25070d"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/counter_zero.json",
+      "sha256": "a06b15f46b36ac170c8910a30b2fd38ea0b37e907edae3167ec4ee6ee322cf80"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "97ae1d7e73ee6fa68f6163cf9fe6aec4372770a4df45a92888d6f5e75fe12dab"
+    },
+    {
+      "bytes": 1607,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "404f31446b712eec3c2519f565f636b69344d0f0167323b3c630e6fb972b1496"
+    },
+    {
+      "bytes": 736,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "a1ffaaa6c577886f53a9a003570d9eb581ffaee94260fed65179d8c556b57401"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/distances.bin",
+      "sha256": "35336f4a116c868245970895bab8248959412333e461f33fd1ba11e7dfc18122"
+    },
+    {
+      "bytes": 229,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/equivalence.json",
+      "sha256": "086047be418a9355099bc8b887a83b725e5dd675109f5f41201c753318b143f8"
+    },
+    {
+      "bytes": 230,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/guest-trace-validation.json",
+      "sha256": "e1440e5a6439803844f905de115341596ee6681f80b7e34bd5a7ce03f3cd0820"
+    },
+    {
+      "bytes": 1288,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/ids.bin",
+      "sha256": "40c3c4f0a0cfc1d6bb8fec6ab3799799306e77a200af294b00b9f94ecc8ccbe3"
+    },
+    {
+      "bytes": 3061,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/metadata.json",
+      "sha256": "103b2335b8296106e8048c16f70c59dceb5935cdfd10cad58847a7cfc982b474"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/placement-after.json",
+      "sha256": "e749b164c968ef588beda033deafd6316c4624192c9246e7726efcaa1f8d22eb"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/placement-before.json",
+      "sha256": "e749b164c968ef588beda033deafd6316c4624192c9246e7726efcaa1f8d22eb"
+    },
+    {
+      "bytes": 6809,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/queries.csv",
+      "sha256": "8ffd39fc1d52fd65f158a2fde3c26046d9938b0cdc942c0f1bfa9e33bfa06491"
+    },
+    {
+      "bytes": 1211,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/summary.json",
+      "sha256": "287f76b328d8b04b28ce786917b91bd02ae9dff6353cc42ae2a76d589e08ca0c"
+    },
+    {
+      "bytes": 22408881,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/trace.csv",
+      "sha256": "d750fcbb59d4adc03e8cfc1dcee882511598e28475f2682be057c3ef3542d434"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/smoke/smoke-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 194,
+      "path": "runs/starling/attempt-01/staging-timing.json",
+      "sha256": "758c10bef03b1f30aaacb36aeff7b8722bfe99d430e5e14230c0634fd82ec7a6"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/affinity.json",
+      "sha256": "af9088c2ed1866cabf57eaebf778e1d3f84d89627bc3360108348e485bce6b17"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/before_clear.json",
+      "sha256": "3857d9cd6af7569fe2d7b3d03b761c2371ccd2da50a7eb51f36cc092a0a96b93"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/before_clear.txt",
+      "sha256": "cc3190bf305dc8dde7d237cf8203f5f301de93379d368d75081b4b502d22f15a"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 391,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/cell.json",
+      "sha256": "173bd92ffaf67790e08a40fca594e137f69801aeadc3403bc3a1babc162bbc5a"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/counter_zero.json",
+      "sha256": "769800eb7863aea06c1447a85f97c26d4b44c5edaa794f1610db7652a5ad9579"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/counter_zero.txt",
+      "sha256": "d458ca16568fe5abfef8f6184533c3c16eaa9d0469c51739012d401e5341e26d"
+    },
+    {
+      "bytes": 5658,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/cylon_stats.json",
+      "sha256": "c0328cb0a7052ac3d63f7da7a434c8d5cb52c4587a37cfe4af03905cd1ec672b"
+    },
+    {
+      "bytes": 2990,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/cylon_stats.txt",
+      "sha256": "72065d45fdd06389a90733bf1b465156761f226989ca19ea50ccab700b32e4b4"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/distances.bin",
+      "sha256": "2dd5af4657cfbd60776f32f7384f00ad5d6a96fafb0c40c34ce33b329a96efd7"
+    },
+    {
+      "bytes": 175,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/equivalence.json",
+      "sha256": "4bd3d8d2a69ef2d31c5dfd4667f3cdf0d6afb4ed5c9e3990c7c357d541b1b519"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/ids.bin",
+      "sha256": "e93cd42b9eb2566745047b576fed9569ee885932036c842d7ff51f1ce1f8295e"
+    },
+    {
+      "bytes": 3094,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/metadata.json",
+      "sha256": "ba1530e1b877c31b420e1ea00dd43a2bfc8b28c1c244925aa5098febbd09cb1f"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/placement-after.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/placement-before.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 1814645,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/queries.csv",
+      "sha256": "e76f52aebd1b89d02a61597e9a98ccbf21265863dcf4d45b12950eb55ef90231"
+    },
+    {
+      "bytes": 1218,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/summary.json",
+      "sha256": "1a1e7261deac4cf4de432e70a047a1bc064e35b221f16c6cdd931e0ca8918b26"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/timing/timing-beam-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/affinity.json",
+      "sha256": "3caafc2adc078ab47ed93b404138e6025e2e18e06e21a8ff259c2b7e23fc3e4a"
+    },
+    {
+      "bytes": 1581,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/before_clear.json",
+      "sha256": "1b794cdf4531616b2af4df13b66bc9d513307c6a55ba1c83795005e6e77e564d"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/before_clear.txt",
+      "sha256": "a9f5012f17db8838732b95c75ee57155849a5a1051c586e8dc30d7c6015ee6c8"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 401,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/cell.json",
+      "sha256": "ddba7d5c20feed49ab1a93c84b3dcae18a7799e9184a417a020546f13059c5ac"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/counter_zero.json",
+      "sha256": "97647535a53b06fb158634425591608f77cfe3c1483384d90ada6a3faffcf71b"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/counter_zero.txt",
+      "sha256": "865263cfbe66e729b2daf661d233466c787398957ffe9e14411f7b4cae3e9e98"
+    },
+    {
+      "bytes": 5658,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/cylon_stats.json",
+      "sha256": "73d933f29dc8f33d571727dfe8b9fdd286a0913eac41f7421dc724ce6996a7ba"
+    },
+    {
+      "bytes": 2990,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/cylon_stats.txt",
+      "sha256": "8256a260d3633e48b0ea5e6eeae8fda0dd127cb9a29f0bac197201f7dc8b2644"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/distances.bin",
+      "sha256": "fb82fd38fac47a713742f8185ae82bbcefa8ed0b262eba071f706617e070b793"
+    },
+    {
+      "bytes": 183,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/equivalence.json",
+      "sha256": "f46980c2ddd40f6b4db09cf3c8d7c73b28c2f7e7eab264f7724a9fc0b674fc90"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/ids.bin",
+      "sha256": "39bb586f08e0d9783144741b0150bf0407b9b9cc6f56be37d84b863d6a7d4a18"
+    },
+    {
+      "bytes": 3098,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/metadata.json",
+      "sha256": "1522c12cb4c3ea2d600c46d6a997b309bac32a2da66e1df3ed5cf1e6ca4b3016"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/placement-after.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/placement-before.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 1825544,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/queries.csv",
+      "sha256": "0231b7492a0d187ff1e67982d7747041c084784b121726e908482b9bc5c00fb2"
+    },
+    {
+      "bytes": 1218,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/summary.json",
+      "sha256": "583026c5e8fc46a49c3e6bd249c2b6d7bd8306b5fe66c550c2817c65a757b7b9"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/timing/timing-deferred-k15-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    },
+    {
+      "bytes": 451,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/affinity.json",
+      "sha256": "c60fcae3d0a0cb0a53ff05e4a8cfa1514d0cc7c9c2d31d749c0a1a1f8078db39"
+    },
+    {
+      "bytes": 1584,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/before_clear.json",
+      "sha256": "f5784cad7c76e0f3e3fd86c56c5274c5f911124a755d15908bbd275de2fa883c"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/before_clear.txt",
+      "sha256": "e9cdf4555b0f99eabc2f140ffef1dbd4da858db576db6f08651de6bd86bd1cc3"
+    },
+    {
+      "bytes": 335,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/cache-clear.json",
+      "sha256": "beace5ca48778c1ab7d94157deaf15d00a066458a58d069ca8753c39c5efcef4"
+    },
+    {
+      "bytes": 391,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/cell.json",
+      "sha256": "a16d8e9783feb6cbbdf09c6738677fdc356fa52b05ba399068cccca0e98c45dd"
+    },
+    {
+      "bytes": 1578,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/counter_zero.json",
+      "sha256": "7ba00e8270edbaf419c42d6a597868cfcedcf4eb4512f86b741caf3ff6f1f92f"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/counter_zero.txt",
+      "sha256": "b5c011fb38b077fd2e0e5c13105d1dce746e5497ae97666563079624e254bc48"
+    },
+    {
+      "bytes": 5653,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/cylon_stats.json",
+      "sha256": "00792b05506cf777069f8f5e07f2889d2d83e1c7438ad8c4e0c50487f4fdfccb"
+    },
+    {
+      "bytes": 2985,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/cylon_stats.txt",
+      "sha256": "1c861323c8ab041394bb51eabfaa99c5f83a0445cd3663050b921a239a4a6fb7"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/distances.bin",
+      "sha256": "e566190f1fb608e740182f6069d07fab805a85f8c7acd9f72ad1b74985948dc8"
+    },
+    {
+      "bytes": 182,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/equivalence.json",
+      "sha256": "fd5f3b844191a864c2aa13658caeca3efff30e56db5124830d9184803541ef29"
+    },
+    {
+      "bytes": 400008,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/ids.bin",
+      "sha256": "68b4fa051c299b6e7c36414bd3489858879a1b925ca21496629d8da30416ecff"
+    },
+    {
+      "bytes": 3069,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/metadata.json",
+      "sha256": "17191994ec08e71ac6a1612454e83f60b781ecabe43dd09943afa3fe03cc3d21"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/placement-after.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 15652,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/placement-before.json",
+      "sha256": "a539caa62d1c0812f44ca8addce32c117f1d4608e98477e113c119d09a15cf15"
+    },
+    {
+      "bytes": 1966939,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/queries.csv",
+      "sha256": "e5b268ced88eefe04446719809f133bea38f18bc623601519dc4eae3ccc3b7c0"
+    },
+    {
+      "bytes": 1216,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/summary.json",
+      "sha256": "be1587bf63124104216b9a961cff5e6064200d1bf2c717b965258ab3c09dae7a"
+    },
+    {
+      "bytes": 54,
+      "path": "runs/starling/attempt-01/timing/timing-page-k0-h4-r1/workers-joined.json",
+      "sha256": "9e71ce7c6257d4a856c7a21d6e90cfb5f89fee90b94abb04fc3992734d557f2c"
+    }
+  ],
+  "storage": "experiment server"
+}

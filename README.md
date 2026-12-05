@@ -293,3 +293,6 @@ BIGANN360M에서 DiskANN·Starling·MARGO의 Beam과 Deferred(k=1)를 H0/H4로 �
 
 [Original σ=1과 Deferred k=15 추가 측정](artifacts/iv-h-sigma1-k15-2026-12-05/README.md)은
 Starling·MARGO의 신규 4조건과 기존 CMM-H 11조건을 합쳐 NAND 읽기, Graph Payload, Recall@10을 비교합니다.
+
+[H4 검색 방식 비교](artifacts/iv-h-h4-page-search-comparison-2026-12-05/README.md)에는 DiskANN·Starling·MARGO의
+Beam, Original σ=1, Deferred k=15 본 측정 9조건과 첫 200쿼리 NAND 서비스 진단이 있습니다.

@@ -21,11 +21,11 @@ MEASURES = (
 )
 
 
-def table(path, items):
+def table(path, items, *, lineterminator='\r\n'):
     require(bool(items), f'no validated rows for {path}')
     keys = list(dict.fromkeys(key for row in items for key in row))
     with path.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=keys)
+        writer = csv.DictWriter(stream, fieldnames=keys, lineterminator=lineterminator)
         writer.writeheader()
         writer.writerows(items)
 

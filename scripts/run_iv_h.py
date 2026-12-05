@@ -5,6 +5,7 @@ from collections import defaultdict
 import csv
 from dataclasses import asdict, dataclass
 import hashlib
+from itertools import groupby
 import json
 import math
 from pathlib import Path
@@ -225,7 +226,7 @@ def summarize(unit, cell, revision, nand, gate, placement):
 
 
 def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
-               iv_a_graph_session=False, validate_cell=None):
+               iv_a_graph_session=False, validate_cell=None, separate_kinds=False):
     worker_source = (HERE / 'verify_page_cpu_map.py').read_text()
     directory = f'/var/tmp/ivh-{int(time.time())}-{layout}-{attempt.name}'
     binary = directory + '/page_search'
@@ -264,8 +265,8 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
     try:
         retained = None
         for i, cell in enumerate(cells):
-            unit = attempt / cell.name
-            unit.mkdir()
+            unit = attempt / cell.kind / cell.name if separate_kinds else attempt / cell.name
+            unit.mkdir(parents=True)
             gate.wait("SESSION_NEXT", 240, **{"pass": cell.name})
             if i == 0:
                 print(f'{layout}: staging retained graph and PQ', flush=True)
@@ -309,6 +310,16 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
             save(unit / 'placement-after.json', after)
             stream.send('SAVE')
             gate.wait('SESSION_SAVED', 240, **{'pass': cell.name})
+            if cell.helpers and i + 1 < len(cells):
+                drain_check = """
+import sys
+from pathlib import Path
+names = [(task / 'comm').read_text().strip() for task in Path('/proc', sys.argv[1], 'task').iterdir()]
+if any(name.startswith('ps-read-') for name in names):
+    raise SystemExit('frontier helpers still running after SESSION_SAVED')
+"""
+                host.remote(['python3', '-c', drain_check, str(stream.pid)])
+                save(unit / 'workers-joined.json', {'status': 'PASS', 'boundary': 'SESSION_SAVED'})
             artifacts = {'metadata.json': 'metadata.json', 'queries.csv': 'queries.csv',
                          'ids.bin': 'idx_uint32.bin', 'distances.bin': 'dists_float.bin'}
             if cell.detailed:
@@ -335,6 +346,8 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
             print(f'PASS {layout} {cell.name}: {summary["latency_mean_ms"]:.3f} ms, '
                   f'{summary["nand_reads_per_query"]:.2f} NAND/query', flush=True)
         stream.close(False)
+        if cells and cells[-1].helpers:
+            save(unit / 'workers-joined.json', {'status': 'PASS', 'boundary': 'successful process exit'})
         failed = False
     finally:
         if failed:
@@ -349,18 +362,29 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
                         host.device.delay(False, quiesced=True)
 
 
+def trace_rounds(path, queries):
+    count = 0
+    with path.open(newline='') as stream:
+        for query, events in groupby(csv.DictReader(stream), key=lambda row: int(row['query_id'])):
+            require(query == count, 'missing or unordered guest trace query')
+            rounds = defaultdict(list)
+            for event in events:
+                rounds[int(event['beam_id'])].append(event)
+            for beam, group in rounds.items():
+                yield query, beam, group
+            count += 1
+    require(count == queries, 'incomplete guest trace')
+
+
 def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
-    rounds = defaultdict(list)
-    for event in rows(unit / 'trace.csv'):
-        rounds[int(event['query_id']), int(event['beam_id'])].append(event)
-    require({key[0] for key in rounds} == set(range(cell.queries)), 'missing guest trace query')
     duplicates = partial = batches = total = 0
     per_query = defaultdict(int)
 
     def target(event):
         return tuple(int(event[key]) for key in ('page_id', 'node_id', 'slot'))
 
-    for (query, beam), events in rounds.items():
+    last_ticket = 0
+    for query, beam, events in trace_rounds(unit / 'trace.csv', cell.queries):
         first_by_page = {}
         count = 0
         for event in events:
@@ -388,6 +412,9 @@ def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
         require(sorted(int(e['vcpu']) for e in starts) == list(helper_cpus[:c]), 'wrong active helper CPUs')
         seq = {e['batch_seq'] for e in starts + ends}
         require(len(seq) == 1 and int(next(iter(seq))) > 0, 'helper markers have different batch generations')
+        ticket = int(next(iter(seq)))
+        require(ticket > last_ticket, 'helper batch generation is stale or out of order')
+        last_ticket = ticket
         start = {(target(e), e['vcpu'], e['thread_id']): int(e['timestamp_ns']) for e in starts}
         end = {(target(e), e['vcpu'], e['thread_id']): int(e['timestamp_ns']) for e in ends}
         barrier = [int(e['timestamp_ns']) for e in events if e['event'] == 'wait_end']

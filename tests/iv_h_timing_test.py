@@ -13,6 +13,7 @@ from run_equivalence import fixture
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from run_iv_h import Cell, compare, validate_guest_trace
+from run_iv_h_h4_comparison import compare_trace
 
 binary, destination = (Path(value).resolve() for value in sys.argv[1:])
 destination.mkdir(parents=True, exist_ok=True)
@@ -33,7 +34,8 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
                  for alg, k, h, graph in (('beam', 0, 0, True), ('beam', 0, 0, False), ('beam', 0, 4, False),
                                           ('deferred', 0, 0, False), ('deferred', 0, 4, False),
                                           ('deferred', 1, 0, True), ('deferred', 1, 0, False),
-                                          ('deferred', 1, 4, False))]
+                                          ('deferred', 1, 4, False), ('deferred', 15, 0, True),
+                                          ('deferred', 15, 4, False), ('page', 0, 4, False))]
         plan = out / f'{layout}.tsv'
         plan.write_text('\n'.join(cell.line().replace(' 4 300 ', ' 4 25 ', 1) for cell in cells) + '\n')
         cmd = [str(binary), '--storage_backend', 'cmmh', '--data_type', 'uint8', '--dist_fn', 'l2',
@@ -63,6 +65,7 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
                 shutil.copy(out / (stem + emitted), unit / local)
             metadata = json.loads((out / (stem + 'metadata.json')).read_text())
             assert metadata['H'] == cell.helpers and metadata['graph_access_stats'] == cell.graph
+            assert not metadata['page_pipeline']
             assert metadata.get('timing_only', False) == (not cell.graph)
             assert (out / (stem + 'graph_access.csv')).exists() == cell.graph
             result = validate_guest_trace(unit, cell, helper_cpus=cpus[1:5])
@@ -75,9 +78,30 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
             compare(units[alg, k, 0, False], units[alg, k, 4, False], 7, canonical=True)
         for h in (0, 4):
             compare(units['beam', 0, h, False], units['deferred', 0, h, False], 7, canonical=True)
-        invalid = replace(cells[2], graph=True)
-        plan.write_text(invalid.line() + '\n')
-        process = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=env, timeout=20)
-        assert process.returncode != 0 and 'invalid IV-H cell' in process.stdout + process.stderr, process
-        assert 'CMMH_STAGE_BEGIN' not in process.stdout
-print('PASS IV-H timing equivalence, duplicate-page coalescing, empty/partial worker slots, and retained graph/PQ')
+        compare(units['deferred', 15, 0, True], units['deferred', 15, 4, False], 7, canonical=True)
+        original = units['page', 0, 4, False]
+        single = cmd[:cmd.index('--iv_h_session_plan')]
+        single[single.index('--search_mode') + 1] = 'page'
+        for mode, options in [('late-load', ['--graph_access_stats']),
+                              ('parallel-load', []), ('parallel-load', ['--timing_only'])]:
+            unit = Path(tempfile.mkdtemp(dir=out))
+            single[single.index('--page_mode') + 1] = mode
+            run = subprocess.run(single + ['--use_ratio', '1', '--search_trace', '--trace_count', '7',
+                                           '--result_path', str(unit / 'original'), *options],
+                                 capture_output=True, text=True, env=env, timeout=30)
+            assert run.returncode == 0, run.stdout + run.stderr
+            for emitted, local in (('idx_uint32.bin', 'ids.bin'), ('dists_float.bin', 'distances.bin'),
+                                   ('queries.csv', 'queries.csv'), ('trace.csv', 'trace.csv')):
+                (unit / ('original_25_' + emitted)).rename(unit / local)
+            metadata = json.loads((unit / 'original_25_metadata.json').read_text())
+            assert metadata.get('timing_only', False) == ('--timing_only' in options)
+            assert metadata['page_pipeline'] == (mode == 'late-load')
+            compare(unit, original, 7)
+            compare_trace(unit / 'trace.csv', original / 'trace.csv')
+        for invalid in (replace(cells[2], graph=True).line(), replace(cells[-1], helpers=0).line(),
+                        replace(cells[-1], graph=True).line(), cells[-1].line().replace(' 1 timing', ' 0.3 timing')):
+            plan.write_text(invalid + '\n')
+            process = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=env, timeout=20)
+            assert process.returncode != 0 and 'invalid IV-H cell' in process.stdout + process.stderr, process
+            assert 'CMMH_STAGE_BEGIN' not in process.stdout
+print('PASS IV-H retained timing and standalone Original, Deferred k=0/1/15, coalescing and helper barrier')

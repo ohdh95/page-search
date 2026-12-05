@@ -37,6 +37,8 @@ namespace diskann {
 
     uint64_t query_id = 0, beam_id = 0;
     uint64_t logical_page_requests = 0, beam_count = 0;
+    uint64_t frontier_candidates_scanned = 0, frontier_duplicates_skipped = 0,
+             frontier_cursor_checks = 0;
     uint64_t exact_distance_count = 0, centroid_distance_count = 0;
     uint64_t pq_distance_count = 0, seed_expand_count = 0, extra_expand_count = 0;
     uint64_t cached_expand_count = 0;

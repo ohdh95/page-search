@@ -120,6 +120,7 @@ namespace diskann {
       set_page_extra_policy(PageExtraPolicy::Immediate, extra_k);
     }
     void set_timing_only(bool enabled) { timing_only_ = enabled; }
+    void set_frontier_policy(FrontierPolicy policy) { frontier_policy_ = policy; }
     uint64_t graph_record_bytes() const { return max_node_len; }
     uint64_t graph_nodes_per_page() const { return nnodes_per_sector; }
     uint64_t graph_vector_bytes() const { return disk_bytes_per_point; }
@@ -336,6 +337,7 @@ namespace diskann {
     bool identity_page_layout_ = false;
     bool page_pipeline_ = true;
     PageExtraPolicy page_extra_policy_ = PageExtraPolicy::None;
+    FrontierPolicy frontier_policy_ = FrontierPolicy::Node;
     unsigned selective_extra_k_ = 0;
     std::vector<unsigned> id2page_;
     FlatPageLayout gp_layout_;

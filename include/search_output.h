@@ -27,9 +27,14 @@ inline std::ofstream output_file(const std::string &path) {
   out << std::setprecision(12);
   return out;
 }
-inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t count) {
+inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t count,
+                              bool frontier_columns=false, bool frontier_scan_measured=false) {
   auto out = output_file(stem + "_queries.csv");
-  out << "query_id,latency_us,logical_page_requests,beam_count,exact_distance_count,centroid_distance_count,pq_distance_count,seed_expand_count,extra_expand_count,cached_expand_count,prepare_or_submit_us,previous_page_us,cached_node_us,wait_us,seed_expand_us,search_thread_cpu_us,helper_cpu_us,n_ios,n_cmps,n_hops,n_cache_hits,search_cpu_affinity,ssd_cache_requests,ssd_cache_hits,ssd_cache_misses,ssd_submitted_ios,ssd_cache_fills,ssd_cache_evictions,page_touch_count,remaining_node_count,algorithm_digest,recall_percent,helper_cpu_per_thread_us\n";
+  out << "query_id,latency_us,logical_page_requests,beam_count,exact_distance_count,centroid_distance_count,pq_distance_count,seed_expand_count,extra_expand_count,cached_expand_count,prepare_or_submit_us,previous_page_us,cached_node_us,wait_us,seed_expand_us,search_thread_cpu_us,helper_cpu_us,n_ios,n_cmps,n_hops,n_cache_hits,search_cpu_affinity,ssd_cache_requests,ssd_cache_hits,ssd_cache_misses,ssd_submitted_ios,ssd_cache_fills,ssd_cache_evictions,page_touch_count,remaining_node_count,algorithm_digest,recall_percent,helper_cpu_per_thread_us";
+  if (frontier_columns)
+    out << ",round_count_all,frontier_candidates_scanned,frontier_duplicates_skipped,frontier_cursor_checks"
+           ",deferred_attempted,deferred_inserted_count,deferred_expanded_count";
+  out << '\n';
   for (size_t i = 0; i < count; ++i) {
     const auto &q = stats[i];
     out << q.query_id << ',' << q.latency_us << ',' << q.logical_page_requests << ',' << q.beam_count
@@ -47,6 +52,15 @@ inline void write_query_stats(const std::string &stem, QueryStats *stats, size_t
     if (q.recall_percent >= 0) out << q.recall_percent;
     out << ',';
     for (size_t j=0;j<q.helper_cpu_per_thread_us.size();++j) { if(j) out << ';'; out << q.helper_cpu_per_thread_us[j]; }
+    if (frontier_columns) {
+      out << ',' << q.beam_id;
+      if (frontier_scan_measured)
+        out << ',' << q.frontier_candidates_scanned << ',' << q.frontier_duplicates_skipped
+            << ',' << q.frontier_cursor_checks;
+      else out << ",,,";
+      out << ',' << q.graph_access.deferred_attempted << ',' << q.graph_access.deferred_inserted_count
+          << ',' << q.graph_access.deferred_expanded_count;
+    }
     out << '\n';
   }
   bool any_trace=false;
@@ -103,6 +117,7 @@ inline void write_graph_access_stats(const std::string &stem, QueryStats *stats,
 }
 struct RunMetadata {
   std::string backend, search_mode, layout, index_prefix, graph, queries, page_mode="legacy";
+  std::string frontier_policy="node";
   uint64_t sector_scratch_bytes=0,last_pages_bytes=0,trace_first=0,trace_count=UINT64_MAX;
   bool pipeline = true, trace = false, has_ground_truth = false, sq = false;
   unsigned width = 0, helpers = 0, search_threads = 0, K = 0, mem_L = 0;
@@ -122,6 +137,7 @@ inline void write_run_metadata(const std::string &stem, const RunMetadata &m, co
   if (m.timing_only) out << ",\n  \"timing_only\": true";
   out << ",\n  \"source_revision\": " << json_string(PAGE_SEARCH_SOURCE_REVISION)
       << ",\n  \"backend\": " << json_string(m.backend) << ",\n  \"search_mode\": " << json_string(m.search_mode)
+      << ",\n  \"frontier_policy\": " << json_string(m.frontier_policy)
       << ",\n  \"page_pipeline\": " << m.pipeline << ",\n  \"index_layout\": " << json_string(m.layout)
       << ",\n  \"W\": " << m.width << ",\n  \"H\": " << m.helpers << ",\n  \"T\": " << m.search_threads
       << ",\n  \"L\": " << m.L << ",\n  \"K\": " << m.K << ",\n  \"use_ratio\": " << m.sigma
@@ -132,7 +148,7 @@ inline void write_run_metadata(const std::string &stem, const RunMetadata &m, co
       << ",\n  \"vector_bytes\": " << m.vector_bytes
       << ",\n  \"cache_line_bytes\": 64"
       << ",\n  \"graph_access_scope\": \"semantic source ranges; unique cold-query/no-reuse estimates, not physical CXL bytes; excludes initialization and host PQ traffic\""
-      << ",\n  \"extra_selection_policy\": \"beam-based, PQ distance then node ID, one budget per first target page; target selection remains node-based\""
+      << ",\n  \"extra_selection_policy\": \"beam-based, PQ distance then node ID, one budget per first target page\""
       << ",\n  \"query_count\": " << m.query_count << ",\n  \"num_nodes_to_cache\": " << m.node_cache_size
       << ",\n  \"mem_L\": " << m.mem_L << ",\n  \"use_sq\": " << m.sq << ",\n  \"search_io_limit\": " << m.io_limit
       << ",\n  \"numa_node_requested\": " << m.numa_node << ",\n  \"numa_residency_verified\": false"
@@ -152,7 +168,10 @@ inline void write_run_metadata(const std::string &stem, const RunMetadata &m, co
       << ",\n  \"exact_distance_count_scope\": \"graph-vector comparator calls; centroid comparisons counted separately\""
       << ",\n  \"helper_cpu_scope\": " << json_string(m.page_mode=="legacy" ? "query-attributed active reader tasks; excludes idle/startup time" : "sum of helper thread CPU clock deltas over query; per-thread values follow helper affinity order; includes mailbox/wakeup work; excludes host vCPU/FTL CPU")
       << ",\n  \"preparation_policy\": " << json_string(m.backend=="ssd" ? "4KiB block read" : m.page_mode=="legacy" ? (m.search_mode=="page"?"full_valid_span":"seed_record") : m.page_mode=="late-load" ? "none" : m.timing_only ? "unique current frontier pages; one volatile byte per page; wait before expansion" : "one volatile byte demand load at page start")
-      << ",\n  \"logical_page_request_policy\": " << json_string(m.search_mode == "page" ? "distinct uncached frontier pages" : "one per uncached node; duplicate physical pages retained")
+      << ",\n  \"logical_page_request_policy\": " << json_string(
+           m.search_mode == "page" ? "distinct uncached frontier pages" :
+           m.frontier_policy == "distinct-page" ? "one per selected node from distinct pages within each frontier" :
+           "one per uncached node; duplicate physical pages retained")
       << ",\n  \"logical_requests_are_nand_reads\": false,\n  \"nand_counters\": null"
       << ",\n  \"ssd_completion_trace\": \"collection time only; submit-to-wait is an upper bound\""
       << ",\n  \"search_cpu_affinities\": [";

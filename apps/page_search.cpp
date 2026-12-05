@@ -45,6 +45,17 @@
 
 namespace po = boost::program_options;
 using diskann::PageExtraPolicy;
+using diskann::FrontierPolicy;
+
+static FrontierPolicy parse_frontier_policy(const std::string &value) {
+  if (value == "node") return FrontierPolicy::Node;
+  if (value == "distinct-page") return FrontierPolicy::DistinctPage;
+  throw std::invalid_argument("frontier_policy must be node or distinct-page");
+}
+
+static const char *frontier_name(FrontierPolicy policy) {
+  return policy == FrontierPolicy::DistinctPage ? "distinct-page" : "node";
+}
 
 static PageExtraPolicy page_extra_policy(const std::string &mode) {
   if (mode == "selective") return PageExtraPolicy::Immediate;
@@ -55,6 +66,8 @@ static PageExtraPolicy page_extra_policy(const std::string &mode) {
 struct BackendOptions {
   std::string storage = "cmmh", page_mode = "legacy";
   PageExtraPolicy extra_policy = PageExtraPolicy::None;
+  FrontierPolicy frontier_policy = FrontierPolicy::Node;
+  bool frontier_columns = false;
   bool graph_access_stats=false, timing_only=false, extra_k_explicit=false, ratio_explicit=false;
   unsigned extra_k=0;
   uint64_t trace_first = 0, trace_count = UINT64_MAX;
@@ -213,6 +226,7 @@ int search_disk_index(
 
   _pFlashIndex->set_page_pipeline(backend.page_pipeline != 0);
   _pFlashIndex->set_timing_only(backend.timing_only);
+  _pFlashIndex->set_frontier_policy(backend.frontier_policy);
   _pFlashIndex->set_partition_layout(backend.partition_layout);
   _pFlashIndex->set_identity_page_layout(use_page_search && !backend.partition_layout);
   int res = _pFlashIndex->load(num_threads, index_path_prefix.c_str(), disk_file_path, session_pq);
@@ -463,7 +477,8 @@ int search_disk_index(
     if (calc_recall_flag) for (size_t i=0;i<query_num;++i)
       stats[i].recall_percent = diskann::calculate_recall(1, gt_ids+i*gt_dim, gt_dists ? gt_dists+i*gt_dim : nullptr, gt_dim,
           query_result_ids[test_id].data()+i*recall_at, recall_at, recall_at);
-    diskann::write_query_stats(stem, stats, query_num);
+    diskann::write_query_stats(stem, stats, query_num, backend.frontier_columns,
+                               backend.frontier_policy == FrontierPolicy::DistinctPage && beamwidth > 1);
     diskann::RunMetadata meta;
     meta.backend = backend.storage;
     if (active_page) meta.search_mode = "page";
@@ -473,6 +488,7 @@ int search_disk_index(
     meta.extra_k = backend.extra_policy == PageExtraPolicy::None ? 0 : backend.extra_k;
     meta.graph_access_stats=backend.graph_access_stats;
     meta.timing_only=backend.timing_only;
+    meta.frontier_policy=frontier_name(backend.frontier_policy);
     meta.record_bytes=_pFlashIndex->graph_record_bytes();
     meta.nodes_per_page=_pFlashIndex->graph_nodes_per_page();
     meta.vector_bytes=_pFlashIndex->graph_vector_bytes();
@@ -526,6 +542,7 @@ int main(int argc, char** argv) {
   bool                  use_reorder_data = false;
   bool                  use_page_search = true;
   std::string           search_mode = "page";
+  std::string           frontier_policy_option = "node";
   float                 use_ratio = 1.0;
   bool use_sq = false;
 
@@ -558,7 +575,7 @@ int main(int argc, char** argv) {
     desc.add_options()("iv_a_session_plan", po::value<std::string>(&backend.session_plan),
                        "Gated session: label page_mode W L query_count trace_first trace_count [algorithm extra_k sigma]");
     desc.add_options()("iv_h_session_plan", po::value<std::string>(&backend.ivh_session_plan),
-                       "Gated IV-H session: label page_mode W L query_count trace_first trace_count algorithm extra_k sigma accounting");
+                       "Gated IV-H session: label page_mode W L query_count trace_first trace_count algorithm extra_k sigma accounting [frontier_policy]");
     desc.add_options()("retain_pq_data", po::bool_switch(&backend.retain_pq_data),
                        "Keep immutable PQ codes and pivots loaded for a gated session");
     desc.add_options()("page_mode", po::value<std::string>(&backend.page_mode)->default_value("legacy"),
@@ -600,6 +617,8 @@ int main(int argc, char** argv) {
                        "Search mode <page/beam/selective/deferred>. Default: page");
     desc.add_options()("extra_k", po::value<unsigned>(&backend.extra_k)->default_value(0),
                        "Selective/deferred: maximum extra nodes considered on each first-visited target page");
+    desc.add_options()("frontier_policy", po::value<std::string>(&frontier_policy_option)->default_value("node"),
+                       "Node or distinct-page frontier. Distinct-page requires CMM-H Deferred and extra_k > 0");
     desc.add_options()("graph_access_stats", po::bool_switch(&backend.graph_access_stats),
                        "Record semantic graph ranges and cache-line estimates; use separate diagnostic runs");
     desc.add_options()("timing_only", po::bool_switch(&backend.timing_only),
@@ -639,6 +658,8 @@ int main(int argc, char** argv) {
       return 0;
     }
     po::notify(vm);
+    backend.frontier_policy = parse_frontier_policy(frontier_policy_option);
+    backend.frontier_columns = !vm["frontier_policy"].defaulted();
     backend.pipeline_explicit = !vm["page_pipeline"].defaulted();
     backend.extra_k_explicit = !vm["extra_k"].defaulted();
     backend.ratio_explicit = !vm["use_ratio"].defaulted();
@@ -665,6 +686,14 @@ int main(int argc, char** argv) {
   backend.extra_policy = page_extra_policy(search_mode);
   const bool page_extras = backend.extra_policy != PageExtraPolicy::None;
   const bool ivh_session = !backend.ivh_session_plan.empty();
+  if (backend.frontier_policy == FrontierPolicy::DistinctPage &&
+      (backend.extra_policy != PageExtraPolicy::Deferred || !backend.extra_k || backend.storage != "cmmh" ||
+       (backend.page_mode != "late-load" && backend.page_mode != "parallel-load") ||
+       !backend.session_plan.empty() || ivh_session)) {
+    std::cerr << "distinct-page requires standalone CMM-H Deferred with extra_k > 0 and late-load or parallel-load; "
+                 "set the policy on individual IV-H plan rows for sessions\n";
+    return -1;
+  }
   const bool ivh_algorithm = search_mode=="beam" || search_mode=="deferred" ||
       (search_mode=="page" && backend.page_mode=="parallel-load" && use_ratio==1.f &&
        search_io_limit==UINT32_MAX);
@@ -805,6 +834,7 @@ int main(int argc, char** argv) {
   std::cout << "SEARCH_CONFIG backend=" << backend.storage << " mode=" << search_mode;
   if (backend.extra_policy == PageExtraPolicy::Deferred) std::cout << " extra_k=" << backend.extra_k;
   std::cout << " page_mode=" << backend.page_mode << " page_pipeline=" << (use_page_search && backend.page_pipeline)
+            << " frontier_policy=" << frontier_name(backend.frontier_policy)
             << " W=" << W << " H=" << (backend.storage == "cmmh" ? backend.helpers : 0)
             << " T=" << num_threads << " layout=" << (backend.partition_layout ? "partition" : "identity")
             << " process_affinity=" << diskann::current_cpu_affinity()
@@ -841,7 +871,8 @@ int main(int argc, char** argv) {
         throw std::invalid_argument("IV-A session requires explicit IV-A mode, GO/SAVE, no legacy plan or host cache");
       struct Cell {std::string label,mode;unsigned W,L;uint64_t count,first,trace;
                    std::string algorithm="page";unsigned extra_k=0;float sigma=1;
-                   bool extended=false,timing=false;};
+                   bool extended=false,timing=false,frontier_columns=false;
+                   FrontierPolicy frontier=FrontierPolicy::Node;};
       std::vector<Cell> cells;std::set<std::string> names;std::ifstream input(backend.session_plan);
       if (!input) throw std::runtime_error("cannot open IV-A session plan");
       std::string line;
@@ -855,10 +886,17 @@ int main(int argc, char** argv) {
           throw std::invalid_argument("invalid or duplicate IV-A session cell");
         c.sigma=use_ratio;
         if (ivh_session) {
-          std::string accounting;
-          if (!(fields>>c.algorithm>>c.extra_k>>c.sigma>>accounting) || fields>>extra ||
+          std::string accounting, frontier;
+          if (!(fields>>c.algorithm>>c.extra_k>>c.sigma>>accounting))
+            throw std::invalid_argument("invalid IV-H cell fields");
+          if (fields >> frontier) {
+            c.frontier = parse_frontier_policy(frontier);
+            c.frontier_columns = true;
+          }
+          if (fields>>extra ||
               (c.algorithm!="beam" && c.algorithm!="deferred" && c.algorithm!="page") ||
               (c.algorithm!="deferred" && c.extra_k) || c.sigma!=1.f || search_io_limit!=UINT32_MAX ||
+              (c.frontier==FrontierPolicy::DistinctPage && (c.algorithm!="deferred" || !c.extra_k)) ||
               (accounting!="graph" && accounting!="timing") ||
               (c.algorithm=="page" && !(accounting=="timing" && c.mode=="parallel-load")) ||
               (c.mode!="late-load" && !(accounting=="timing" && c.mode=="parallel-load")))
@@ -892,7 +930,9 @@ int main(int argc, char** argv) {
       std::shared_ptr<const diskann::InMemoryPQData> pq_data;
       auto *session_pq = backend.retain_pq_data ? &pq_data : nullptr;
       for (const auto &c:cells) {
-        std::cout<<"SESSION_NEXT pass="<<c.label<<std::endl;
+        std::cout<<"SESSION_NEXT pass="<<c.label;
+        if (c.frontier_columns) std::cout<<" frontier_policy="<<frontier_name(c.frontier);
+        std::cout<<std::endl;
         std::string token;if (!std::getline(std::cin,token)||token!="LOAD") throw std::runtime_error("expected LOAD");
         if (backend.storage=="cmmh" && !backend.retained_backing) {
           struct stat st{};if (::stat(disk_file_path.c_str(),&st)||st.st_size<=0) throw std::runtime_error("cannot stat session graph");
@@ -907,6 +947,8 @@ int main(int argc, char** argv) {
         if (ivh_session) {
           backend.timing_only = c.timing;
           backend.graph_access_stats = !c.timing;
+          backend.frontier_policy = c.frontier;
+          backend.frontier_columns = c.frontier_columns;
         }
         backend.page_pipeline=c.algorithm=="page" && !immediate_page_wait(c.mode)?1:0;
         backend.query_limit=c.count;backend.trace=c.trace!=0;backend.trace_first=c.first;backend.trace_count=c.trace;

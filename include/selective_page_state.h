@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <stdexcept>
 #include <unordered_set>
@@ -9,6 +10,15 @@
 
 namespace diskann {
 enum class PageExtraPolicy { None, Immediate, Deferred };
+enum class FrontierPolicy { Node, DistinctPage };
+
+template <size_t Capacity>
+bool admit_frontier_page(std::array<uint64_t, Capacity>& pages, size_t selected, uint64_t page) {
+  const auto end = pages.begin() + selected;
+  if (std::find(pages.begin(), end, page) != end) return false;
+  *end = page;
+  return true;
+}
 
 // Per-query state. Discovery (the existing Beam Search visited set) is not
 // expansion. This class deliberately knows nothing about graph-record memory.

@@ -934,6 +934,12 @@ namespace diskann {
     if (account && (mem_L || !nhood_cache.empty() || use_reorder_data))
       throw std::invalid_argument("graph accounting requires no host node cache/mem_L/reorder");
     const bool deferred = selective && page_extra_policy_ == PageExtraPolicy::Deferred;
+    const bool distinct_policy = frontier_policy_ == FrontierPolicy::DistinctPage;
+    if (distinct_policy && (!deferred || !reader->supports_direct_loads()))
+      throw std::invalid_argument("distinct-page frontier requires direct CMM-H Deferred search with extra_k > 0");
+    // A one-slot frontier cannot contain duplicate pages. Keep the original
+    // cursor and search path in this case.
+    const bool distinct = distinct_policy && beam_width > 1;
     SelectivePageState selective_state(selective_extra_k_);
     std::unordered_set<unsigned> deferred_pending;
     if (reader->supports_direct_loads() && use_reorder_data)
@@ -1081,6 +1087,7 @@ namespace diskann {
     std::vector<unsigned> checked_neighbors;
     if (check_neighbors) checked_neighbors.reserve(MAX_GRAPH_DEGREE);
     const bool prepare_unique = reader->prepares_unique_frontier_pages();
+    std::array<uint64_t, MAX_N_SECTOR_READS> selected_pages;
     while (k < cur_list_size && num_ios < io_limit) {
       if (stats) ++stats->beam_id;
       beam_pages.clear();
@@ -1096,7 +1103,20 @@ namespace diskann {
       _u32 num_seen = 0;
       while (marker < cur_list_size && frontier.size() < beam_width &&
              num_seen < beam_width) {
+        if (distinct && stats) ++stats->frontier_candidates_scanned;
         if (retset[marker].flag && (!selective || !selective_state.expanded(retset[marker].id))) {
+          if (distinct) {
+            const auto id = retset[marker].id;
+            const auto page = node_page(id);
+            if (!admit_frontier_page(selected_pages, num_seen, page)) {
+              if (stats) {
+                ++stats->frontier_duplicates_skipped;
+                if (stats->trace) search_event(stats, "frontier_skip_duplicate", page, id, node_slot(id));
+              }
+              ++marker;
+              continue;  // Keep the flag set and leave this beam slot available.
+            }
+          }
           num_seen++;
           auto iter = nhood_cache.find(retset[marker].id);
           if (iter != nhood_cache.end()) {
@@ -1423,7 +1443,17 @@ namespace diskann {
 
       } // seed phase
       // update best inserted position
-      if (nk <= k)
+      if (distinct) {
+        // Entries earlier than the old cursor can only become eligible by
+        // insertion at nk. Search from the earlier bound in the current list,
+        // since insertions can move or evict a candidate skipped in this beam.
+        k = std::min(k, nk);
+        while (k < cur_list_size) {
+          if (stats) ++stats->frontier_cursor_checks;
+          if (retset[k].flag && !selective_state.expanded(retset[k].id)) break;
+          ++k;
+        }
+      } else if (nk <= k)
         k = nk;  // k is the best position in retset updated in this round.
       else
         ++k;

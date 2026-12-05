@@ -71,6 +71,9 @@ class Cell:
     detailed: bool = False
     graph: bool = False
     device_trace: bool = False
+    frontier_policy: str = 'node'
+    frontier_columns: bool = False
+    width: int = 4
 
     @property
     def mode(self):
@@ -79,14 +82,19 @@ class Cell:
     @property
     def name(self):
         suffix = '-graph' if self.graph else ''
+        if self.frontier_policy == 'distinct-page':
+            suffix += '-dp'
         return f'{self.kind}-{self.algorithm}-k{self.k}-h{self.helpers}-r{self.repeat}{suffix}'
 
     def line(self):
-        return (f'{self.name} {self.mode} 4 300 {self.queries} 0 {self.queries if self.detailed else 0}'
+        line = (f'{self.name} {self.mode} {self.width} 300 {self.queries} 0 {self.queries if self.detailed else 0}'
                 f' {self.algorithm} {self.k} 1 {"graph" if self.graph else "timing"}')
+        if self.frontier_columns or self.frontier_policy != 'node':
+            line += f' {self.frontier_policy}'
+        return line
 
     def describe(self):
-        return dict(asdict(self), cell_id=self.name, W=4, K=10, L=300, T=1, H=self.helpers,
+        return dict(asdict(self), cell_id=self.name, W=self.width, K=10, L=300, T=1, H=self.helpers,
                     page_mode=self.mode, graph_access_stats=self.graph, timing_only=not self.graph,
                     trace_count=self.queries if self.detailed else 0)
 
@@ -166,7 +174,7 @@ def verify_placement(host, stream, binary, graph, backing):
 
 def shape_metadata(unit, cell, revision):
     m = read(unit / 'metadata.json')
-    expected = dict(backend='cmmh', L=300, K=10, W=4, H=cell.helpers, T=1,
+    expected = dict(backend='cmmh', L=300, K=10, W=cell.width, H=cell.helpers, T=1,
                     graph_access_stats=cell.graph, page_mode=cell.mode, extra_k=cell.k,
                     page_pipeline=int(cell.algorithm == 'page' and cell.mode == 'late-load'), use_ratio=1,
                     search_mode=cell.algorithm, query_count=cell.queries,
@@ -177,6 +185,7 @@ def shape_metadata(unit, cell, revision):
                     search_cpu_affinities=['0'], index_layout='identity' if cell.layout == 'diskann' else 'partition')
     mismatch = {key: (value, m.get(key)) for key, value in expected.items() if m.get(key) != value}
     require(not mismatch, f'unexpected binary metadata: {mismatch}')
+    require(m.get('frontier_policy', 'node') == cell.frontier_policy, 'unexpected frontier policy')
     require(m.get('timing_only', False) == (not cell.graph)
             and (cell.graph or m['schema_version'] == 4), 'unexpected accounting schema')
     require(m['source_revision'] == revision, f'unexpected source revision {m["source_revision"]}')
@@ -267,7 +276,10 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
         for i, cell in enumerate(cells):
             unit = attempt / cell.kind / cell.name if separate_kinds else attempt / cell.name
             unit.mkdir(parents=True)
-            gate.wait("SESSION_NEXT", 240, **{"pass": cell.name})
+            labels = {"pass": cell.name}
+            if cell.frontier_columns or cell.frontier_policy != 'node':
+                labels['frontier_policy'] = cell.frontier_policy
+            gate.wait("SESSION_NEXT", 240, **labels)
             if i == 0:
                 print(f'{layout}: staging retained graph and PQ', flush=True)
                 host.device.staging_fast = True
@@ -287,7 +299,7 @@ def run_cohort(host, Stream, args, layout, cells, revision, attempt, *,
                 save(attempt / 'search-timing.json', host.device.delay(False, quiesced=True))
                 staged = False
             pin = json.loads(host.remote(['python3', '-c', worker_source, 'guest', '--pid', str(stream.pid),
-                                          '--mode', cell.mode, '--width', '4', '--main-cpu', '0',
+                                          '--mode', cell.mode, '--width', str(cell.width), '--main-cpu', '0',
                                           '--helper-cpus', '1,2,3,4' if cell.helpers else '']))
             save(unit / 'affinity.json', pin)
             save(unit / 'cell.json', cell.describe())
@@ -382,34 +394,61 @@ def trace_rounds(path, queries):
 def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
     duplicates = partial = batches = total = 0
     per_query = defaultdict(int)
+    skips_per_query = defaultdict(int)
+    selected_batches = selected_nodes = selected_unique = selected_partial = 0
+    reused_pages_in_query = skipped_then_selected = 0
+    skipped_nodes, visited_pages = set(), set()
+    current_query = None
+    dp = cell.frontier_policy == 'distinct-page'
 
     def target(event):
         return tuple(int(event[key]) for key in ('page_id', 'node_id', 'slot'))
 
     last_ticket = 0
     for query, beam, events in trace_rounds(unit / 'trace.csv', cell.queries):
+        if query != current_query:
+            current_query = query
+            skipped_nodes.clear()
+            visited_pages.clear()
         first_by_page = {}
-        count = 0
+        selected = []
         for event in events:
             if event['event'] == 'frontier_select':
                 page, node, slot = target(event)
                 require(page >= 0 and node >= 0 and 0 <= slot < 16, 'invalid frontier target address')
                 first_by_page.setdefault(page, (page, node, slot))
-                count += 1
+                selected.append(node)
+        count = len(selected)
+        require(count <= cell.width, 'frontier exceeds the beam width')
+        if count:
+            selected_batches += 1
+            selected_nodes += count
+            selected_unique += len(first_by_page)
+            selected_partial += len(first_by_page) < cell.width
+        reused_pages_in_query += len(visited_pages.intersection(first_by_page))
+        visited_pages.update(first_by_page)
+        skipped_then_selected += len(skipped_nodes.intersection(selected))
+        skipped_nodes.difference_update(selected)
+        skips = [target(e) for e in events if e['event'] == 'frontier_skip_duplicate']
+        for page, node, slot in skips:
+            require(dp and page in first_by_page and node not in selected and 0 <= slot < 16,
+                    'duplicate-page skip must preserve an unselected candidate')
+            skipped_nodes.add(node)
+        skips_per_query[query] += len(skips)
         starts = [e for e in events if e['event'] == 'helper_read_start']
         ends = [e for e in events if e['event'] == 'helper_read_end']
-        if cell.algorithm == 'page':
-            require(count == len(first_by_page), 'Original Page Search selected a duplicate frontier page')
+        if cell.algorithm == 'page' or dp:
+            require(count == len(first_by_page), 'distinct-page search selected a duplicate frontier page')
         if not cell.helpers or not first_by_page:
             require(not starts and not ends, 'unexpected preparation in H0 or an empty frontier')
             continue
         duplicates += count - len(first_by_page)
-        partial += len(first_by_page) < 4
+        partial += len(first_by_page) < cell.width
         batches += 1
         total += len(first_by_page)
         per_query[query] += len(first_by_page)
         c = len(first_by_page)
-        require(len(starts) == len(ends) == c <= 4, 'one helper touch per unique frontier page required')
+        require(len(starts) == len(ends) == c <= cell.width, 'one helper touch per unique frontier page required')
         require([target(e) for e in sorted(starts, key=lambda e: int(e['vcpu']))]
                 == list(first_by_page.values()), 'helper slots differ from first-occurrence page order')
         require(sorted(int(e['vcpu']) for e in starts) == list(helper_cpus[:c]), 'wrong active helper CPUs')
@@ -427,11 +466,19 @@ def validate_guest_trace(unit, cell, helper_cpus=(1, 2, 3, 4)):
                 and start.keys() == end.keys() and all(start[key] <= end[key] <= barrier[0] for key in start),
                 f'helper barrier violated in query {query}, beam {beam}')
     for row in rows(unit / 'queries.csv'):
-        require(int(row['page_touch_count']) == per_query[int(row['query_id'])], 'helper touch count differs from trace')
+        query = int(row['query_id'])
+        require(int(row['page_touch_count']) == per_query[query], 'helper touch count differs from trace')
+        if dp and cell.width > 1:
+            require(int(row['frontier_duplicates_skipped']) == skips_per_query[query],
+                    'duplicate skips differ from trace')
     require(not cell.helpers or batches > 0, 'no helper batches observed')
     return dict(status='PASS', batches=batches, coalesced_targets=duplicates, partial_batches=partial,
                 prep_pages=total, clock_scope='guest steady clock', barrier_before_expansion=True,
-                barrier_before_previous_page=cell.algorithm == 'page' and bool(cell.helpers))
+                barrier_before_previous_page=cell.algorithm == 'page' and bool(cell.helpers),
+                selected_batches=selected_batches, selected_nodes=selected_nodes, selected_unique_pages=selected_unique,
+                selected_partial_batches=selected_partial, duplicate_candidates_skipped=sum(skips_per_query.values()),
+                skipped_candidates_selected_in_later_beam=skipped_then_selected,
+                pages_reselected_across_beams=reused_pages_in_query)
 
 
 def compare(first, second, prefix, *, canonical=False):

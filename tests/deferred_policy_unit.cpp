@@ -9,6 +9,19 @@
 using namespace diskann;
 
 int main() {
+  // A duplicate does not consume a slot. The page selection state belongs
+  // to one beam, so the skipped A can be considered in the following beam.
+  std::array<uint64_t, 4> selected_pages;
+  const uint64_t pages[] = {10, 10, 20, 30, 40};
+  std::vector<size_t> distinct;
+  for (size_t i = 0; i < 5 && distinct.size() < 4; ++i) {
+    if (admit_frontier_page(selected_pages, distinct.size(), pages[i])) distinct.push_back(i);
+  }
+  assert((distinct == std::vector<size_t>{0, 2, 3, 4}));
+  assert(admit_frontier_page(selected_pages, 0, pages[1]));
+  assert(!admit_frontier_page(selected_pages, 1, pages[0]));
+  assert(admit_frontier_page(selected_pages, 1, pages[2]));
+
   SelectivePageState query(2);
   query.mark_expanded(4);
   assert(query.begin_page(0));

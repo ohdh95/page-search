@@ -36,8 +36,14 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
                                           ('deferred', 1, 0, True), ('deferred', 1, 0, False),
                                           ('deferred', 1, 4, False), ('deferred', 15, 0, True),
                                           ('deferred', 15, 4, False), ('page', 0, 4, False))]
+        cells += [Cell(layout, 'smoke', 'deferred', 15, h, 1, 7, detailed=True, graph=not h,
+                       frontier_policy='distinct-page', frontier_columns=True) for h in (0, 4)]
+        cells += [Cell(layout, 'width-one', 'deferred', 15, 0, 1, 7, detailed=True, graph=True,
+                       frontier_policy=policy, frontier_columns=True, width=1)
+                  for policy in ('node', 'distinct-page')]
         plan = out / f'{layout}.tsv'
-        plan.write_text('\n'.join(cell.line().replace(' 4 300 ', ' 4 25 ', 1) for cell in cells) + '\n')
+        plan.write_text('\n'.join(cell.line().replace(f' {cell.width} 300 ', f' {cell.width} 25 ', 1)
+                                  for cell in cells) + '\n')
         cmd = [str(binary), '--storage_backend', 'cmmh', '--data_type', 'uint8', '--dist_fn', 'l2',
                '--search_mode', 'beam', '--page_mode', 'late-load',
                '--page_helper_cpus', ','.join(map(str, cpus[1:5])),
@@ -55,6 +61,7 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
         assert process.stdout.count('SESSION_PQ reused ') == len(cells)-1
         assert process.stdout.count('CMMH_STAGE_BEGIN ') == 1
         units = {}
+        extra = {}
         deduplicated = partial = 0
         for cell in cells:
             unit = out / f'{layout}-{cell.name}'
@@ -67,11 +74,15 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
             assert metadata['H'] == cell.helpers and metadata['graph_access_stats'] == cell.graph
             assert not metadata['page_pipeline']
             assert metadata.get('timing_only', False) == (not cell.graph)
+            assert metadata['frontier_policy'] == cell.frontier_policy
             assert (out / (stem + 'graph_access.csv')).exists() == cell.graph
             result = validate_guest_trace(unit, cell, helper_cpus=cpus[1:5])
             deduplicated += result['coalesced_targets']
             partial += result['partial_batches']
-            units[cell.algorithm, cell.k, cell.helpers, cell.graph] = unit
+            if cell.frontier_policy != 'node' or cell.width == 1:
+                extra[cell.width, cell.frontier_policy, cell.helpers] = unit, out / (stem + 'graph_access.csv'), result
+            else:
+                units[cell.algorithm, cell.k, cell.helpers, cell.graph] = unit
         assert deduplicated > 0 and partial > 0
         for alg, k in (('beam', 0), ('deferred', 1)):
             compare(units[alg, k, 0, True], units[alg, k, 0, False], 7, canonical=True)
@@ -79,6 +90,17 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
         for h in (0, 4):
             compare(units['beam', 0, h, False], units['deferred', 0, h, False], 7, canonical=True)
         compare(units['deferred', 15, 0, True], units['deferred', 15, 4, False], 7, canonical=True)
+        graph_dp, _, dp_graph_trace = extra[4, 'distinct-page', 0]
+        timing_dp, _, dp_timing_trace = extra[4, 'distinct-page', 4]
+        compare(graph_dp, timing_dp, 7, canonical=True)
+        assert dp_graph_trace['duplicate_candidates_skipped'] > 0
+        assert dp_graph_trace['skipped_candidates_selected_in_later_beam'] > 0
+        assert dp_timing_trace['coalesced_targets'] == 0 and dp_timing_trace['partial_batches'] > 0
+        assert dp_timing_trace['pages_reselected_across_beams'] > 0
+        w1_node, g_node, _ = extra[1, 'node', 0]
+        w1_dp, g_dp, _ = extra[1, 'distinct-page', 0]
+        compare(w1_node, w1_dp, 7, canonical=True)
+        assert g_node.read_bytes() == g_dp.read_bytes()
         original = units['page', 0, 4, False]
         single = cmd[:cmd.index('--iv_h_session_plan')]
         single[single.index('--search_mode') + 1] = 'page'
@@ -98,10 +120,13 @@ with tempfile.TemporaryDirectory(dir=destination, prefix='test-') as temporary:
             assert metadata['page_pipeline'] == (mode == 'late-load')
             compare(unit, original, 7)
             compare_trace(unit / 'trace.csv', original / 'trace.csv')
-        for invalid in (replace(cells[2], graph=True).line(), replace(cells[-1], helpers=0).line(),
-                        replace(cells[-1], graph=True).line(), cells[-1].line().replace(' 1 timing', ' 0.3 timing')):
+        page = next(cell for cell in cells if cell.algorithm == 'page')
+        for invalid in (replace(cells[2], graph=True).line(), replace(page, helpers=0).line(),
+                        replace(page, graph=True).line(), page.line().replace(' 1 timing', ' 0.3 timing'),
+                        replace(page, frontier_policy='distinct-page').line(),
+                        replace(cells[-1], k=0).line()):
             plan.write_text(invalid + '\n')
             process = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=env, timeout=20)
             assert process.returncode != 0 and 'invalid IV-H cell' in process.stdout + process.stderr, process
             assert 'CMMH_STAGE_BEGIN' not in process.stdout
-print('PASS IV-H retained timing and standalone Original, Deferred k=0/1/15, coalescing and helper barrier')
+print('PASS IV-H retained timing, Original, and Deferred node/DP, including revisit, W=1 graph and helper barrier')
